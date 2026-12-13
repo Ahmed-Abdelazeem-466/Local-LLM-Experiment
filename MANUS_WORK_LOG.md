@@ -105,6 +105,8 @@ For each turn: tap the orb, speak a short English question, stop speaking (or ta
 
 **The definition of done is not met until this live test is performed and its results reviewed.** There are currently zero measured human-heard turns. No synthetic fixture is counted toward the required20.
 
+**User decision, 19:26 on 13 December 2026:** “Not now—save current results.” The live collector was not started. Current code, deployment manifest, regression proof, and existing phone measurements are preserved; no additional phone test or network change was made after this decision.
+
 ## Deployment and integrity
 
 Final deployed build: **`f65d6c18ea16e3ea`**, deployed18:45. All four `/health` endpoints returned HTTP200 after startup and again at18:48. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
