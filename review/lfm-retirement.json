@@ -1,0 +1,10 @@
+﻿{
+    "at":  "2026-12-13T23:54:59.9316658+02:00",
+    "file":  "D:\\Local LLM\\multimodel\\lfm2-1.2b-q4_k_m.gguf",
+    "hostRemoved":  true,
+    "phone":  "/data/local/tmp/v70ai/models/lfm2-1.2b.gguf",
+    "phoneAbsent":  true,
+    "bytes":  730893248,
+    "backup":  "D:\\Local LLM Backups\\before-fixes-20261213-1812\\multimodel\\lfm2-1.2b-q4_k_m.gguf",
+    "sha256":  "55175400e3f509a9616227afeffd58d87e80b9f628a5d3d54ada884d85221fed"
+}

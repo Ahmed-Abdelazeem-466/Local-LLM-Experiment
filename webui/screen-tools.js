@@ -218,7 +218,7 @@
         input.accept = 'image/*';
         label.appendChild(input);
         append(upload, label);
-        append(dialog, upload);var nativeLink=makeElement(documentObject,'a','','Open installed Android screen companion');nativeLink.href='ahmed-local-screen://open';nativeLink.addEventListener('click',function(){finish(null);});append(dialog,nativeLink);
+        append(dialog, upload);var nativeLink=makeElement(documentObject,'a','','Open installed Android screen companion');nativeLink.href='ahmed-local-screen://open';nativeLink.addEventListener('click',function(){finish(null);});append(dialog,nativeLink);var install=makeElement(documentObject,'a','','Download companion APK from this phone'); install.href='LocalScreenTutor.apk';install.download='LocalScreenTutor.apk';append(dialog,install);
 
         status = append(dialog, makeElement(documentObject, 'p', 'screen-tools-status', 'No image selected.'));
         var actions = append(dialog, makeElement(documentObject, 'div', 'screen-tools-actions'));

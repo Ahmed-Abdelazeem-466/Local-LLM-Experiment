@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T21:49:54.273Z",
-  "passed": 37,
-  "total": 37,
+  "at": "2026-12-13T21:52:24.750Z",
+  "passed": 38,
+  "total": 38,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -150,6 +150,10 @@
     },
     {
       "name": "numeric Piper speech is words and streaming arithmetic waits for the operand",
+      "passed": true
+    },
+    {
+      "name": "Auto retries one uncertain local reply without storing two turns or leaking prior chat",
       "passed": true
     }
   ]

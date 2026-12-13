@@ -15,12 +15,12 @@ stop_one() {
   case "$pid" in ''|*[!0-9]*) echo "Invalid PID file: $name"; return 1;; esac
   if [ -r "/proc/$pid/cmdline" ]; then
     cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline")
-    case "$cmd" in *"$BASE/"*) kill "$pid" 2>/dev/null || true;; *) echo "Refusing unrelated PID $pid ($name)"; return 1;; esac
+    case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill "$pid" 2>/dev/null || true;; *) echo "Refusing unrelated PID $pid ($name)"; return 1;; esac
     i=0
     while kill -0 "$pid" 2>/dev/null && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i+1)); done
     if kill -0 "$pid" 2>/dev/null; then
       cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline" 2>/dev/null)
-      case "$cmd" in *"$BASE/"*) kill -9 "$pid" 2>/dev/null || true;; esac
+      case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill -9 "$pid" 2>/dev/null || true;; esac
     fi
   fi
   rm -f "$file"
@@ -40,7 +40,7 @@ case "${1:-start}" in text-only) names='voice lookup';; start) names='voice visi
 for name in $names; do stop_one "$name" || exit 1; done
 setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/text-models.ini" --models-max 1 --host 127.0.0.1 --port 8080 --path "$BASE/webui" > "$BASE/voice_llm.log" 2>&1 < /dev/null &
 echo $! > "$RUN/voice.pid"
-setsid env CLASSPATH="$BASE/lookup.jar" /system/bin/app_process64 "$BASE" local.ahmed.lookup.SearchBridge > "$BASE/lookup.log" 2>&1 < /dev/null &
+setsid env CLASSPATH="$BASE/lookup.jar" /system/bin/app_process64 "$BASE/" local.ahmed.lookup.SearchBridge > "$BASE/lookup.log" 2>&1 < /dev/null &
 echo $! > "$RUN/lookup.pid"
 [ "${1:-start}" = text-only ] && exit 0
 setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/smolvlm2-500m.gguf" --mmproj "$BASE/models/mmproj-smolvlm2-500m.gguf" --host 127.0.0.1 --port 8081 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on --image-min-tokens 64 --image-max-tokens 64 --temp 0.3 > "$BASE/vision_llm.log" 2>&1 < /dev/null &
