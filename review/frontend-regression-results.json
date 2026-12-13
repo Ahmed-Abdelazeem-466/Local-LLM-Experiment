@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T18:20:56.544Z",
-  "passed": 25,
-  "total": 25,
+  "at": "2026-12-13T18:56:37.332Z",
+  "passed": 31,
+  "total": 31,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -102,6 +102,30 @@
     },
     {
       "name": "voice view contains explicit image and fresh-camera actions",
+      "passed": true
+    },
+    {
+      "name": "UI mic labels distinguish capture, transcription, and Stop",
+      "passed": true
+    },
+    {
+      "name": "mute state and Audio toggle have truthful visible labels",
+      "passed": true
+    },
+    {
+      "name": "voice model failure appears in the dedicated answer panel",
+      "passed": true
+    },
+    {
+      "name": "selected photo opens voice image tools and updates both previews",
+      "passed": true
+    },
+    {
+      "name": "away UI has unique IDs, local CSS, and does not disable zoom",
+      "passed": true
+    },
+    {
+      "name": "camera preview expands the voice image container",
       "passed": true
     }
   ]

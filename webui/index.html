@@ -2,556 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>V70 FE Multi-Model AI — Live Voice & Camera</title>
-  <style>
-    :root {
-      --bg: #07090f;
-      --panel: #131926;
-      --panel2: #1c2436;
-      --accent: #3b82f6;
-      --accent2: #10b981;
-      --danger: #e26d63;
-      --text: #f3f6fc;
-      --muted: #94a3b8;
-      --border: rgba(255,255,255,0.1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    svg { display: block; flex-shrink: 0; }
-
-    /* ================= CHAT VIEW ================= */
-    #chatView { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
-    #chatView.hidden { display: none; }
-
-    header {
-      padding: 9px 12px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 8px var(--accent2); flex-shrink: 0; }
-    .dot.offline { background: var(--danger); box-shadow: none; }
-    .title { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .subtitle { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-    .header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-    .pill-btn {
-      background: var(--panel2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .pill-btn.icon-only { width: 34px; padding: 0; }
-    .pill-btn.live-cta {
-      background: linear-gradient(135deg, #2563eb, #6366f1);
-      border-color: rgba(255,255,255,0.24);
-      color: #fff;
-      font-weight: 600;
-    }
-    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    /* Status strip showing the 3 active specialists */
-    .specialist-strip {
-      display: flex;
-      gap: 6px;
-      padding: 6px 12px;
-      background: rgba(19, 25, 38, 0.7);
-      border-bottom: 1px solid var(--border);
-      font-size: 11px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex-shrink: 0;
-    }
-    .specialist-strip::-webkit-scrollbar { display: none; }
-    .spec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .spec-dot { width: 6px; height: 6px; border-radius: 50%; background: #475569; }
-    .spec-dot.on { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
-
-    #cameraDrawer {
-      display: none; position: relative; background: #000;
-      width: 100%; max-height: 36dvh; overflow: hidden;
-      border-bottom: 1px solid var(--border); flex-shrink: 0;
-    }
-    #cameraDrawer.open { display: block; }
-    #liveVideo { width: 100%; max-height: 36dvh; object-fit: cover; display: block; }
-    .cam-overlay {
-      position: absolute; bottom: 8px; left: 8px; right: 8px;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-    }
-    .cam-overlay button {
-      pointer-events: auto; background: rgba(15,23,42,0.85); color: #fff;
-      border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
-    }
-    .cam-badge { background: rgba(16,185,129,0.9); color: #04130d; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
-
-    #chat {
-      flex: 1; overflow-y: auto; padding: 14px;
-      display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth;
-    }
-    .msg {
-      max-width: 88%; padding: 11px 14px; border-radius: 16px;
-      line-height: 1.52; font-size: 14.5px; word-wrap: break-word; white-space: pre-wrap;
-    }
-    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
-    .msg.bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-    .msg img { max-width: 210px; max-height: 180px; border-radius: 10px; display: block; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.2); }
-    .metrics { margin-top: 6px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 5px; }
-
-    .quick-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px; background: var(--bg);
-      scrollbar-width: none; flex-shrink: 0;
-    }
-    .quick-bar::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0; background: var(--panel); border: 1px solid var(--border);
-      color: #cbd5e1; font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
-    }
-
-    #attachBar {
-      display: none; padding: 8px 12px; background: var(--panel2);
-      border-top: 1px solid var(--border); align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
-    }
-    #attachBar.show { display: flex; }
-    .attach-left { display: flex; align-items: center; gap: 10px; }
-    #attachThumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; }
-
-    footer {
-      background: var(--panel); border-top: 1px solid var(--border);
-      padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; flex-shrink: 0;
-    }
-    .controls-row { display: flex; align-items: flex-end; gap: 7px; }
-    .icon-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--panel2); color: #e2e8f0;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
-    }
-    .icon-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .icon-btn.recording { background: #ef4444; border-color: #ef4444; color: #fff; animation: pulse 1.1s infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    textarea {
-      flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 18px; padding: 10px 13px; font-size: 14.5px; font-family: inherit;
-      resize: none; max-height: 100px; min-height: 40px; outline: none;
-    }
-    .send-btn {
-      background: var(--accent); border: none; color: #fff; font-weight: 700;
-      height: 40px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; cursor: pointer; flex-shrink: 0;
-    }
-    .send-btn.stop { background: #ef4444; }
-
-    /* ================= GEMINI-STYLE LIVE VOICE CALL VIEW ================= */
-    #callView {
-      position: fixed;
-      inset: 0;
-      background: #03050a;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 100;
-      overflow: hidden;
-      padding: 14px 16px 26px;
-    }
-    #callView.open { display: flex; }
-
-    .aurora {
-      position: absolute;
-      left: -15%;
-      right: -15%;
-      bottom: -135px;
-      height: 360px;
-      background: radial-gradient(ellipse at 50% 80%, rgba(56, 139, 255, 0.55) 0%, rgba(37, 99, 235, 0.24) 42%, rgba(3, 5, 10, 0) 75%);
-      pointer-events: none;
-      z-index: 0;
-      transition: transform 0.1s ease;
-    }
-    #callView.state-thinking .aurora {
-      background: radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.58) 0%, rgba(59, 130, 246, 0.25) 45%, rgba(3, 5, 10, 0) 75%);
-    }
-    #callView.state-speaking .aurora {
-      background: radial-gradient(ellipse at 50% 80%, rgba(56, 189, 248, 0.72) 0%, rgba(59, 130, 246, 0.34) 45%, rgba(3, 5, 10, 0) 75%);
-    }
-
-    .call-top-card {
-      position: relative;
-      z-index: 2;
-      background: rgba(24, 28, 38, 0.92);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 22px;
-      padding: 13px 14px;
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .call-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .call-top-info { display: flex; align-items: center; gap: 12px; }
-    .spark-sm { width: 32px; height: 32px; }
-    .call-title-line { font-size: 15px; font-weight: 600; color: #f8fafc; }
-    .call-timer { font-weight: 400; color: #94a3b8; font-variant-numeric: tabular-nums; }
-    .call-sub-state { font-size: 13px; color: #cbd5e1; margin-top: 1px; }
-    .model-pill {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .call-top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .call-hangup-pill {
-      background: #e26d63;
-      color: #190908;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .call-mute-pill {
-      background: rgba(255,255,255,0.13);
-      color: #f8fafc;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .call-mute-pill.muted { background: #f8fafc; color: #0f172a; }
-
-    .call-center {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px 10px;
-      gap: 15px;
-      overflow-y: auto;
-    }
-    .spark-lg {
-      width: 50px;
-      height: 50px;
-      filter: drop-shadow(0 0 18px rgba(96, 165, 250, 0.55));
-    }
-    #callView.state-thinking .spark-lg { animation: spinSlow 1.8s linear infinite; }
-    #callView.state-speaking .spark-lg { animation: sparkPulse 0.8s ease-in-out infinite; }
-    @keyframes spinSlow { from { transform: rotate(0deg) scale(1.05); } to { transform: rotate(360deg) scale(1.05); } }
-    @keyframes sparkPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
-
-    #callCamWrap {
-      display: none;
-      position: relative;
-      width: 100%;
-      max-width: 310px;
-      aspect-ratio: 4/3;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
-    }
-    #callCamWrap.open { display: block; }
-    #callVideo { width: 100%; height: 100%; object-fit: cover; }
-    .call-flip-btn {
-      position: absolute; top: 10px; right: 10px;
-      background: rgba(0,0,0,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; cursor: pointer;
-    }
-
-    #callMainText {
-      font-size: 23px;
-      font-weight: 500;
-      color: #f1f5f9;
-      line-height: 1.42;
-      max-width: 92%;
-    }
-    #callMainText.long { font-size: 17.5px; color: #e2e8f0; }
-    #callUserCaption {
-      font-size: 14.5px;
-      color: #93c5fd;
-      min-height: 22px;
-      max-width: 90%;
-    }
-    #callPerfLine { font-size: 11.5px; color: #64748b; }
-
-    .call-dock {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 0 4px;
-    }
-    .dock-circle {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.11);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .dock-circle.active { background: #2563eb; border-color: #60a5fa; }
-    .dock-circle.muted { background: #f8fafc; color: #0f172a; }
-
-    .voice-orb {
-      flex: 1;
-      max-width: 136px;
-      height: 60px;
-      border-radius: 999px;
-      background: radial-gradient(ellipse at 50% 115%, #93c5fd 0%, #2563eb 42%, #050811 76%);
-      border: 1px solid rgba(147, 197, 253, 0.34);
-      box-shadow: 0 6px 26px rgba(59, 130, 246, 0.38), inset 0 -6px 14px rgba(147, 197, 253, 0.42);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: transform 0.12s ease;
-    }
-    .voice-orb:active { transform: scale(0.95); }
-    .eq-bar {
-      width: 4px;
-      height: 9px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.92);
-      transition: height 0.08s ease;
-    }
-    #callView.state-listening .eq-bar { animation: eqListen 1.2s ease-in-out infinite; }
-    #callView.state-active-voice .eq-bar { animation: eqSpeak 0.36s ease-in-out infinite; }
-    #callView.state-thinking .eq-bar { animation: eqThink 0.7s ease-in-out infinite; }
-    .eq-bar:nth-child(2) { animation-delay: 0.12s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.24s; }
-    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
-    .eq-bar:nth-child(5) { animation-delay: 0.05s; }
-    @keyframes eqListen { 0%, 100% { height: 8px; } 50% { height: 15px; } }
-    @keyframes eqSpeak { 0%, 100% { height: 9px; } 50% { height: 30px; } }
-    @keyframes eqThink { 0%, 100% { height: 7px; opacity: 0.5; } 50% { height: 18px; opacity: 1; } }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#faf8f1" />
+  <title>Local AI · Away Edition</title>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
+  <!-- Small, offline UI icons. No remote fonts, scripts, or image assets. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="m11 5-5 4H2v6h4l5 4V5ZM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7M7 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-end" viewBox="0 0 24 24"><path d="M3 11c5-5 13-5 18 0l-3 4-4-2v-2h-4v2l-4 2-3-4Z"/></symbol>
+  </svg>
 
-  <!-- ================= GEMINI-STYLE LIVE VOICE CALL OVERLAY ================= -->
-  <div id="callView" class="state-listening">
-    <div id="auroraEl" class="aurora"></div>
-
-    <div class="call-top-card">
-      <div class="call-top-row">
-        <div class="call-top-info">
-          <svg class="spark-sm" viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="gSpark" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#34d399"/>
-                <stop offset="48%" stop-color="#60a5fa"/>
-                <stop offset="100%" stop-color="#a855f7"/>
-              </linearGradient>
-            </defs>
-            <path d="M32 4C34 21 43 30 60 32C43 34 34 43 32 60C30 43 21 34 4 32C21 30 30 21 32 4Z" fill="url(#gSpark)"/>
-          </svg>
-          <div>
-            <div class="call-title-line">Live with Local AI <span class="call-timer">• <span id="callTimer">00:00</span></span></div>
-            <div id="callSubState" class="call-sub-state">Listening...</div>
+  <!-- Voice is a browser session, not cellular-call integration. -->
+  <div id="callView" class="state-listening" aria-label="Local voice session">
+    <header class="voice-header">
+      <div class="jersey-band" aria-hidden="true"></div>
+      <div class="voice-heading">
+        <button class="icon-button" onclick="endLiveCall()" aria-label="Back to chat, ending voice session"><svg class="icon"><use href="#i-back"/></svg></button>
+        <div class="voice-title"><h1>Voice session</h1><p>ON YOUR DEVICE <span id="callTimer">00:00</span></p></div>
+        <details class="menu">
+          <summary aria-label="Voice session options"><svg class="icon"><use href="#i-more"/></svg></summary>
+          <div class="menu-panel">
+            <span class="menu-heading">SESSION TOOLS</span>
+            <button id="topMuteBtn" onclick="toggleCallMute()"><svg class="icon"><use href="#i-mic"/></svg><span id="topMuteLabel">Mute</span></button>
+            <button onclick="exportTimings()">Export timings</button>
+            <button onclick="exportTranscript()">Export transcript</button>
+            <button onclick="endLiveCall()">End session</button>
           </div>
-        </div>
-        <span id="activeBrainBadge" class="model-pill">⚡ LFM2-1.2B</span>
+        </details>
       </div>
-      <div class="call-top-btns">
-        <button class="call-hangup-pill" onclick="endLiveCall()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
-          End session
-        </button>
-        <button id="topMuteBtn" class="call-mute-pill" onclick="toggleCallMute()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>
-          <span id="topMuteLabel">Mute</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="call-center">
-      <div id="callCamWrap">
-        <video id="callVideo" autoplay playsinline muted></video>
-        <button class="call-flip-btn" onclick="flipCamera()">Flip Cam</button>
-      </div>
-
-      <svg id="centerSpark" class="spark-lg" viewBox="0 0 64 64" fill="none">
-        <path d="M32 4C34 21 43 30 60 32C43 34 34 43 32 60C30 43 21 34 4 32C21 30 30 21 32 4Z" fill="url(#gSpark)"/>
-      </svg>
-
-      <div id="callMainText">Your move, Ahmed!</div>
-      <div id="callUserCaption">Speak naturally — Piper Neural Voice & LFM2-1.2B ready</div>
-      <div id="callPerfLine">100% Offline Multi-Model • LFM2-1.2B + SmolVLM2-500M + Piper TTS</div>
-      <img id="callImageThumb" alt="Selected photo" style="display:none;max-width:80px;max-height:80px;object-fit:contain;margin:4px auto" />
-      <div id="callImageStatus" style="font-size:12px;color:var(--muted);margin:4px">No selected photo. Camera preview alone does not send an image.</div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
-        <button id="callAskImageBtn" class="chip" onclick="askAboutImage()">Ask about image</button>
-        <button class="chip" onclick="askAboutCamera()">Ask camera frame</button>
-        <button class="chip" onclick="useTextMode()">Text mode</button>
-        <button class="chip" onclick="clearAttachment()">Remove image</button>
-      </div>
-      <button class="chip" onclick="assistantAudit.markHeard()">Mark: I heard audio</button>
-      <button class="chip" onclick="exportTimings()">Export timings</button>
-    </div>
-
-    <div class="call-dock">
-      <button id="dockCamBtn" class="dock-circle" title="Live Camera (SmolVLM2-500M)" onclick="toggleLiveCamera()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg>
-      </button>
-      <button class="dock-circle" title="Share Photo" onclick="document.getElementById('fileInput').click()">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m12 8-4 4M12 8l4 4M12 8v8"/></svg>
-      </button>
-      <button id="voiceOrb" class="voice-orb" title="Tap to Speak / Interrupt" onclick="onOrbTap()">
-        <span class="eq-bar" id="eq0"></span>
-        <span class="eq-bar" id="eq1"></span>
-        <span class="eq-bar" id="eq2"></span>
-        <span class="eq-bar" id="eq3"></span>
-        <span class="eq-bar" id="eq4"></span>
-      </button>
-      <button id="dockMuteBtn" class="dock-circle" title="Mute Mic" onclick="toggleCallMute()">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg>
-      </button>
-      <button class="dock-circle" title="End Call" onclick="endLiveCall()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- ================= STANDARD CHAT VIEW ================= -->
-  <div id="chatView">
-    <header>
-      <div class="brand">
-      <div id="statusDot" class="dot"></div>
-        <div style="min-width:0;">
-          <div class="title">V70 FE • Multi-Model AI</div>
-          <div class="subtitle">Local models • status checked below</div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button class="pill-btn live-cta" onclick="startLiveCall()">✨ Voice Session</button>
-        <button id="ttsBtn" class="pill-btn icon-only active" title="Neural Voice On/Off" onclick="toggleTTS()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        </button>
-        <button class="pill-btn icon-only" title="Clear Chat" onclick="clearChat()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
-        </button>
-      </div>
+      <div class="voice-status"><span id="callSubState" role="status">Tap Speak to begin</span><span id="activeBrainBadge" class="model-pill">LFM2 text mode</span></div>
     </header>
 
-    <div class="specialist-strip">
-      <span class="spec-badge"><span id="dotVoice" class="spec-dot"></span> ⚡ Voice: LFM2-1.2B (:8080)</span>
-      <span class="spec-badge"><span id="dotVision" class="spec-dot"></span> 👁️ Camera: SmolVLM2-500M (:8081)</span>
-      <span class="spec-badge"><span id="dotTts" class="spec-dot"></span> 🎙️ Neural TTS: Piper VITS (:8082)</span>
-    </div>
-
-    <div id="cameraDrawer">
-      <video id="liveVideo" autoplay playsinline muted></video>
-      <div class="cam-overlay">
-        <span class="cam-badge">● SmolVLM2-500M FAST CAM</span>
-        <div style="display:flex; gap:6px;">
-          <button onclick="flipCamera()">Flip</button>
-          <button onclick="toggleLiveCamera()">Close</button>
+    <main class="call-center" aria-label="Voice conversation">
+      <section class="answer-card">
+        <div class="section-heading"><span class="eyebrow">YOUR ASSISTANT</span><span id="centerSpark" class="signal-mark" aria-hidden="true"></span></div>
+        <div id="callMainText">Push to talk</div>
+      </section>
+      <section class="caption-card">
+        <span class="eyebrow">YOU</span>
+        <div id="callUserCaption">Tap Speak, talk, then tap Finish. Local speech recognition only.</div>
+      </section>
+      <details id="imagePanel" class="voice-detail">
+        <summary>Images &amp; camera <span class="detail-chevron" aria-hidden="true">+</span></summary>
+        <div class="detail-body">
+          <div id="callCamWrap">
+            <video id="callVideo" autoplay playsinline muted></video>
+            <div class="camera-actions"><span>Preview only</span><button onclick="flipCamera()">Flip camera</button></div>
+          </div>
+          <div class="selected-image"><img id="callImageThumb" alt="Selected photo" style="display:none"/><p id="callImageStatus">No photo selected. Camera preview does not send an image.</p></div>
+          <div class="image-actions">
+            <button id="callAskImageBtn" class="primary-soft" onclick="askAboutImage()">Ask about image</button>
+            <button onclick="askAboutCamera()">Ask camera frame</button>
+            <button onclick="useTextMode()">Text mode</button>
+            <button onclick="clearAttachment()">Remove image</button>
+          </div>
         </div>
-      </div>
-    </div>
-
-    <div id="chat">
-      <div class="msg bot">Local English assistant. Text generation and Piper run on your phone. Voice input requires the separate local Whisper service; there is no remote ASR fallback.
-
-New image analysis may take about 30 seconds on the CPU. The camera stays separate from ordinary text questions.
-
-Transcripts are saved in this browser until you clear them. Cellular calls are out of scope.</div>
-    </div>
-    <div id="asrStatus" style="padding:8px;color:var(--muted);font-size:12px">Checking local ASR…</div>
-    <div class="quick-bar">
-      <button class="chip" onclick="startLiveCall()">✨ Start Voice Session</button>
-      <button class="chip" onclick="testNeuralVoice()">🔊 Test Human Voice</button>
-      <button class="chip" onclick="quickAsk('Hey! Introduce yourself in two short sentences.')">⚡ Test Speed</button>
-      <button class="chip" onclick="askAboutImage()">Ask about image</button>
-      <button class="chip" onclick="askAboutCamera()">Ask camera frame</button>
-    </div>
-
-    <div class="quick-bar"><button class="chip" onclick="useTextMode()">Text mode</button><button class="chip" onclick="exportTranscript()">Export transcript</button><button class="chip" onclick="exportTimings()">Export timings</button><button class="chip" onclick="assistantAudit.markHeard()">Mark: I heard audio</button></div>
-    <div id="attachBar">
-      <div class="attach-left">
-        <img id="attachThumb" src="" alt="preview" />
-        <div style="font-size:12px;">
-          <div style="font-weight:600;">Photo attached → SmolVLM2-500M</div>
-          <div id="attachInfo" style="color:var(--muted);font-size:11px;">Ready to analyze</div>
+      </details>
+      <details class="voice-detail timing-detail">
+        <summary>Timing &amp; playback <span class="detail-chevron" aria-hidden="true">+</span></summary>
+        <div class="detail-body">
+          <p id="callPerfLine">Stage timings appear after a reply. Software playback is not a human-heard measurement.</p>
+          <button class="heard-button" onclick="assistantAudit.markHeard()"><svg class="icon"><use href="#i-check"/></svg>Mark: I heard audio</button>
+          <p class="fine-print">For timing checks only. Tap after you hear the reply; reaction time is included.</p>
+          <button class="plain-action" onclick="exportTimings()">Export timings</button>
         </div>
-      </div>
-      <button class="pill-btn" onclick="clearAttachment()">✕ Remove</button>
-    </div>
+      </details>
+    </main>
 
-    <footer>
-      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFile(event)" />
-      <div class="controls-row">
-        <button class="icon-btn" title="Photo / Gallery" onclick="document.getElementById('fileInput').click()">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-        <button id="camBtn" class="icon-btn" title="Live Camera" onclick="toggleLiveCamera()">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg>
-        </button>
-        <button id="micBtn" class="icon-btn" title="Voice Input" onclick="toggleVoiceInput()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg>
-        </button>
-        <textarea id="promptInput" rows="1" placeholder="Message LFM2-1.2B (or attach photo for SmolVLM2)..." oninput="autoGrow(this)"></textarea>
-        <button id="sendBtn" class="send-btn" onclick="onSendClick()">Send</button>
-      </div>
-    </footer>
+    <div class="voice-footer">
+      <p class="voice-help">Tap Speak to start · tap again to finish or stop</p>
+      <nav class="call-dock" aria-label="Voice controls">
+        <button id="dockPhotoBtn" class="dock-control" onclick="document.getElementById('fileInput').click()"><svg class="icon"><use href="#i-photo"/></svg><span>Photo</span></button>
+        <button id="dockCamBtn" class="dock-control" onclick="toggleLiveCamera()"><svg class="icon"><use href="#i-camera"/></svg><span>Camera</span></button>
+        <button id="voiceOrb" class="voice-orb" onclick="onOrbTap()" aria-label="Start local speech input"><span class="equalizer" aria-hidden="true"><span class="eq-bar" id="eq0"></span><span class="eq-bar" id="eq1"></span><span class="eq-bar" id="eq2"></span><span class="eq-bar" id="eq3"></span><span class="eq-bar" id="eq4"></span></span><span id="voiceOrbLabel">Speak</span></button>
+        <button id="dockMuteBtn" class="dock-control" onclick="toggleCallMute()" aria-pressed="false"><svg class="icon"><use href="#i-mic"/></svg><span id="dockMuteLabel">Mute</span></button>
+        <button id="endSessionBtn" class="dock-control end-control" onclick="endLiveCall()"><svg class="icon"><use href="#i-end"/></svg><span>End</span></button>
+      </nav>
+    </div>
   </div>
 
-  <canvas id="captureCanvas" style="display:none;"></canvas>
-
+  <div id="chatView">
+    <header class="chat-header">
+      <div class="jersey-band" aria-hidden="true"></div>
+      <div class="header-row">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">L<span></span></span><div><h1>Local AI</h1><p>AWAY EDITION</p></div></div>
+        <div class="header-actions">
+          <button class="voice-cta" onclick="startLiveCall()"><svg class="icon"><use href="#i-mic"/></svg>Voice</button>
+          <details class="menu">
+            <summary aria-label="Chat options"><svg class="icon"><use href="#i-more"/></svg></summary>
+            <div class="menu-panel">
+              <span class="menu-heading">LOCAL ASSISTANT</span>
+              <button onclick="useTextMode()">Return to text mode</button>
+              <button onclick="testNeuralVoice()">Test local Piper voice</button>
+              <button onclick="assistantAudit.markHeard()">Mark: I heard audio</button>
+              <button onclick="exportTranscript()">Export transcript</button>
+              <button onclick="exportTimings()">Export timings</button>
+              <button onclick="clearChat()">Clear saved chat</button>
+              <p class="menu-note">Transcripts stay in this browser until cleared. New image analysis can take about 30 seconds on the CPU.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div class="specialist-strip" aria-label="Local service status">
+      <span class="spec-badge" title="LFM2-1.2B text model"><span id="dotVoice" class="spec-dot"></span>Text</span>
+      <span class="spec-badge" title="SmolVLM2-500M image model"><span id="dotVision" class="spec-dot"></span>Vision</span>
+      <span class="spec-badge" title="Piper local speech synthesis"><span id="dotTts" class="spec-dot"></span>Speech</span>
+      <span class="spec-badge" title="Whisper tiny.en local speech recognition"><span id="dotAsr" class="spec-dot"></span>ASR</span>
+    </div>
+    <main id="chat" aria-label="Chat conversation">
+      <div id="cameraDrawer">
+        <video id="liveVideo" autoplay playsinline muted></video>
+        <div class="camera-actions"><span>Preview only</span><button onclick="flipCamera()">Flip</button><button onclick="toggleLiveCamera()">Close</button></div>
+        <button class="camera-ask" onclick="askAboutCamera()">Ask about this camera frame <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </div>
+      <section class="welcome-card">
+        <p class="eyebrow">A LITTLE HELP, ALL YOURS</p>
+        <h2>Local intelligence.<br>In your hands.</h2>
+        <p class="welcome-copy">Speak, type, or share a photo.<br>Your models run on your phone.</p>
+        <button class="welcome-question" onclick="quickAsk('Introduce yourself in two short sentences.')">Try a question <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <p class="welcome-note">Text · Vision · Local voice</p>
+      </section>
+    </main>
+    <footer class="composer">
+      <div id="attachBar">
+        <div class="attach-left"><img id="attachThumb" alt="Selected image preview"/><div class="attach-copy"><strong>Image selected</strong><span id="attachInfo">Ready to analyze</span></div></div>
+        <button class="attachment-ask" onclick="askAboutImage()">Analyze</button>
+        <button class="icon-button" onclick="clearAttachment()" aria-label="Remove selected image"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="composer-field"><textarea id="promptInput" rows="1" placeholder="Ask your local assistant…" aria-label="Message your local assistant" oninput="autoGrow(this)"></textarea><button id="sendBtn" class="send-btn" onclick="onSendClick()">Send</button></div>
+      <nav class="composer-tools" aria-label="Input and audio controls">
+        <button id="micBtn" class="tool-button" onclick="toggleVoiceInput()" aria-label="Start local speech input"><svg class="icon"><use href="#i-mic"/></svg><span id="micLabel">Speak</span></button>
+        <button id="photoBtn" class="tool-button" onclick="document.getElementById('fileInput').click()"><svg class="icon"><use href="#i-photo"/></svg><span>Photo</span></button>
+        <button id="camBtn" class="tool-button" onclick="toggleLiveCamera()"><svg class="icon"><use href="#i-camera"/></svg><span>Camera</span></button>
+        <button id="ttsBtn" class="tool-button active" onclick="toggleTTS()" aria-pressed="true" aria-label="Toggle local spoken replies"><svg class="icon"><use href="#i-audio"/></svg><span id="ttsLabel">Audio</span></button>
+      </nav>
+      <div class="footer-meta"><span id="statusDot" class="dot" aria-hidden="true"></span><span id="asrStatus" role="status">Checking local speech recognition…</span><span id="chatModeBadge" class="mode-badge">Text mode</span></div>
+    </footer>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(event)" />
+  <canvas id="captureCanvas" hidden></canvas>
   <script src="core.js"></script>
   <script src="app.js"></script>
 </body>
