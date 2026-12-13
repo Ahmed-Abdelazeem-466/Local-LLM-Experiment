@@ -1,6 +1,6 @@
 # Phone assistant repairs — 13 December 2026
 
-The repaired prototype is deployed in the original `D:\Local LLM` project, and all four phone services are healthy. The frontend passes **25/25 regression tests**, Piper passes **4/4 backend tests**, and the downloaders pass **7/7 tests**. The live test captured **15 microphone turns**, of which13 reached software playback and5 received delayed human heard taps; the20-turn acceptance criterion was not met. Testing is now stopped at Ahmed's request. The deployed inference remains **CPU-only, with no GPU offload**.
+The final **Prism Glass** UI is deployed from the original `D:\Local LLM` project as build **`e9a61a7e441df14f`**, and all four phone services are healthy. It uses red, orange, and yellow triangles with a dark Gemini-style glass voice screen. The frontend passes **32/32 regression tests** and actual phone Chrome passes **42/42 UI geometry cases**. Piper passes **4/4 backend tests**, and downloaders pass **7/7 tests**. Phone screenshots were skipped at Ahmed's request. The earlier live test captured **15 microphone turns**, of which13 reached software playback and5 received delayed human heard taps; the20-turn acceptance criterion was not met. Live voice testing remains stopped. Inference is still **CPU-only, with no GPU offload**.
 
 ## Backup and rollback checkpoints
 
@@ -20,6 +20,10 @@ Git baseline: `21a402a37c2a149428913d01f3c342691c23990a`. Weights, vendor checko
 | `1bda1a1` | Clean UTF-8 host-test runner and actual exit-code summary; closed test pipes; explicitly labeled browser-fixture stage summary. |
 | `329da10` | Save the earlier results after Ahmed deferred live testing at19:26. |
 | `5ebbe5b` | Fix voice-screen image controls and photo-versus-camera priority; expand to25 frontend regressions; preserve the stopped live microphone summary. |
+| `6e27372` | Closed partial voice test and final pre-redesign checkpoint. |
+| `5a59d2d` | First away-shirt UI,31 regressions and42 layout cases. Ahmed subsequently rejected its cream/red/gold visual theme. |
+| `eed8b0f` | Final red/orange/yellow Prism Glass UI and Gemini-style voice screen;32 regressions and42 phone-Chrome layout cases pass. |
+| `334fa0b` | Sourced local-model recommendations, cloud-selector opinion, reproducible context-cache estimates, actual phone memory snapshot, and delivery verifier. |
 
 No replacement text/vision LLM was downloaded or deployed. No APK work was started. Cellular-call answering is out of scope; the visible UI now says **Voice Session**. Some internal `Call` function names remain for compatibility, but they control only the owner's browser voice session.
 
@@ -32,16 +36,16 @@ No replacement text/vision LLM was downloaded or deployed. No APK work was start
 | `webui/app.js` — speech | Local WebAudio PCM capture; RMS speech activity threshold; 700 ms silence endpoint; 20 s capture cap; 16 kHz WAV; local Whisper multipart POST; visible ASR failures; Stop rejects stale transcripts. No browser recognition or system-TTS fallback. | Actual microphone input worked for15 recorded turns with both radios OFF;13 reached software playback. The20-turn human-heard criterion remains incomplete. RMS endpointing is a simple VAD estimate, not a learned noise-robust detector. |
 | `webui/app.js` — evidence | Persist/export timing records; keep playback onset separate from a first-valid human heard tap. | Tests verify tap eligibility/once-only recording and local timing save/restore. Human tap includes reaction time. |
 | `webui/app.js`; `webui/index.html` — images | Add selected-photo preview, Ask about image, Ask camera frame, Text mode, and Remove image to the voice screen. A gallery photo takes precedence over camera preview; only the fresh-camera action replaces it. Missing-image actions do not arm vision. | Five new positive regressions pass. UI correction deployed and reloaded successfully. Full gallery-picker/image-inference workflow was not retested after Ahmed ended live testing. |
-| `webui/core.js` | Shared SSE/UTF-8 parser, pair-preserving conservative character/token context budget, sentence chunker with length/time fallback and split-decimal handling, resampler/WAV encoder. | **25/25** total frontend regressions in `review/frontend-regression-results.json`. Context cost is an estimate, not an embedded tokenizer. |
+| `webui/core.js` | Shared SSE/UTF-8 parser, pair-preserving conservative character/token context budget, sentence chunker with length/time fallback and split-decimal handling, resampler/WAV encoder. | **32/32** total frontend regressions in `review/frontend-regression-results.json`. Context cost is an estimate, not an embedded tokenizer. |
 | `multimodel/TtsServer.java` | Bounded request line/headers/body/text; POST UTF-8 text/plain plus GET compatibility; single bounded synthesis executor; bounded connections; responsive health; 429 overload; loopback CORS origins including ports; `TTS_THREADS`; mock mode. | **4/4** host integration tests. Native Android jar built and actual Chrome POST/playback passed. A synthesis already executing inside JNI cannot be preempted; Stop cancels client work/output, not native compute already underway. |
 | `tools/build-tts.ps1` | Compile release11 classes, package classes jar for d8, use Android35 library, verify candidate dex jar before replacing deployment artifact. | Final Android jar **20,892 bytes**, with `classes.dex`. Existing JDK/SDK only. |
 | `tools/download_asset.py`; `models/download_models.py`; `models/fast_dl.py`; `multimodel/download_multimodel.py` | Relative/configurable paths, `.part`, validated range responses, hash required, atomic completion, guarded entry points. Fix EOF for responses without Content-Length. | **7/7** localhost fixtures: missing pin, complete-file verification, ignored Range, interrupted resume, wrong range, hash mismatch, lengthless response. No LLM download was run. |
-| `tools/phone.ps1`; `start_phone_ai.bat`; `stop_phone_ai.bat`; `start_on_phone.sh`; `.gitattributes` | Separate deploy/start; seven-file allowlist; staged SHA-256 verification; old phone copies; content build ID; startup health deadline; dynamically selected single device; ADB port5038; tracked project PIDs; no broad process kills; configurable TTS mask; LF shell files. | Actual repeated deployments/restarts and four-service health gate pass. Startup correctly failed before the unsupported Whisper argument was removed. Final native Piper thread check: all **20 observed threads allowed CPUs4–7**. |
+| `tools/phone.ps1`; `start_phone_ai.bat`; `stop_phone_ai.bat`; `start_on_phone.sh`; `.gitattributes` | Separate deploy/start; eight-file allowlist including `theme.css`; staged SHA-256 verification; old phone copies; content build ID; startup health deadline; dynamically selected single device; ADB port5038; tracked project PIDs; no broad process kills; configurable TTS mask; LF shell files. | Actual repeated deployments/restarts and four-service health gate pass. Startup correctly failed before the unsupported Whisper argument was removed. Final native Piper thread check: all **20 observed threads allowed CPUs4–7**. |
 | `tools/build-asr.ps1`; `tools/fetch-asr.mjs`; `review/asr-asset.json` | Pinned whisper.cpp source; authoritative model hash verification; ARM64 static CPU build; use existing SDK; Node fetcher replaces broken isolated-Python fetch path. | Native ASR build and actual phone inference pass. Source commit `c331e9ca30b539cb5104150cabd654b6d6cd011c`; tiny.en size77,704,715 bytes. |
 | `tools/try-vulkan.ps1` | Separate candidate build directory; preserve working CPU binary; intended encoder-only comparison with LLM layers on CPU. | Configure blocked by missing SPIRV-Headers package. No GPU phone benchmark or speedup claim. |
 | `verify_multimodel.py`; `tools/phone-audit.mjs`; `tools/phone-browser.mjs` | Replace hard-coded forwards/paths and non-streamed latency labels. Own temporary forwards; fail health checks; record network state; measure SSE stages; controlled affinity A/B; separate fresh/cache vision; actual Chrome smoke/fixture checks. | Browser live collector ran20:06–20:16 and stopped at its ten-minute deadline. All40 radio-state samples were offline; initial network settings were restored. No further live round was started after the user's stop instruction. |
 | `tools/summarize-live.mjs`; `review/live-voice-summary.json` | Reproducible per-turn stage deltas and sample-counted median/p90/range statistics from actual phone microphone records. |15 microphone turns,14 first-text timestamps,13 playback timestamps,5 delayed heard taps. Missing or delayed evidence is preserved, not fabricated. |
-| `review/frontend-regression.mjs`; `review/tts-server-tests.py`; `review/tooling-tests.py` | Positive regressions, backend/mock HTTP checks, downloader fixture server. | **25 + 4 + 7 pass**. These counts are software tests, **not 20 live voice turns**. |
+| `review/frontend-regression.mjs`; `review/tts-server-tests.py`; `review/tooling-tests.py` | Positive regressions, backend/mock HTTP checks, downloader fixture server. | **32 + 4 + 7 pass**. These counts are software tests, **not 20 live voice turns**. |
 | `tools/test-host.mjs`; `review/host-test-results.json` | Run the installed host Python with explicit subprocess status and clean UTF-8 logs. | Final actual exit codes0 for both suites: 4 Piper tests, 7 downloader tests. |
 | `tools/integrate-ui.mjs`; `tools/harden-asr-ui.mjs`; `review/*-change-notes.md` | Saved migration/patch helpers and initial agent notes. | Main final status is this work log; initial notes retain earlier tool limitations that were subsequently resolved. |
 
@@ -123,19 +127,20 @@ The five new image regressions pass, bringing the suite to25/25. The updated UI 
 
 ## Deployment and integrity
 
-Final deployed build: **`64a4306b7d2e30c4`**, deployed20:21 with the image-control correction. All four `/health` endpoints returned HTTP200 and the local Chrome UI reloaded successfully. The earlier live voice run used build`f65d6c18ea16e3ea`; its measurements are not relabeled as results from the later UI correction. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
+Final deployed build: **`e9a61a7e441df14f`**, deployed at about21:18 with the final Prism Glass theme. All four `/health` endpoints returned HTTP200 and the actual Chrome layout audit passed. The tracked service PIDs remained7200/7202/7204/7205 throughout these cosmetic deployments; no inference-service restart occurred. The earlier live voice run used build`f65d6c18ea16e3ea`; its measurements are not relabeled as results from the later UI correction. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
 
 | Local source | Phone target under `/data/local/tmp/v70ai/` |
 |---|---|
 | `start_on_phone.sh` | `start.sh` |
 | `webui/index.html` | `webui/index.html` |
+| `webui/theme.css` | `webui/theme.css` |
 | `webui/core.js` | `webui/core.js` |
 | `webui/app.js` | `webui/app.js` |
 | `multimodel/tts_server.jar` | `tts/tts_server.jar` |
 | `whisper.cpp/build-android/bin/whisper-server-stripped` | `whisper-server` |
 | `asr/ggml-tiny.en.bin` | `asr/ggml-tiny.en.bin` |
 
-Every file was SHA-256 verified on the phone before replacement. All hashes and source paths are in `review/deployment.json`. Final launcher/app/jar hashes were read back again at18:48. Existing `llama-server`, text/vision weights, projector, JNI libraries, and Piper voice assets were untouched. The build ID is generated metadata in `build-id.txt`; tracked runtime PID files and logs are generated by startup. A temporary accessibility dump `ui-audit.xml` was created for local inspection, not used as application code.
+All eight files were SHA-256 verified on the phone before replacement. All hashes and source paths are in `review/deployment.json`; `tools/verify-delivery.mjs` compares the final local sources against this manifest. The launcher, TTS jar, and ASR assets were unchanged in the UI stage. Earlier repair hashes had also been read back at18:48. Existing `llama-server`, text/vision weights, projector, JNI libraries, and Piper voice assets were untouched. The build ID is generated metadata in `build-id.txt`; tracked runtime PID files and logs are generated by startup. A temporary accessibility dump `ui-audit.xml` was created for local inspection, not used as application code.
 
 Phone rollback copies are under `/data/local/tmp/v70ai/.backups/<build-id>/`. Each directory contains only files that existed before that deployment; the first new build did not have old `app.js`, `core.js`, or ASR files to copy. To restore the pre-repair phone application, first stop the tracked repaired services, then restore the pulled files in `review/phone-before` or the original full backup's deployment assets and restart the original launcher. Do not assume the latest phone backup is the original version.
 
@@ -176,6 +181,37 @@ The scripts default to this computer's installed ADB/Node locations, with parame
 **Inference does not use the GPU.** The installed llama-server is the CPU build at commit`0bc838c`; Whisper is also built for CPU and launched with no GPU, and Piper uses CPU synthesis. Text and vision inference use four big cores4–7; Piper's final mask is also4–7 with two synthesis threads. These services share those cores rather than each receiving a separate set of four.
 
 The phone's RAM holds model weights, caches, and working buffers; RAM is storage for active computation, not a compute engine. A mobile GPU can potentially accelerate supported tensor operations, especially vision encoding, but requires a compatible backend and does not automatically make every small model faster. The planned encoder-only Vulkan build was blocked before deployment, so there is no measured GPU speedup on this phone. It would be a latency experiment, not a fix for weak reasoning or factual errors.
+
+
+## Final UI redesign and proof
+
+Ahmed first requested Spain away-shirt inspiration, then explicitly rejected the cream theme and requested **red/orange/yellow triangles with the old glassy Gemini-style voice design**. The final version follows that latest instruction.
+
+| Files / checkpoint | Final change and reason | Proof / remaining limit |
+|---|---|---|
+| `webui/index.html`, `webui/theme.css` — `eed8b0f` | Dark translucent surfaces, warm triangular facets, floating glass voice header, centered triangular emblem, open response canvas, warm aurora, rounded glass dock. Replace the rejected cream/card-heavy voice look. |32/32 frontend regressions and42/42 actual Chrome geometry cases. Screenshots were skipped; no screenshot-based visual approval is claimed. |
+| `webui/index.html`, `webui/theme.css` — `5a59d2d`, retained in `eed8b0f` | Separate scrolling conversation from stable header/composer/dock;44px minimum controls; wrapping; message+Send row plus four input tools; selected-image actions beside preview; collapsible advanced tools; safe areas and zoom. | Narrow and short-height cases pass. Short-height approximates keyboard space, not a physical keyboard test. No gallery-picker/inference acceptance rerun. |
+| `webui/app.js` — `5a59d2d`, `eed8b0f` | Truthful Speak/Finish/Wait/Stop, Mute/Unmute and Audio/Quiet labels with aria state; shared image feedback; camera-container expansion; voice error panel; timer reset. UI identity is `prism-glass-20261213-v3`. | Original25 reliability checks retained, seven UI checks added. No model, context, launcher, or cloud-integration change. |
+| `tools/phone-ui-layout.mjs`, `review/ui-layout-results.json` — `eed8b0f` | Scoped ADB/CDP geometry fixtures in the existing localhost tab. Check touch targets, visible-control intersections, text wrapping, pinned regions, and root bounds. |42/42 cases; zero script exceptions; no new inference records; page and viewport override restored; temporary forward removed. No screen capture or foreground switching. |
+| `tools/phone.ps1`, `review/deployment.json` — `5a59d2d`, `eed8b0f` | Add offline theme.css to safe deployment; retain eight-file hashes and phone backups. | Final build e9a61a7e441df14f; all four services healthy without restart. |
+
+Six states cover ordinary, long-text, and selected-image versions of chat and voice. Seven CSS viewports are the actual phone,320×640,360×740,412×892,320×360 short-height,640×360 landscape, and768×1024. They are stress sizes in one real Android Chrome instance, not seven physical devices.
+
+The audit uses fractional visualViewport bounds instead of rounded innerWidth/innerHeight. Explicit closed-details child CSS prevents hidden content boxes without weakening intersection checks. The first glass audit detected decorative-aurora horizontal overflow; its width was constrained, and all42 cases passed on rerun.
+
+During final UI checking, **Wi-Fi ON / mobile data OFF / airplane mode OFF** remained unchanged. No microphone, model generation, or acoustic measurement ran. Synthetic DOM samples were not saved as transcript or inference records. An earlier screenshot attempt captured the foreground app instead of the background assistant; those files are not UI proof and are not delivered. No further captures were made after Ahmed selected Skip phone screenshots.
+
+Latest frontend proof is review/frontend-regression-results.json at about21:18. The full console output is saved in ignored review/frontend-final-console.log. Piper and downloader fixtures were rerun at about20:59; both subprocess exit codes are0 in review/host-test-results.json.
+
+## Model recommendations and context RAM guide
+
+Checkpoint `334fa0b` saves **MODEL_TEST_PLAN.md**, with19 source references and a four-model shortlist: LFM2.5-1.2B, LFM3-1.7B, Qwen3.5-2B, and Qwen3-4B-Instruct-2507. It recommends one small local default plus an explicit optional Gemini/Claude selector, starting local voice at2K–4K. These are proposed trials, not installed integrations or phone model benchmarks.
+
+The guide separates weight files, FP16 KV cache, and runtime overhead. It includes eight context lengths from2K to256K, model-specific attention dimensions, bounded-sliding/recurrent assumptions, and weights-plus-cache budgets. LFM2.5 above32K is marked beyond published support. tools/context-memory.mjs reproduces review/context-memory-estimates.json.
+
+The actual read-only snapshot at about20:47 recorded **11.18 GiB physical RAM** and **4.35 GiB available**. Swap is separate, not additional physical RAM. No actual KV allocation was measured. Native contexts remain2,048 tokens and the approximate frontend1,300-token budget is unchanged.
+
+The guide explains remote API context, costs, quotas, data handling, and why chat subscriptions do not provide unlimited external API usage. No replacement LLM was downloaded; no Gemini/Claude key or integration was added. tools/verify-delivery.mjs checks final test counts, source hashes, report references, and the exact launcher embedded earlier. tools/finalize-work-log.mjs applies these final documentation changes with guarded replacements; it does not alter source or phone services.
 
 ## Final deployed start.sh
 
