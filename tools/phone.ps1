@@ -15,7 +15,7 @@ $devices=@((Adb @('devices')) -split '\r?\n'|ForEach-Object{if($_ -match '^(\S+)
 if($Serial){if($devices -notcontains $Serial){throw 'Selected device is not online'}}elseif($devices.Count -eq 1){$Serial=$devices[0]}else{throw "Expected exactly one online phone; found $($devices.Count)"}
 function Device([string[]]$Arguments){Adb (@('-s',$Serial)+$Arguments)}
 function Sources {
- $items=@(@{Local='start_on_phone.sh';Target='start.sh'},@{Local='webui/index.html';Target='webui/index.html'},@{Local='webui/theme.css';Target='webui/theme.css'},@{Local='webui/core.js';Target='webui/core.js'},@{Local='webui/app.js';Target='webui/app.js'},@{Local='multimodel/tts_server.jar';Target='tts/tts_server.jar'})
+ $items=@(@{Local='start_on_phone.sh';Target='start.sh'},@{Local='webui/index.html';Target='webui/index.html'},@{Local='webui/theme.css';Target='webui/theme.css'},@{Local='webui/glass-art.webp';Target='webui/glass-art.webp'},@{Local='webui/core.js';Target='webui/core.js'},@{Local='webui/app.js';Target='webui/app.js'},@{Local='multimodel/tts_server.jar';Target='tts/tts_server.jar'})
  if(Test-Path "$Root\whisper.cpp\build-android\bin\whisper-server-stripped"){
    if(!(Test-Path "$Root\asr\ggml-tiny.en.bin")){throw 'ASR binary exists but model is missing'}
    $items+=@{Local='whisper.cpp/build-android/bin/whisper-server-stripped';Target='whisper-server'}

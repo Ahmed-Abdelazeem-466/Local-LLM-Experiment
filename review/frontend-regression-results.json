@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T19:19:08.770Z",
-  "passed": 32,
-  "total": 32,
+  "at": "2026-12-13T20:07:13.511Z",
+  "passed": 35,
+  "total": 35,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -129,7 +129,19 @@
       "passed": true
     },
     {
-      "name": "prism glass uses warm triangles and a transparent voice canvas",
+      "name": "chat removes old branding/status strip and puts all four tools in a modal",
+      "passed": true
+    },
+    {
+      "name": "local picker requires explicit image input and never silently uses text instead",
+      "passed": true
+    },
+    {
+      "name": "recording finish remains accessible with the tools sheet closed",
+      "passed": true
+    },
+    {
+      "name": "clearing the transcript preserves the camera and empty-state shell",
       "passed": true
     }
   ]

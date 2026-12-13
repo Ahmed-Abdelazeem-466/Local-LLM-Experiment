@@ -16,13 +16,13 @@ const log=read('MANUS_WORK_LOG.md');
 const launcher=read('start_on_phone.sh').trim();
 const embedded=log.match(/```sh\r?\n([\s\S]*?)\r?\n```/)?.[1]?.trim();
 const checks={
-  ui:ui.success&&ui.passed===42&&ui.total===42&&ui.noInferenceAdded&&ui.pageRestored&&ui.networkUnchanged,
+  ui:ui.success&&ui.passed===42&&ui.total===42&&ui.dialogsPassed===14&&ui.pickerSwitches&&ui.storageUnchanged&&ui.noInferenceAdded&&ui.pageRestored&&ui.networkUnchanged,
   noScreenshots:ui.screenshots.startsWith('Skipped'),
-  frontend:front.passed===32&&front.total===32&&front.results.every(x=>x.passed),
-  deployment:files.length===8&&files.every(x=>x.matches),
-  report:report.length>1000&&definitions.size===19&&!missing.length,
-  workLog:log.includes(deploy.BuildId)&&log.includes('42/42')&&log.includes('32/32'),
+  frontend:front.passed===35&&front.total===35&&front.results.every(x=>x.passed),
+  deployment:files.length===9&&files.every(x=>x.matches),
+  report:report.length>1000&&definitions.size===15&&!missing.length,
+  workLog:log.includes(deploy.BuildId)&&log.includes('42/42')&&log.includes('35/35'),
   launcher:embedded===launcher
 };
-console.log(JSON.stringify({checks,success:Object.values(checks).every(Boolean),frontend:{passed:front.passed,total:front.total},ui:{passed:ui.passed,total:ui.total,noInferenceAdded:ui.noInferenceAdded,pageRestored:ui.pageRestored,network:ui.finalNetwork,screenshots:ui.screenshots},deployment:{build:deploy.BuildId,files},report:{bytes:Buffer.byteLength(report),references:definitions.size,missingCitations:missing}},null,2));
+console.log(JSON.stringify({checks,success:Object.values(checks).every(Boolean),frontend:{passed:front.passed,total:front.total},ui:{passed:ui.passed,total:ui.total,dialogsPassed:ui.dialogsPassed,pickerSwitches:ui.pickerSwitches,storageUnchanged:ui.storageUnchanged,noInferenceAdded:ui.noInferenceAdded,pageRestored:ui.pageRestored,network:ui.finalNetwork,screenshots:ui.screenshots},deployment:{build:deploy.BuildId,files},report:{bytes:Buffer.byteLength(report),references:definitions.size,missingCitations:missing}},null,2));
 if(!Object.values(checks).every(Boolean))process.exitCode=1;

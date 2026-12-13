@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "e9a61a7e441df14f",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/e9a61a7e441df14f",
+    "BuildId":  "7c271f2bfdaab1c6",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/7c271f2bfdaab1c6",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -10,12 +10,17 @@
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "b695b725019c6b5ba3a6061dd82723bba1c66e4d1184484d40e3bf32622bc8c9"
+                      "Hash":  "c11e236b2c2712552b24e48f27880c60eb4c4aaaea83c4adc09203dee99b4c7e"
                   },
                   {
                       "Local":  "webui/theme.css",
                       "Target":  "webui/theme.css",
-                      "Hash":  "75a4e2aced32e77b958cb65939395d03e65686d131f46d3cad6401f58099200c"
+                      "Hash":  "aaba399d12acbba3e2105f8da1b096bf24324c4ebc6c83b02ba1e41e404f1953"
+                  },
+                  {
+                      "Local":  "webui/glass-art.webp",
+                      "Target":  "webui/glass-art.webp",
+                      "Hash":  "df143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4"
                   },
                   {
                       "Local":  "webui/core.js",
@@ -25,7 +30,7 @@
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "359f5075a573f7865bbc51e365910babd58eb0d1a17b45fc34932caaa2729d0b"
+                      "Hash":  "70f3953f60303fb27613e148c2bbe5540f09ac695e6f4a2d1ef211d61ebcf5ce"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
@@ -43,5 +48,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-13T21:18:52.4025660+02:00"
+    "DeployedAt":  "2026-12-13T22:07:38.6091183+02:00"
 }

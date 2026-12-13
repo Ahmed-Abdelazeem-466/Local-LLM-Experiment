@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#0d0d13" />
-  <title>Local AI · Prism Glass</title>
+  <meta name="theme-color" content="#f3f5f8" />
+  <title>Local Assistant</title>
   <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
@@ -20,17 +20,18 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-end" viewBox="0 0 24 24"><path d="M3 11c5-5 13-5 18 0l-3 4-4-2v-2h-4v2l-4 2-3-4Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
   </svg>
 
   <!-- Voice is a browser session, not cellular-call integration. -->
   <div id="callView" class="state-listening" aria-label="Local voice session">
-    <div class="prism-backdrop" aria-hidden="true"></div>
-    <div class="voice-aura" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true"></div>
+
     <header class="voice-header">
-      <div class="jersey-band" aria-hidden="true"></div>
       <div class="voice-heading">
         <button class="icon-button" onclick="endLiveCall()" aria-label="Back to chat, ending voice session"><svg class="icon"><use href="#i-back"/></svg></button>
-        <div class="voice-title"><h1>Voice session</h1><p>ON YOUR DEVICE <span id="callTimer">00:00</span></p></div>
+        <div class="voice-title"><h1>Voice session</h1><p>On device <span id="callTimer">00:00</span></p></div>
         <details class="menu">
           <summary aria-label="Voice session options"><svg class="icon"><use href="#i-more"/></svg></summary>
           <div class="menu-panel">
@@ -47,17 +48,19 @@
 
     <main class="call-center" aria-label="Voice conversation">
       <section class="answer-card">
-        <div id="centerSpark" class="voice-emblem" aria-hidden="true"><span></span><span></span><span></span></div>
-        <p class="eyebrow voice-kicker">LOCAL AI LIVE</p>
+        <div id="centerSpark" class="voice-lens" aria-hidden="true"></div>
+
         <div id="callMainText">Push to talk</div>
       </section>
       <section class="caption-card">
         <span class="eyebrow">YOU</span>
-        <div id="callUserCaption">Tap Speak, talk, then tap Finish. Local speech recognition only.</div>
+        <div id="callUserCaption">Your words will appear here.</div>
       </section>
       <details id="imagePanel" class="voice-detail">
         <summary>Images &amp; camera <span class="detail-chevron" aria-hidden="true">+</span></summary>
         <div class="detail-body">
+          <div class="capture-actions"><button id="dockPhotoBtn" class="dock-control" onclick="document.getElementById('fileInput').click()"><svg class="icon"><use href="#i-photo"/></svg><span>Photo</span></button>
+        <button id="dockCamBtn" class="dock-control" onclick="toggleLiveCamera()"><svg class="icon"><use href="#i-camera"/></svg><span>Camera</span></button></div>
           <div id="callCamWrap">
             <video id="callVideo" autoplay playsinline muted></video>
             <div class="camera-actions"><span>Preview only</span><button onclick="flipCamera()">Flip camera</button></div>
@@ -83,10 +86,8 @@
     </main>
 
     <div class="voice-footer">
-      <p class="voice-help">Tap Speak to start · tap again to finish or stop</p>
+      <p class="voice-help">Local voice</p>
       <nav class="call-dock" aria-label="Voice controls">
-        <button id="dockPhotoBtn" class="dock-control" onclick="document.getElementById('fileInput').click()"><svg class="icon"><use href="#i-photo"/></svg><span>Photo</span></button>
-        <button id="dockCamBtn" class="dock-control" onclick="toggleLiveCamera()"><svg class="icon"><use href="#i-camera"/></svg><span>Camera</span></button>
         <button id="voiceOrb" class="voice-orb" onclick="onOrbTap()" aria-label="Start local speech input"><span class="equalizer" aria-hidden="true"><span class="eq-bar" id="eq0"></span><span class="eq-bar" id="eq1"></span><span class="eq-bar" id="eq2"></span><span class="eq-bar" id="eq3"></span><span class="eq-bar" id="eq4"></span></span><span id="voiceOrbLabel">Speak</span></button>
         <button id="dockMuteBtn" class="dock-control" onclick="toggleCallMute()" aria-pressed="false"><svg class="icon"><use href="#i-mic"/></svg><span id="dockMuteLabel">Mute</span></button>
         <button id="endSessionBtn" class="dock-control end-control" onclick="endLiveCall()"><svg class="icon"><use href="#i-end"/></svg><span>End</span></button>
@@ -95,65 +96,56 @@
   </div>
 
   <div id="chatView">
-    <div class="prism-backdrop" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true"></div>
     <header class="chat-header">
-      <div class="jersey-band" aria-hidden="true"></div>
       <div class="header-row">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">L<span></span></span><div><h1>Local AI</h1><p>PRISM GLASS</p></div></div>
+        <button id="modelTrigger" class="model-trigger" aria-label="Choose local model: LFM2" aria-haspopup="dialog" aria-controls="modelSheet" onclick="showSheet('modelSheet')"><span id="modelName">LFM2</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
         <div class="header-actions">
           <button class="voice-cta" onclick="startLiveCall()"><svg class="icon"><use href="#i-mic"/></svg>Voice</button>
           <details class="menu">
             <summary aria-label="Chat options"><svg class="icon"><use href="#i-more"/></svg></summary>
             <div class="menu-panel">
-              <span class="menu-heading">LOCAL ASSISTANT</span>
+              <span class="menu-heading">Conversation</span>
               <button onclick="useTextMode()">Return to text mode</button>
               <button onclick="testNeuralVoice()">Test local Piper voice</button>
               <button onclick="assistantAudit.markHeard()">Mark: I heard audio</button>
               <button onclick="exportTranscript()">Export transcript</button>
               <button onclick="exportTimings()">Export timings</button>
               <button onclick="clearChat()">Clear saved chat</button>
-              <p class="menu-note">Transcripts stay in this browser until cleared. New image analysis can take about 30 seconds on the CPU.</p>
+              <p id="asrStatus" class="menu-note" role="status">Checking speech input…</p>
             </div>
           </details>
         </div>
       </div>
     </header>
-    <div class="specialist-strip" aria-label="Local service status">
-      <span class="spec-badge" title="LFM2-1.2B text model"><span id="dotVoice" class="spec-dot"></span>Text</span>
-      <span class="spec-badge" title="SmolVLM2-500M image model"><span id="dotVision" class="spec-dot"></span>Vision</span>
-      <span class="spec-badge" title="Piper local speech synthesis"><span id="dotTts" class="spec-dot"></span>Speech</span>
-      <span class="spec-badge" title="Whisper tiny.en local speech recognition"><span id="dotAsr" class="spec-dot"></span>ASR</span>
-    </div>
     <main id="chat" aria-label="Chat conversation">
       <div id="cameraDrawer">
         <video id="liveVideo" autoplay playsinline muted></video>
         <div class="camera-actions"><span>Preview only</span><button onclick="flipCamera()">Flip</button><button onclick="toggleLiveCamera()">Close</button></div>
         <button class="camera-ask" onclick="askAboutCamera()">Ask about this camera frame <svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
-      <section class="welcome-card">
-        <p class="eyebrow">A LITTLE HELP, ALL YOURS</p>
-        <h2>Local intelligence.<br>In your hands.</h2>
-        <p class="welcome-copy">Speak, type, or share a photo.<br>Your models run on your phone.</p>
-        <button class="welcome-question" onclick="quickAsk('Introduce yourself in two short sentences.')">Try a question <svg class="icon"><use href="#i-arrow"/></svg></button>
-        <p class="welcome-note">Text · Vision · Local voice</p>
-      </section>
+      <section class="welcome-card"><h1>What’s on your mind?</h1><p>Ask your assistant, right here on your phone.</p></section>
     </main>
     <footer class="composer">
       <div id="attachBar">
-        <div class="attach-left"><img id="attachThumb" alt="Selected image preview"/><div class="attach-copy"><strong>Image selected</strong><span id="attachInfo">Ready to analyze</span></div></div>
+        <div class="attach-left"><img id="attachThumb" alt="Selected image preview"/><div class="attach-copy"><strong>Image selected</strong><span id="chatModeBadge" class="sr-only">Text mode</span><span id="attachInfo">Ready to analyze</span></div></div>
         <button class="attachment-ask" onclick="askAboutImage()">Analyze</button>
         <button class="icon-button" onclick="clearAttachment()" aria-label="Remove selected image"><svg class="icon"><use href="#i-close"/></svg></button>
       </div>
-      <div class="composer-field"><textarea id="promptInput" rows="1" placeholder="Ask your local assistant…" aria-label="Message your local assistant" oninput="autoGrow(this)"></textarea><button id="sendBtn" class="send-btn" onclick="onSendClick()">Send</button></div>
-      <nav class="composer-tools" aria-label="Input and audio controls">
-        <button id="micBtn" class="tool-button" onclick="toggleVoiceInput()" aria-label="Start local speech input"><svg class="icon"><use href="#i-mic"/></svg><span id="micLabel">Speak</span></button>
-        <button id="photoBtn" class="tool-button" onclick="document.getElementById('fileInput').click()"><svg class="icon"><use href="#i-photo"/></svg><span>Photo</span></button>
-        <button id="camBtn" class="tool-button" onclick="toggleLiveCamera()"><svg class="icon"><use href="#i-camera"/></svg><span>Camera</span></button>
-        <button id="ttsBtn" class="tool-button active" onclick="toggleTTS()" aria-pressed="true" aria-label="Toggle local spoken replies"><svg class="icon"><use href="#i-audio"/></svg><span id="ttsLabel">Audio</span></button>
-      </nav>
-      <div class="footer-meta"><span id="statusDot" class="dot" aria-hidden="true"></span><span id="asrStatus" role="status">Checking local speech recognition…</span><span id="chatModeBadge" class="mode-badge">Text mode</span></div>
+      <div class="composer-field"><button id="toolsTrigger" class="circle" aria-label="Open tools" aria-controls="toolSheet" aria-haspopup="dialog" onclick="showSheet('toolSheet')"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><textarea id="promptInput" rows="1" placeholder="Message…" aria-label="Message" oninput="autoGrow(this);syncControls()"></textarea><button id="sendBtn" class="send-btn" title="Send" aria-label="Send message" onclick="onSendClick()">Send</button></div>
+      <p id="composeHint" role="status" hidden></p>
     </footer>
   </div>
+  <dialog id="toolSheet" class="sheet" aria-labelledby="toolTitle" onclick="if(event.target===this)this.close()"><section class="sheet-body"><header><h2 id="toolTitle">Tools</h2><button class="icon-button" aria-label="Close tools" onclick="closeSheet('toolSheet')"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header><div class="tool-list">
+    <button id="micBtn" onclick="closeSheet('toolSheet');toggleVoiceInput()" aria-label="Start local speech input"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span id="micLabel">Speak</span></button>
+    <button id="photoBtn" onclick="closeSheet('toolSheet');document.getElementById('fileInput').click()"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg>Photo</button>
+    <button id="camBtn" onclick="closeSheet('toolSheet');toggleLiveCamera()"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>Camera</button>
+    <button id="ttsBtn" aria-label="Spoken replies" aria-pressed="true" onclick="toggleTTS()"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span id="ttsLabel">Audio</span><span class="audio-switch" aria-hidden="true"></span></button>
+  </div></section></dialog>
+  <dialog id="modelSheet" class="sheet" aria-labelledby="modelTitle" onclick="if(event.target===this)this.close()"><section class="sheet-body"><header><h2 id="modelTitle">On-device models</h2><button class="icon-button" aria-label="Close models" onclick="closeSheet('modelSheet')"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <button id="chooseText" class="model-choice" aria-pressed="true" onclick="chooseLocalModel('text');closeSheet('modelSheet')"><span><strong>LFM2 <small>1.2B</small></strong><em>Quick replies and conversation</em></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+    <button id="chooseVision" class="model-choice" aria-pressed="false" onclick="chooseLocalModel('vision');closeSheet('modelSheet')"><span><strong>SmolVLM2 <small>500M</small></strong><em>Questions about a photo or camera frame</em></span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+  </section></dialog>
   <input type="file" id="fileInput" accept="image/*" hidden onchange="handleFile(event)" />
   <canvas id="captureCanvas" hidden></canvas>
   <script src="core.js"></script>

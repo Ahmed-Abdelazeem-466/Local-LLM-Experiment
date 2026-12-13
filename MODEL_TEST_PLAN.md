@@ -1,6 +1,6 @@
 # Local model choices and context RAM for Ahmed's phone
 
-A small local model should remain your default, with Gemini and Claude available through an explicit online selector for harder tasks. That fits your aim of avoiding subscriptions for everyday use while keeping access to stronger models when needed. Start local tests at **2K–4K context**, not at the model's advertised maximum.
+Use **one local model picker**, not a provider menu. Keep a fast model for everyday conversation, a vision specialist for photos, and add a stronger text option only if it earns its extra wait on your phone. All inference stays on the device. Start text trials at **2K–4K context**.
 
 *Prepared by Manus AI · 13 December 2026. Recommendations only: no replacement LLM was downloaded, switched, or integrated.*
 
@@ -117,29 +117,23 @@ Swap is not additional physical RAM. Its backing was not inspected. `MemAvailabl
 
 My starting settings for a later comparison are **2K–4K for voice**, with 8K tried only when extra conversation or document context is useful. Keep a separate short voice profile rather than forcing every task through the largest context. For Qwen3-4B, prefer 2K–4K initially and unload the previous text model first. Measure peak memory and sustained latency before raising it.
 
-For long documents, use retrieval and selected chunks. If a task really needs a very large active context or stronger reasoning, send it to an explicitly selected cloud model instead.
+For long documents, retrieve selected passages locally rather than pushing the whole archive through every model.
 
 The reproducible calculations are in `tools/context-memory.mjs`; the full eight-length results are in `review/context-memory-estimates.json`. The raw phone snapshot is in `review/context-current-phone.json`.
 
-## Gemini and Claude as optional specialists
+## One picker for local models
 
-A manual provider selector is a good design for this prototype. Use **Local / Gemini / Claude**, with a visible provider and model name before sending. Add role presets later, once your own task tests show which provider helps.
+Use Claude’s model menu as the **interaction pattern**: choose the engine for the next message without leaving the conversation. The choices are your own installed models, not Anthropic or Google services.
 
-| Option | Suggested initial preset | Connection and data behavior |
+| Role | Model | Availability |
 |---|---|---|
-| Local | Everyday private voice, quick instructions, retrieval from local notes | On-phone inference; current Whisper/Piper pipeline can stay local |
-| Gemini API | Images, document questions, and general cloud assistance | Internet required; selected inputs leave the device |
-| Claude API | Coding, careful writing, and difficult instruction-following | Internet required; selected inputs leave the device |
+| Everyday | LFM2-1.2B | Installed. Good baseline for short text and voice turns. |
+| Vision | SmolVLM2-500M | Installed. Choose a photo or explicitly capture a frame. A camera preview alone should never reroute a text prompt. |
+| Stronger text | Qwen3-4B-Instruct-2507 | Candidate, not installed. Test at 2K–4K against the baseline before offering it as a third choice. |
 
-These presets are my proposed starting choices, not exclusive capabilities or a verified winner for every task. Gemini can code and Claude can work with images. The purpose of presets is to reduce your choices, not lock a model to one function.
+My recommendation is to keep Everyday and Vision in the picker now. Test LFM2.5 or LFM3 as **challengers for Everyday**, not as more nearly identical choices. Promote a stronger model when it answers your actual difficult prompts more accurately and still fits alongside Whisper and Piper. Keep the real model name visible rather than promising a “smart” tier without measurements.
 
-Full Gemini and Claude models are remote services, not GGUF weights to load into your phone's RAM. Google's open-weight **Gemma** family is separate from Gemini. Large cloud contexts use the provider's server memory; the phone holds the client data, uploads, and response, rather than the provider's model weights and KV cache. Current API documentation lists selected Gemini and Claude models with around one-million-token contexts, but limits differ by model and endpoint. [16] [17]
-
-Do not silently fall back from local to cloud. Show what data will be sent, any attachment, the approximate token/cost budget, and whether history is included. Offer a short-history mode so a model switch does not upload the entire private transcript. An offline selection should fail visibly rather than reroute.
-
-API access and chat subscriptions have different allowances. Claude Pro does **not** include Claude Console API usage. Eligible Google AI Pro/Ultra subscribers can currently claim bounded monthly API credits, but those credits do not create unlimited API access. Free Gemini tiers have quotas and different data-use terms; free-tier data can be used to improve products, while paid-tier terms generally differ. Check the chosen model and billing tier before sending private notes. [16] [17] [18] [19]
-
-Store API keys in an eventual native secure store or a suitable backend/proxy. Do not place them in static browser JavaScript or commit them to Git. Cloud integration has not been implemented in this UI redesign.
+Today, switching between the two already-running services changes the route for subsequent requests; it does not load another copy of a model. For a future larger text option, keep its weights on disk, unload the inactive text engine, and show a loading state before enabling Send. Retain the transcript in the app and rebuild a bounded prompt for the new engine; its KV cache cannot be transferred. The current vision route takes the chosen image and question rather than replaying the full text conversation. No API keys, subscriptions, or silent online fallback are needed.
 
 ## References
 
@@ -158,7 +152,3 @@ Store API keys in an eventual native secure store or a suitable backend/proxy. D
 [13]: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/main/config.json "Official Qwen3-4B attention configuration"
 [14]: https://huggingface.co/docs/transformers/en/kv_cache "Hugging Face dynamic, static, sliding, and quantized cache guide"
 [15]: https://huggingface.co/LiquidAI/LFM2-1.2B/raw/main/config.json "Official original LFM2-1.2B configuration"
-[16]: https://ai.google.dev/gemini-api/docs/pricing "Gemini API pricing, model context limits, and data-use terms"
-[17]: https://platform.claude.com/docs/en/about-claude/pricing "Claude API pricing and context terms"
-[18]: https://aistudio.google.com/docs/google-ai-plans "Google AI subscription plans and bounded API credits"
-[19]: https://support.claude.com/en/articles/8325606-what-is-the-pro-plan "Claude Pro plan and separately billed API usage"
