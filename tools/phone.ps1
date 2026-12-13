@@ -17,7 +17,7 @@ function Device([string[]]$Arguments){Adb (@('-s',$Serial)+$Arguments)}
 function Sources {
  $items=@(@{Local='start_on_phone.sh';Target='start.sh'},@{Local='webui/index.html';Target='webui/index.html'},@{Local='webui/theme.css';Target='webui/theme.css'},@{Local='webui/glass-art.webp';Target='webui/glass-art.webp'},@{Local='webui/core.js';Target='webui/core.js'},@{Local='webui/app.js';Target='webui/app.js'},@{Local='multimodel/tts_server.jar';Target='tts/tts_server.jar'})
  $items+=@{Local='screen-companion/LocalScreenTutor.apk';Target='webui/LocalScreenTutor.apk'};$items+=@{Local='runtime/llama-router';Target='llama-router'};$items+=@{Local='search-bridge/lookup.jar';Target='lookup.jar'}
- foreach($file in @('text-models.ini','webui/screen-tools.js','webui/web-lookup.js')){$items+=@{Local=$file;Target=$file}}
+ foreach($file in @('text-models.ini','vision-models.ini','webui/screen-tools.js','webui/web-lookup.js')){$items+=@{Local=$file;Target=$file}}
  if(Test-Path "$Root\whisper.cpp\build-android\bin\whisper-server-stripped"){
    if(!(Test-Path "$Root\asr\ggml-tiny.en.bin")){throw 'ASR binary exists but model is missing'}
    $items+=@{Local='whisper.cpp/build-android/bin/whisper-server-stripped';Target='whisper-server'}

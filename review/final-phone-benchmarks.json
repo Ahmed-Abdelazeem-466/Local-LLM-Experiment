@@ -1,0 +1,210 @@
+{
+  "at": "2026-12-13T23:07:57.108Z",
+  "build": "a82b0d183b95d511",
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "companionApk": {
+    "installed": true,
+    "apkPathOnDevice": "package:/data/app/~~xy9noE4J-azaOkg1vDay-w==/local.ahmed.screen-0L8_Q8V8A-A1hUCDRQof-A==/base.apk",
+    "mediaProjectionDeclared": true
+  },
+  "ttsBenchmark": [
+    {
+      "label": "Piper Lessac (warm)",
+      "voice": "piper:0",
+      "activeEngine": "piper-vits",
+      "latencyMs": 1325,
+      "audioDurationSec": 5.033,
+      "rtf": 0.263,
+      "fasterThanRealtimeX": 3.8,
+      "sampleRate": 22050,
+      "wavBytes": 222000,
+      "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
+      "memAvailableKiB": 4533228
+    },
+    {
+      "label": "Kokoro-82M FP32 Bella US-F (cold model swap + synth)",
+      "voice": "kokoro:1",
+      "activeEngine": "kokoro-fp32",
+      "latencyMs": 12833.6,
+      "audioDurationSec": 5.899,
+      "rtf": 2.176,
+      "fasterThanRealtimeX": 0.46,
+      "sampleRate": 24000,
+      "wavBytes": 283182,
+      "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
+      "memAvailableKiB": 4212084
+    },
+    {
+      "label": "Kokoro-82M FP32 Bella US-F (warm synth)",
+      "voice": "kokoro:1",
+      "activeEngine": "kokoro-fp32",
+      "latencyMs": 7528.9,
+      "audioDurationSec": 5.901,
+      "rtf": 1.276,
+      "fasterThanRealtimeX": 0.78,
+      "sampleRate": 24000,
+      "wavBytes": 283282,
+      "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
+      "memAvailableKiB": 4137592
+    },
+    {
+      "label": "Kokoro-82M FP32 Michael US-M (warm speaker switch)",
+      "voice": "kokoro:6",
+      "activeEngine": "kokoro-fp32",
+      "latencyMs": 8336.9,
+      "audioDurationSec": 6.564,
+      "rtf": 1.27,
+      "fasterThanRealtimeX": 0.79,
+      "sampleRate": 24000,
+      "wavBytes": 315096,
+      "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
+      "memAvailableKiB": 4040100
+    },
+    {
+      "label": "Piper Lessac (swap back & free Kokoro RAM)",
+      "voice": "piper:0",
+      "activeEngine": "piper-vits",
+      "latencyMs": 4453.7,
+      "audioDurationSec": 5.127,
+      "rtf": 0.869,
+      "fasterThanRealtimeX": 1.15,
+      "sampleRate": 22050,
+      "wavBytes": 226150,
+      "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
+      "memAvailableKiB": 4517692
+    }
+  ],
+  "textRouterSwitching": [
+    {
+      "model": "qwen35",
+      "loaded": [
+        "qwen35"
+      ],
+      "reply": "The three primary colors of light are red, green, and blue.",
+      "firstTextMs": 882.4,
+      "totalMs": 2289.9,
+      "memAvailableKiB": 4459360
+    },
+    {
+      "model": "granite",
+      "loaded": [
+        "granite"
+      ],
+      "reply": "The three primary colors of light are red, green, and blue.",
+      "firstTextMs": 9765.2,
+      "totalMs": 10445.4,
+      "memAvailableKiB": 3857428
+    },
+    {
+      "model": "qwen4",
+      "loaded": [
+        "qwen4"
+      ],
+      "reply": "The three primary colors of light are red, green, and blue.",
+      "firstTextMs": 15399.3,
+      "totalMs": 17872,
+      "memAvailableKiB": 3450120
+    },
+    {
+      "model": "qwen35",
+      "loaded": [
+        "qwen35"
+      ],
+      "reply": "The three primary colors of light are red, green, and blue.",
+      "firstTextMs": 8401.7,
+      "totalMs": 9824,
+      "memAvailableKiB": 4883516
+    }
+  ],
+  "visionRouterCheck": {
+    "models": [
+      {
+        "id": "qwen3vl4b",
+        "status": "unloaded"
+      },
+      {
+        "id": "smolvlm2",
+        "status": "loaded"
+      }
+    ],
+    "smolvlm2Loaded": true,
+    "qwen3vl4bAvailable": true,
+    "singleModelCapRespected": true
+  },
+  "offlineVoiceLoop": {
+    "testNetwork": {
+      "wifi": "0",
+      "mobileData": "0",
+      "airplane": "0"
+    },
+    "turns": [
+      {
+        "turnName": "Offline Turn 1 (Piper Lessac warm)",
+        "voice": "piper:0",
+        "networkDuringTurn": {
+          "wifi": "0",
+          "mobileData": "0",
+          "airplane": "0"
+        },
+        "transcript": "What is the capital of France? Answer in one short sentence.",
+        "asrMs": 2476.4,
+        "llmFirstTextMs": 1253.1,
+        "llmFirstSentenceMs": 1858,
+        "llmTotalMs": 1964.1,
+        "reply": "The capital of France is Paris.",
+        "firstAudioSynthMs": 429.7,
+        "firstAudioDurationSec": 1.904,
+        "firstAudioSampleRate": 22050,
+        "e2eSpeechEndToFirstWavReadyMs": 4874.4
+      },
+      {
+        "turnName": "Offline Turn 2 (Piper Lessac warm repeat)",
+        "voice": "piper:0",
+        "networkDuringTurn": {
+          "wifi": "0",
+          "mobileData": "0",
+          "airplane": "0"
+        },
+        "transcript": "What is the capital of France? Answer in one short sentence.",
+        "asrMs": 1804.9,
+        "llmFirstTextMs": 204.9,
+        "llmFirstSentenceMs": 822,
+        "llmTotalMs": 921.7,
+        "reply": "The capital of France is Paris.",
+        "firstAudioSynthMs": 411,
+        "firstAudioDurationSec": 1.8,
+        "firstAudioSampleRate": 22050,
+        "e2eSpeechEndToFirstWavReadyMs": 3138.8
+      },
+      {
+        "turnName": "Offline Turn 3 (Kokoro-82M FP32 Bella warm)",
+        "voice": "kokoro:1",
+        "networkDuringTurn": {
+          "wifi": "0",
+          "mobileData": "0",
+          "airplane": "0"
+        },
+        "transcript": "What is the capital of France? Answer in one short sentence.",
+        "asrMs": 1807.8,
+        "llmFirstTextMs": 191.1,
+        "llmFirstSentenceMs": 812.1,
+        "llmTotalMs": 913.5,
+        "reply": "The capital of France is Paris.",
+        "firstAudioSynthMs": 2914.1,
+        "firstAudioDurationSec": 1.869,
+        "firstAudioSampleRate": 24000,
+        "e2eSpeechEndToFirstWavReadyMs": 5636.6
+      }
+    ]
+  },
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "ok": true
+}

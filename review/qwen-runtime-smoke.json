@@ -1,20 +1,88 @@
 {
-  "at": "2026-12-13T21:53:22.065Z",
+  "at": "2026-12-13T23:09:53.565Z",
   "cases": [
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 150.01749999999993,
-      "totalMs": 346.2357999999995,
+      "firstTextMs": 774.0817999999999,
+      "totalMs": 1057.5701,
       "models": {
         "data": [
+          {
+            "id": "granite",
+            "aliases": [],
+            "tags": [],
+            "object": "model",
+            "owned_by": "llamacpp",
+            "created": 1797203390,
+            "status": {
+              "value": "unloaded",
+              "args": [
+                "/data/local/tmp/v70ai/llama-router",
+                "--cpu-strict",
+                "1",
+                "--cpu-strict-batch",
+                "1",
+                "--host",
+                "127.0.0.1",
+                "--log-colors",
+                "off",
+                "--min-p",
+                "0.15",
+                "--no-mmproj-auto",
+                "--offline",
+                "--path",
+                "/data/local/tmp/v70ai/webui",
+                "--port",
+                "57513",
+                "--repeat-penalty",
+                "1.05",
+                "--temperature",
+                "0.3",
+                "--cpu-range",
+                "4-7",
+                "--cpu-range-batch",
+                "4-7",
+                "--alias",
+                "granite",
+                "--ctx-size",
+                "2048",
+                "--flash-attn",
+                "on",
+                "--model",
+                "/data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+                "--n-gpu-layers",
+                "0",
+                "--parallel",
+                "1",
+                "--reasoning",
+                "off",
+                "--threads",
+                "4",
+                "--threads-batch",
+                "4"
+              ],
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "source": "preset",
+            "can_remove": false,
+            "context_length": 131072
+          },
           {
             "id": "qwen35",
             "aliases": [],
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198803,
+            "created": 1797203390,
             "status": {
               "value": "loaded",
               "args": [
@@ -34,7 +102,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "38645",
+                "43563",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -92,7 +160,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198803,
+            "created": 1797203390,
             "status": {
               "value": "unloaded",
               "args": [
@@ -112,7 +180,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "0",
+                "48211",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -164,24 +232,24 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 39980,
+        "bytes": 37420,
         "wav": true
       }
     },
     {
       "model": "qwen4",
       "reply": "42",
-      "firstTextMs": 10524.360999999999,
-      "totalMs": 10914.7596,
+      "firstTextMs": 11876.0543,
+      "totalMs": 12226.9374,
       "models": {
         "data": [
           {
-            "id": "qwen35",
+            "id": "granite",
             "aliases": [],
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198814,
+            "created": 1797203403,
             "status": {
               "value": "unloaded",
               "args": [
@@ -201,7 +269,75 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "38645",
+                "57513",
+                "--repeat-penalty",
+                "1.05",
+                "--temperature",
+                "0.3",
+                "--cpu-range",
+                "4-7",
+                "--cpu-range-batch",
+                "4-7",
+                "--alias",
+                "granite",
+                "--ctx-size",
+                "2048",
+                "--flash-attn",
+                "on",
+                "--model",
+                "/data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+                "--n-gpu-layers",
+                "0",
+                "--parallel",
+                "1",
+                "--reasoning",
+                "off",
+                "--threads",
+                "4",
+                "--threads-batch",
+                "4"
+              ],
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "source": "preset",
+            "can_remove": false,
+            "context_length": 131072
+          },
+          {
+            "id": "qwen35",
+            "aliases": [],
+            "tags": [],
+            "object": "model",
+            "owned_by": "llamacpp",
+            "created": 1797203403,
+            "status": {
+              "value": "unloaded",
+              "args": [
+                "/data/local/tmp/v70ai/llama-router",
+                "--cpu-strict",
+                "1",
+                "--cpu-strict-batch",
+                "1",
+                "--host",
+                "127.0.0.1",
+                "--log-colors",
+                "off",
+                "--min-p",
+                "0.15",
+                "--no-mmproj-auto",
+                "--offline",
+                "--path",
+                "/data/local/tmp/v70ai/webui",
+                "--port",
+                "43563",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -249,7 +385,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198814,
+            "created": 1797203403,
             "status": {
               "value": "loaded",
               "args": [
@@ -269,7 +405,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "58919",
+                "53905",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -331,24 +467,92 @@
       "piper": {
         "text": "forty two",
         "status": 200,
-        "bytes": 35372,
+        "bytes": 34860,
         "wav": true
       }
     },
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 5578.343800000002,
-      "totalMs": 5757.0566,
+      "firstTextMs": 8226.079300000001,
+      "totalMs": 8425.602599999998,
       "models": {
         "data": [
+          {
+            "id": "granite",
+            "aliases": [],
+            "tags": [],
+            "object": "model",
+            "owned_by": "llamacpp",
+            "created": 1797203411,
+            "status": {
+              "value": "unloaded",
+              "args": [
+                "/data/local/tmp/v70ai/llama-router",
+                "--cpu-strict",
+                "1",
+                "--cpu-strict-batch",
+                "1",
+                "--host",
+                "127.0.0.1",
+                "--log-colors",
+                "off",
+                "--min-p",
+                "0.15",
+                "--no-mmproj-auto",
+                "--offline",
+                "--path",
+                "/data/local/tmp/v70ai/webui",
+                "--port",
+                "57513",
+                "--repeat-penalty",
+                "1.05",
+                "--temperature",
+                "0.3",
+                "--cpu-range",
+                "4-7",
+                "--cpu-range-batch",
+                "4-7",
+                "--alias",
+                "granite",
+                "--ctx-size",
+                "2048",
+                "--flash-attn",
+                "on",
+                "--model",
+                "/data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+                "--n-gpu-layers",
+                "0",
+                "--parallel",
+                "1",
+                "--reasoning",
+                "off",
+                "--threads",
+                "4",
+                "--threads-batch",
+                "4"
+              ],
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+            },
+            "architecture": {
+              "input_modalities": [
+                "text"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            },
+            "source": "preset",
+            "can_remove": false,
+            "context_length": 131072
+          },
           {
             "id": "qwen35",
             "aliases": [],
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198820,
+            "created": 1797203411,
             "status": {
               "value": "loaded",
               "args": [
@@ -368,7 +572,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "50237",
+                "39223",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -426,7 +630,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797198820,
+            "created": 1797203411,
             "status": {
               "value": "unloaded",
               "args": [
@@ -446,7 +650,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "58919",
+                "53905",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -498,12 +702,12 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 38444,
+        "bytes": 37420,
         "wav": true
       }
     }
   ],
-  "build": "141bd3e8584e2be9",
+  "build": "a82b0d183b95d511",
   "network": "1\r\n0\r\n0",
   "health": {
     "8080": {
@@ -516,7 +720,7 @@
     },
     "8082": {
       "status": 200,
-      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\",\"kokoroAvailable\":true}"
     },
     "8083": {
       "status": 200,
@@ -531,12 +735,80 @@
   "preModels": {
     "data": [
       {
+        "id": "granite",
+        "aliases": [],
+        "tags": [],
+        "object": "model",
+        "owned_by": "llamacpp",
+        "created": 1797203389,
+        "status": {
+          "value": "unloaded",
+          "args": [
+            "/data/local/tmp/v70ai/llama-router",
+            "--cpu-strict",
+            "1",
+            "--cpu-strict-batch",
+            "1",
+            "--host",
+            "127.0.0.1",
+            "--log-colors",
+            "off",
+            "--min-p",
+            "0.15",
+            "--no-mmproj-auto",
+            "--offline",
+            "--path",
+            "/data/local/tmp/v70ai/webui",
+            "--port",
+            "57513",
+            "--repeat-penalty",
+            "1.05",
+            "--temperature",
+            "0.3",
+            "--cpu-range",
+            "4-7",
+            "--cpu-range-batch",
+            "4-7",
+            "--alias",
+            "granite",
+            "--ctx-size",
+            "2048",
+            "--flash-attn",
+            "on",
+            "--model",
+            "/data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+            "--n-gpu-layers",
+            "0",
+            "--parallel",
+            "1",
+            "--reasoning",
+            "off",
+            "--threads",
+            "4",
+            "--threads-batch",
+            "4"
+          ],
+          "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "source": "preset",
+        "can_remove": false,
+        "context_length": 131072
+      },
+      {
         "id": "qwen35",
         "aliases": [],
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797198803,
+        "created": 1797203389,
         "status": {
           "value": "loaded",
           "args": [
@@ -556,7 +828,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "38645",
+            "43563",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -614,7 +886,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797198803,
+        "created": 1797203389,
         "status": {
           "value": "unloaded",
           "args": [
@@ -634,7 +906,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "0",
+            "48211",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -681,6 +953,6 @@
   },
   "searchNoKey": 401,
   "searchForeignOrigin": 403,
-  "servicePids": "Build 141bd3e8584e2be9; TTS mask=f0 threads=2\r\nvoice PID 17256 running\r\nvision PID 7202 running\r\ntts PID 7204 running\r\nasr PID 7205 running\r\nlookup PID 17257 running",
+  "servicePids": "Build a82b0d183b95d511; TTS mask=f0 threads=2\r\nvoice PID 28815 running\r\nvision PID 28817 running\r\ntts PID 28818 running\r\nasr PID 28819 running\r\nlookup PID 28816 running",
   "ok": true
 }

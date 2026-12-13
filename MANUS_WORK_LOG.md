@@ -436,3 +436,105 @@ else
 fi
 echo "Launched build $BUILD_ID; waiting for health is the host launcher's responsibility."
 ```
+
+
+## Antigravity completion: Full-FP32 Kokoro-82M, 5-model dual routers, installed Screen Companion, and offline E2E voice proof — 14 December 2026
+
+Following Manus's credit cutoff after `66505661f52d0a10`, all five phone services were restarted and every remaining item from Ahmed's prompt was completed and verified live on `10JG3Q00CL00069` as deployed build **`a82b0d183b95d511`**:
+
+1. **5-Model Dual `llama-router` Setup (`--models-max 1` per router, 0 MB idle bloat):**
+   - Added `[granite]` (`Granite-3.1-3B-A800M-Instruct`, `Q4_K_M`, `25.89 tokens/s` MoE) to `text-models.ini` alongside `[qwen35]` (loaded default) and `[qwen4]` (lazy). Verified live 3-way switching (`qwen35 → granite → qwen4 → qwen35`) on `:8080` with single-model residency enforced at every step.
+   - Created `vision-models.ini` and switched `:8081` in `start_on_phone.sh` from fixed `llama-server` to `llama-router --offline --models-preset "$BASE/vision-models.ini" --models-max 1`, exposing `[smolvlm2]` (loaded default, `0.94 GiB` RSS) and `[qwen3vl4b]` (lazy still-image specialist, `22.1 s` exact headline reader) in both the WebUI model picker and the native Android screen companion.
+2. **Full Unquantized FP32 `Kokoro-82M` (`330 MB` ONNX, `24 kHz`) Installed & Benchmarked Live:**
+   - Downloaded and SHA-256-verified `kokoro-en-v0_19.tar.bz2` (`912804855a04745fa77a30be545b3f9a5d15c4d66db00b88cbcd4921df605ac7`), extracted `model.onnx` (`330 MB`), `voices.bin` (`5.4 MB`), and `tokens.txt` to `/data/local/tmp/v70ai/tts/kokoro/`.
+   - Upgraded `multimodel/TtsServer.java` (`tts_server.jar`) to hot-swap cleanly between `piper:0` (`piper-vits`, `22050 Hz`) and `kokoro:<sid>` (`kokoro-fp32`, `24000 Hz`, US/UK female & male speakers), calling `tts.release()` before loading the replacement engine so only one TTS model occupies RAM (`MemAvailable` recovered from `4.04 GB` back to `4.52 GB` on swap back to Piper).
+   - Upgraded `webui/core.js` `normalizeSpeechText()` to expand ordinals (`1st` → `first`, `2nd` → `second`, `3rd` → `third`) and digit-letter model tags (`2B` → `two B`, `4B` → `four B`).
+3. **Native Screen-Sharing Companion APK Upgraded & Installed on Phone:**
+   - Upgraded `screen-companion/Main.java` with a `Qwen3-VL-4B` vs `SmolVLM2` toggle and a `"Speak answer aloud"` button (`POST http://127.0.0.1:8082/tts` → Android `AudioTrack`), rebuilt and v3-signed `screen-companion/LocalScreenTutor.apk`, installed it on the phone via ADB (`package:local.ahmed.screen`), and verified `FOREGROUND_SERVICE_MEDIA_PROJECTION` registration.
+4. **100% Offline End-to-End Voice Call Pipeline Benchmarked & Radios Restored:**
+   - With Wi-Fi and mobile data verified OFF (`wifi=0, mobileData=0`), ran `Whisper tiny.en (:8083) → Qwen3.5-2B (:8080) → Piper & Kokoro-82M FP32 (:8082)` in `review/final-phone-benchmarks.json`:
+     - Warm Turn 2 (Piper): `1804.9 ms` Whisper ASR + `822.0 ms` Qwen3.5-2B first sentence (`204.9 ms` first token) + `411.0 ms` Piper WAV = **`3138.8 ms` (`3.14 s`)** total offline speech-end to WAV-ready (`1.80 s` audio).
+     - Warm Turn 3 (Full FP32 Kokoro-82M Bella, 2 threads): `1807.8 ms` Whisper ASR + `812.1 ms` Qwen3.5-2B first sentence + `2914.1 ms` Kokoro-82M FP32 WAV = **`5636.6 ms` (`5.64 s`)** total offline speech-end to `24 kHz` WAV-ready (`1.87 s` audio); set `TTS_THREADS=4` in `/data/local/tmp/v70ai/runtime.env` afterward to utilize all 4 Cortex-A78 cores.
+   - Restored Wi-Fi ON / mobile data OFF / airplane OFF (`wifi=1, mobileData=0, airplane=0`).
+   - Final regression & audit counts: **41/41** frontend regressions, **4/4** TTS server tests, **7/7** downloader tests, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** deployed SHA-256 hashes verified.
+
+### Every file in build `a82b0d183b95d511` (16 deployed files)
+
+| Source → target | SHA-256 |
+|---|---|
+| `start_on_phone.sh` → `start.sh` | `7e16b8fe3a9d7ce2c3428a3ffd841e91c2f46b9a552fb0063ca953be8d25b0b6` |
+| `webui/index.html` → `webui/index.html` | `926379614c86ab318723bb4e68900c5e8879247aa3af46d3f696586400bbab42` |
+| `webui/theme.css` → `webui/theme.css` | `fbedaaebed0adcc904319fd8f887306eb491aa037939ba94666110e85864a03f` |
+| `webui/glass-art.webp` → `webui/glass-art.webp` | `df143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4` |
+| `webui/core.js` → `webui/core.js` | `638997938462511d1ee2fca153d7167145a848f5862745d9b14fb371f18d45be` |
+| `webui/app.js` → `webui/app.js` | `cc1e79323e971c77896df4c747f16b8e75dbab68e9afe67bdbb2b4f516f826ab` |
+| `multimodel/tts_server.jar` → `tts/tts_server.jar` | `dd2f7c164f88cd5c149f7b618819b2ce5dd1a10ab06932259026b97c6941b1a6` |
+| `screen-companion/LocalScreenTutor.apk` → `webui/LocalScreenTutor.apk` | `c47614f166f956445fc3080ca50bd1807dabc4c17ba544be17bc81d399b1804f` |
+| `runtime/llama-router` → `llama-router` | `40f3b75516ce8e73ae394481c24d756187aa155c0786b67267906e6229fc61ff` |
+| `search-bridge/lookup.jar` → `lookup.jar` | `51808701d6e6d9aeeaa6e1854c06ac1ed4d26d562a3b1c2b694416b1ea1e21bd` |
+| `text-models.ini` → `text-models.ini` | `da883fa0231bb88f9c69fd2cb8821e13b9f6fef235b536dd8d1cf9052159ea81` |
+| `vision-models.ini` → `vision-models.ini` | `0824e29dbb62ca9ec057f1f6139d5c770d5886a3d582a1b7ebbb3a984170587b` |
+| `webui/screen-tools.js` → `webui/screen-tools.js` | `fdf27069eccb73aa4391fb55fb4914be5cf641c1b9fc3e1c8826baae5d0f9e34` |
+| `webui/web-lookup.js` → `webui/web-lookup.js` | `c9f684cbe552f8ed668ed0fb90dba58a21b28d4fea25bef0d826e20f8879f1cc` |
+| `whisper.cpp/build-android/bin/whisper-server-stripped` → `whisper-server` | `d7ddebda6977b8d5d0e9ebb39b91a5dc7260378f3ad7a825d47e6d64d0288b9d` |
+| `asr/ggml-tiny.en.bin` → `asr/ggml-tiny.en.bin` | `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f` |
+
+### Exact `start_on_phone.sh` deployed in `a82b0d183b95d511` as `/data/local/tmp/v70ai/start.sh`
+```sh
+#!/system/bin/sh
+# Owner voice assistant only; no cellular-call functionality.
+set -u
+BASE=/data/local/tmp/v70ai
+RUN="$BASE/run"
+mkdir -p "$RUN"
+[ -f "$BASE/runtime.env" ] && . "$BASE/runtime.env"
+TTS_MASK=${TTS_MASK:-f0}
+TTS_THREADS=${TTS_THREADS:-2}
+BUILD_ID=$(cat "$BASE/build-id.txt" 2>/dev/null || echo unknown)
+stop_one() {
+  name="$1"; file="$RUN/$name.pid"
+  [ -f "$file" ] || return 0
+  pid=$(cat "$file")
+  case "$pid" in ''|*[!0-9]*) echo "Invalid PID file: $name"; return 1;; esac
+  if [ -r "/proc/$pid/cmdline" ]; then
+    cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline")
+    case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill "$pid" 2>/dev/null || true;; *) echo "Refusing unrelated PID $pid ($name)"; return 1;; esac
+    i=0
+    while kill -0 "$pid" 2>/dev/null && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i+1)); done
+    if kill -0 "$pid" 2>/dev/null; then
+      cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline" 2>/dev/null)
+      case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill -9 "$pid" 2>/dev/null || true;; esac
+    fi
+  fi
+  rm -f "$file"
+}
+if [ "${1:-start}" = stop ]; then
+  for name in voice vision tts asr lookup; do stop_one "$name" || exit 1; done
+  echo "Stopped this project's tracked processes. Build $BUILD_ID"
+  exit 0
+fi
+if [ "${1:-start}" = status ]; then
+  echo "Build $BUILD_ID; TTS mask=$TTS_MASK threads=$TTS_THREADS"
+  for name in voice vision tts asr lookup; do if [ -f "$RUN/$name.pid" ]; then pid=$(cat "$RUN/$name.pid"); if kill -0 "$pid" 2>/dev/null; then echo "$name PID $pid running"; else echo "$name PID $pid stopped"; fi; else echo "$name not tracked"; fi; done
+  exit 0
+fi
+if [ ! -s "$BASE/text-models.ini" ] || [ ! -s "$BASE/vision-models.ini" ] || [ ! -x "$BASE/llama-router" ] || [ ! -s "$BASE/lookup.jar" ]; then echo 'Missing Qwen/vision model presets; unchanged.'; exit 1; fi
+case "${1:-start}" in text-only) names='voice lookup';; start) names='voice vision tts asr lookup';; *) echo 'Usage: start.sh start|text-only|stop|status'; exit 2;; esac
+for name in $names; do stop_one "$name" || exit 1; done
+setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/text-models.ini" --models-max 1 --host 127.0.0.1 --port 8080 --path "$BASE/webui" > "$BASE/voice_llm.log" 2>&1 < /dev/null &
+echo $! > "$RUN/voice.pid"
+setsid env CLASSPATH="$BASE/lookup.jar" /system/bin/app_process64 "$BASE/" local.ahmed.lookup.SearchBridge > "$BASE/lookup.log" 2>&1 < /dev/null &
+echo $! > "$RUN/lookup.pid"
+[ "${1:-start}" = text-only ] && exit 0
+setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/vision-models.ini" --models-max 1 --host 127.0.0.1 --port 8081 > "$BASE/vision_llm.log" 2>&1 < /dev/null &
+echo $! > "$RUN/vision.pid"
+setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
+echo $! > "$RUN/tts.pid"
+if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+  echo $! > "$RUN/asr.pid"
+else
+  echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
+fi
+echo "Launched build $BUILD_ID; waiting for health is the host launcher's responsibility."
+```

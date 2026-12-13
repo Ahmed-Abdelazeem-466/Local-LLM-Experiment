@@ -1,16 +1,16 @@
 ﻿{
-    "BuildId":  "66505661f52d0a10",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/66505661f52d0a10",
+    "BuildId":  "a82b0d183b95d511",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/a82b0d183b95d511",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
                       "Target":  "start.sh",
-                      "Hash":  "6d92e9ae03226eae2cf66f79aaadc0e6e682d09d5e1815811e4dd637d86c1c4a"
+                      "Hash":  "7e16b8fe3a9d7ce2c3428a3ffd841e91c2f46b9a552fb0063ca953be8d25b0b6"
                   },
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "05ad8c2d22f28729f0db89c22357cfbf8383c9d524be6386fdabdc643de58026"
+                      "Hash":  "926379614c86ab318723bb4e68900c5e8879247aa3af46d3f696586400bbab42"
                   },
                   {
                       "Local":  "webui/theme.css",
@@ -25,22 +25,22 @@
                   {
                       "Local":  "webui/core.js",
                       "Target":  "webui/core.js",
-                      "Hash":  "e405724f1edbbb23520763b34a52edbbb64c8ff7ccd38c7552c30f85781b5714"
+                      "Hash":  "638997938462511d1ee2fca153d7167145a848f5862745d9b14fb371f18d45be"
                   },
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "8062eaf0e19f1a4f549a3d93a8ac30770cd9a039dfe318aea165856a105cfb3e"
+                      "Hash":  "cc1e79323e971c77896df4c747f16b8e75dbab68e9afe67bdbb2b4f516f826ab"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
                       "Target":  "tts/tts_server.jar",
-                      "Hash":  "f1fa9bcf487185a40de9082860dfe3c7d149d63bf914125bfaa299a9feab756e"
+                      "Hash":  "dd2f7c164f88cd5c149f7b618819b2ce5dd1a10ab06932259026b97c6941b1a6"
                   },
                   {
                       "Local":  "screen-companion/LocalScreenTutor.apk",
                       "Target":  "webui/LocalScreenTutor.apk",
-                      "Hash":  "fd917270d68a14488cdb71eede30d7029887f27f4bac94e6342fc7c6f381b59a"
+                      "Hash":  "c47614f166f956445fc3080ca50bd1807dabc4c17ba544be17bc81d399b1804f"
                   },
                   {
                       "Local":  "runtime/llama-router",
@@ -55,7 +55,12 @@
                   {
                       "Local":  "text-models.ini",
                       "Target":  "text-models.ini",
-                      "Hash":  "354776d44c84b6829441f7668626c46ce9f6800d8ed96eb59497add06bd9d7b5"
+                      "Hash":  "da883fa0231bb88f9c69fd2cb8821e13b9f6fef235b536dd8d1cf9052159ea81"
+                  },
+                  {
+                      "Local":  "vision-models.ini",
+                      "Target":  "vision-models.ini",
+                      "Hash":  "0824e29dbb62ca9ec057f1f6139d5c770d5886a3d582a1b7ebbb3a984170587b"
                   },
                   {
                       "Local":  "webui/screen-tools.js",
@@ -78,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-13T23:56:05.5424700+02:00"
+    "DeployedAt":  "2026-12-14T01:06:06.6918663+02:00"
 }

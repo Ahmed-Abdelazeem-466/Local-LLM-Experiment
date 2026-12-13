@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T21:57:00.873Z",
+  "at": "2026-12-13T23:12:57.030Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -1148,7 +1148,7 @@
     "width": 387,
     "height": 711,
     "dpr": 3.25,
-    "build": "qwen-local-v5",
+    "build": "qwen-local-v6",
     "state": {
       "requestId": 0,
       "ttsPlaying": false,
@@ -1334,8 +1334,8 @@
   },
   "localApk": {
     "status": 200,
-    "bytes": 16794,
-    "sha256": "fd917270d68a14488cdb71eede30d7029887f27f4bac94e6342fc7c6f381b59a"
+    "bytes": 20890,
+    "sha256": "c47614f166f956445fc3080ca50bd1807dabc4c17ba544be17bc81d399b1804f"
   },
   "inferenceRecordsAfter": 25,
   "noInferenceAdded": true,

@@ -39,7 +39,7 @@ public class TtsServer {
     private static final int DEFAULT_PORT = 8082;
     private static final int DEFAULT_TTS_THREADS = 2;
     private static final int MAX_TTS_THREADS = 64;
-    private static final int SOCKET_TIMEOUT_MS = 15000;
+    private static final int SOCKET_TIMEOUT_MS = 35000;
     private static final int MAX_REQUEST_LINE_BYTES = 2048;
     private static final int MAX_HEADER_LINE_BYTES = 2048;
     private static final int MAX_HEADER_BYTES = 8192;
@@ -52,6 +52,10 @@ public class TtsServer {
     private static final int MOCK_SAMPLE_RATE = 16000;
 
     private static OfflineTts tts;
+    private static String piperDir = "/data/local/tmp/v70ai/tts/piper";
+    private static String kokoroDir = "/data/local/tmp/v70ai/tts/kokoro";
+    private static int configuredThreads = DEFAULT_TTS_THREADS;
+    private static volatile String activeEngine = "piper-vits";
     private static boolean mockMode;
     private static long mockDelayMs;
     private static int synthQueueCapacity = DEFAULT_SYNTHESIS_QUEUE_CAPACITY;
@@ -225,29 +229,63 @@ public class TtsServer {
         throw new IllegalArgumentException(label + " must be between 0 and 300000 ms");
     }
 
+    private static OfflineTts createPiperEngine(String dir, int threads) {
+        OfflineTtsVitsModelConfig vits = OfflineTtsVitsModelConfig.builder()
+                .setModel(dir + "/model.onnx")
+                .setTokens(dir + "/tokens.txt")
+                .setLexicon(dir + "/lexicon.txt")
+                .setLengthScale(0.96f)
+                .build();
+        OfflineTtsModelConfig modelCfg = OfflineTtsModelConfig.builder()
+                .setVits(vits)
+                .setNumThreads(threads)
+                .setDebug(false)
+                .setProvider("cpu")
+                .build();
+        OfflineTtsConfig cfg = OfflineTtsConfig.builder()
+                .setModel(modelCfg)
+                .setMaxNumSentences(2)
+                .build();
+        return new OfflineTts(cfg);
+    }
+
+    private static OfflineTts createKokoroEngine(String kDir, String pDir, int threads) {
+        java.io.File modelFile = new java.io.File(kDir, "model.onnx");
+        if (!modelFile.isFile()) {
+            throw new IllegalStateException("Kokoro FP32 voice is not installed at " + modelFile.getPath());
+        }
+        String lex = new java.io.File(kDir, "lexicon-us-en.txt").isFile()
+                ? (kDir + "/lexicon-us-en.txt")
+                : (pDir + "/lexicon.txt");
+        OfflineTtsKokoroModelConfig kokoro = OfflineTtsKokoroModelConfig.builder()
+                .setModel(kDir + "/model.onnx")
+                .setVoices(kDir + "/voices.bin")
+                .setTokens(kDir + "/tokens.txt")
+                .setLexicon(lex)
+                .setLengthScale(1.0f)
+                .build();
+        OfflineTtsModelConfig modelCfg = OfflineTtsModelConfig.builder()
+                .setKokoro(kokoro)
+                .setNumThreads(Math.max(threads, 4))
+                .setDebug(false)
+                .setProvider("cpu")
+                .build();
+        OfflineTtsConfig cfg = OfflineTtsConfig.builder()
+                .setModel(modelCfg)
+                .setMaxNumSentences(2)
+                .build();
+        return new OfflineTts(cfg);
+    }
+
     private static void start(String base, int port, int ttsThreads) {
+        piperDir = base;
+        java.io.File parent = new java.io.File(base).getParentFile();
+        kokoroDir = (parent != null) ? new java.io.File(parent, "kokoro").getPath() : (base + "/../kokoro");
+        configuredThreads = ttsThreads;
         System.out.println("Initializing " + (mockMode ? "mock " : "Piper VITS ") + "TTS...");
         if (!mockMode) {
-            OfflineTtsVitsModelConfig vits = OfflineTtsVitsModelConfig.builder()
-                    .setModel(base + "/model.onnx")
-                    .setTokens(base + "/tokens.txt")
-                    .setLexicon(base + "/lexicon.txt")
-                    .setLengthScale(0.96f)
-                    .build();
-
-            OfflineTtsModelConfig modelCfg = OfflineTtsModelConfig.builder()
-                    .setVits(vits)
-                    .setNumThreads(ttsThreads)
-                    .setDebug(false)
-                    .setProvider("cpu")
-                    .build();
-
-            OfflineTtsConfig cfg = OfflineTtsConfig.builder()
-                    .setModel(modelCfg)
-                    .setMaxNumSentences(2)
-                    .build();
-
-            tts = new OfflineTts(cfg);
+            tts = createPiperEngine(piperDir, configuredThreads);
+            activeEngine = "piper-vits";
             // Warmup one word so ONNX buffers stay warm.
             tts.generate("Ready.", 0, 1.0f);
         }
@@ -345,7 +383,9 @@ public class TtsServer {
                 sendText(socket, 405, "Method Not Allowed", "method is not allowed", origin, "GET, POST, OPTIONS");
                 return;
             }
-            byte[] body = "{\"status\":\"ok\",\"engine\":\"piper-vits\"}".getBytes(StandardCharsets.UTF_8);
+            boolean kokoroReady = new java.io.File(kokoroDir, "model.onnx").isFile();
+            String json = "{\"status\":\"ok\",\"engine\":\"" + activeEngine + "\",\"kokoroAvailable\":" + kokoroReady + "}";
+            byte[] body = json.getBytes(StandardCharsets.UTF_8);
             sendBytes(socket, 200, "OK", "application/json", body, origin, null);
             return;
         }
@@ -373,12 +413,13 @@ public class TtsServer {
         }
 
         final String requestText = text;
+        final String voiceParam = extractQueryParam(request.uri.getRawQuery(), "voice");
         Future<AudioData> future;
         try {
             future = synthesisExecutor.submit(new java.util.concurrent.Callable<AudioData>() {
                 @Override
                 public AudioData call() throws Exception {
-                    return synthesize(requestText);
+                    return synthesize(requestText, voiceParam);
                 }
             });
         } catch (RejectedExecutionException rejected) {
@@ -416,7 +457,7 @@ public class TtsServer {
         System.out.println("Synthesized " + text.length() + " chars (" + wav.length + " bytes)");
     }
 
-    private static AudioData synthesize(String text) throws InterruptedException {
+    private static AudioData synthesize(String text, String voiceParam) throws InterruptedException {
         if (mockMode) {
             if (mockDelayMs > 0) {
                 Thread.sleep(mockDelayMs);
@@ -430,9 +471,43 @@ public class TtsServer {
             }
             return new AudioData(samples, MOCK_SAMPLE_RATE);
         }
+        String spec = (voiceParam == null || voiceParam.trim().isEmpty()) ? "piper:0" : voiceParam.trim().toLowerCase(Locale.US);
+        boolean wantKokoro = spec.startsWith("kokoro");
+        int sid = 0;
+        int colon = spec.indexOf(':');
+        if (colon > 0 && colon + 1 < spec.length()) {
+            try {
+                sid = Math.max(0, Math.min(60, Integer.parseInt(spec.substring(colon + 1))));
+            } catch (NumberFormatException ignored) {
+                sid = 0;
+            }
+        }
         synchronized (TtsServer.class) {
-            GeneratedAudio audio = tts.generate(text, 0, 1.04f);
-            return new AudioData(audio.getSamples(), audio.getSampleRate());
+            if (wantKokoro) {
+                if (!"kokoro-fp32".equals(activeEngine) || tts == null) {
+                    if (tts != null) {
+                        tts.release();
+                        tts = null;
+                    }
+                    System.out.println("Switching TTS engine to Kokoro-82M FP32...");
+                    tts = createKokoroEngine(kokoroDir, piperDir, configuredThreads);
+                    activeEngine = "kokoro-fp32";
+                }
+                GeneratedAudio audio = tts.generate(text, sid, 1.0f);
+                return new AudioData(audio.getSamples(), audio.getSampleRate());
+            } else {
+                if (!"piper-vits".equals(activeEngine) || tts == null) {
+                    if (tts != null) {
+                        tts.release();
+                        tts = null;
+                    }
+                    System.out.println("Switching TTS engine to Piper VITS...");
+                    tts = createPiperEngine(piperDir, configuredThreads);
+                    activeEngine = "piper-vits";
+                }
+                GeneratedAudio audio = tts.generate(text, 0, 1.04f);
+                return new AudioData(audio.getSamples(), audio.getSampleRate());
+            }
         }
     }
 

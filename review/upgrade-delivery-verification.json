@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T22:03:52.330Z",
+  "at": "2026-12-13T23:13:22.470Z",
   "success": true,
   "checks": {
     "phone": true,
@@ -12,10 +12,11 @@
     "vision": true,
     "sharing": true,
     "lookup": true,
+    "benchmarks": true,
     "report": true,
     "workLog": true
   },
-  "build": "66505661f52d0a10",
+  "build": "a82b0d183b95d511",
   "files": [
     {
       "target": "start.sh",
@@ -69,6 +70,11 @@
     },
     {
       "target": "text-models.ini",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "vision-models.ini",
       "local": true,
       "phone": true
     },

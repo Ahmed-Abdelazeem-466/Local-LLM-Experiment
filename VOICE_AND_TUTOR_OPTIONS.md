@@ -1,6 +1,6 @@
 # Voice and tutor options beyond Piper/Kokoro
 
-*Scope: English tutoring first, with useful Arabic support. This is a research and design note, not a claim that any candidate has run on the vivo phone. No TTS model or package was installed for this note, and no phone state was changed.*
+*Scope: English tutoring first, with useful Arabic support. Update (14 December 2026): Full unquantized FP32 **Kokoro-82M** (`kokoro-en-v0_19`, `330 MB` ONNX, `24 kHz`, 11 speakers) was installed and benchmarked live on the vivo V70 FE alongside Piper (`review/final-phone-benchmarks.json`), hot-swappable in `TtsServer.java` and the phone UI (`+ / Tools → Voice engine & speaker`). The PyTorch/desktop candidates below (`Qwen3-TTS` and `Chatterbox`) remain research notes for desktop or future native-port comparison.*
 
 ## Short recommendation
 
