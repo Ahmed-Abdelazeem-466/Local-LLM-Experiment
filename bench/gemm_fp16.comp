@@ -1,0 +1,100 @@
+#version 450
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+
+// Simulates Prompt Prefill (FP16 Tiled GEMM: C[M,N] = A[M,K] * B[K,N])
+// Each thread computes a 4x4 micro-tile in FP16/FP32 on Mali-G615 MC2
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+layout(std430, binding = 0) readonly buffer MatA {
+    f16vec4 A[]; // M x (K/4)
+};
+
+layout(std430, binding = 1) readonly buffer MatB {
+    f16vec4 B[]; // K x (N/4)
+};
+
+layout(std430, binding = 2) writeonly buffer MatC {
+    vec4 C[]; // M x (N/4)
+};
+
+layout(push_constant) uniform PushConsts {
+    uint M;
+    uint N;
+    uint K;
+} pc;
+
+shared f16vec4 tileA[64][8]; // 64 rows x 32 cols (8 f16vec4)
+shared f16vec4 tileB[32][16]; // 32 rows x 64 cols (16 f16vec4)
+
+void main() {
+    uint tx = gl_LocalInvocationID.x; // 0..15 (covers 16 * 4 = 64 N cols)
+    uint ty = gl_LocalInvocationID.y; // 0..15 (covers 16 * 4 = 64 M rows)
+    uint tid = ty * 16u + tx;         // 0..255
+
+    uint rowBase = gl_WorkGroupID.y * 64u;
+    uint colVecBase = gl_WorkGroupID.x * 16u; // in vec4 units (16 * 4 = 64 cols)
+
+    uint kVecs = pc.K / 4u;
+    uint nVecs = pc.N / 4u;
+
+    f16vec4 acc0 = f16vec4(0.0hf);
+    f16vec4 acc1 = f16vec4(0.0hf);
+    f16vec4 acc2 = f16vec4(0.0hf);
+    f16vec4 acc3 = f16vec4(0.0hf);
+
+    uint numTiles = pc.K / 32u;
+    for (uint t = 0u; t < numTiles; ++t) {
+        // Load tileA: 64 x 8 = 512 f16vec4s using 256 threads (2 loads/thread)
+        uint aIdx0 = tid;
+        uint aIdx1 = tid + 256u;
+        uint aRow0 = aIdx0 / 8u;
+        uint aCol0 = aIdx0 % 8u;
+        uint aRow1 = aIdx1 / 8u;
+        uint aCol1 = aIdx1 % 8u;
+
+        tileA[aRow0][aCol0] = A[(rowBase + aRow0) * kVecs + (t * 8u + aCol0)];
+        tileA[aRow1][aCol1] = A[(rowBase + aRow1) * kVecs + (t * 8u + aCol1)];
+
+        // Load tileB: 32 x 16 = 512 f16vec4s using 256 threads (2 loads/thread)
+        uint bRow0 = aIdx0 / 16u;
+        uint bCol0 = aIdx0 % 16u;
+        uint bRow1 = aIdx1 / 16u;
+        uint bCol1 = aIdx1 % 16u;
+
+        tileB[bRow0][bCol0] = B[(t * 32u + bRow0) * nVecs + (colVecBase + bCol0)];
+        tileB[bRow1][bCol1] = B[(t * 32u + bRow1) * nVecs + (colVecBase + bCol1)];
+
+        barrier();
+
+        uint myRow = ty * 4u;
+        for (uint kv = 0u; kv < 8u; ++kv) {
+            f16vec4 a0 = tileA[myRow + 0u][kv];
+            f16vec4 a1 = tileA[myRow + 1u][kv];
+            f16vec4 a2 = tileA[myRow + 2u][kv];
+            f16vec4 a3 = tileA[myRow + 3u][kv];
+
+            uint kb = kv * 4u;
+            f16vec4 b0 = tileB[kb + 0u][tx];
+            f16vec4 b1 = tileB[kb + 1u][tx];
+            f16vec4 b2 = tileB[kb + 2u][tx];
+            f16vec4 b3 = tileB[kb + 3u][tx];
+
+            acc0 += a0.x * b0 + a0.y * b1 + a0.z * b2 + a0.w * b3;
+            acc1 += a1.x * b0 + a1.y * b1 + a1.z * b2 + a1.w * b3;
+            acc2 += a2.x * b0 + a2.y * b1 + a2.z * b2 + a2.w * b3;
+            acc3 += a3.x * b0 + a3.y * b1 + a3.z * b2 + a3.w * b3;
+        }
+
+        barrier();
+    }
+
+    uint outRow = rowBase + ty * 4u;
+    uint outCol = colVecBase + tx;
+    if (outRow + 3u < pc.M && outCol < nVecs) {
+        C[(outRow + 0u) * nVecs + outCol] = vec4(acc0);
+        C[(outRow + 1u) * nVecs + outCol] = vec4(acc1);
+        C[(outRow + 2u) * nVecs + outCol] = vec4(acc2);
+        C[(outRow + 3u) * nVecs + outCol] = vec4(acc3);
+    }
+}

@@ -1,0 +1,30 @@
+# Model assets and vendor checkouts (full pre-edit copy exists separately)
+llama.cpp/
+whisper.cpp/
+*.gguf
+*.onnx
+*.onnx.json
+*.bin
+*.tar.bz2
+*.zip
+*.so
+*.a
+*.class
+multimodel/classes/
+multimodel/jniLibs/
+multimodel/sherpa-c/
+multimodel/vits-piper-en_US-lessac-medium/
+multimodel/tts_server.jar
+build*/
+__pycache__/
+*.pyc
+*.part
+*.part.json
+# Keep personal media/logs and machine-specific captures out of Git
+review/phone/
+review/phone-before/
+review/recordings/
+*.wav
+*.mp4
+*.log
+node_modules/

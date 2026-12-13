@@ -1,0 +1,90 @@
+#version 450
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+
+// Coalesced Mali Valhall warp-friendly Q4_0 GEMV (warp size = 16 threads on Mali-G615!)
+// 16 threads per row (1 Valhall warp!), 4 rows per workgroup (64 threads total).
+layout(local_size_x = 16, local_size_y = 4, local_size_z = 1) in;
+
+layout(std430, binding = 0) readonly buffer Weights {
+    uvec4 w_packed[]; // 16 bytes = 32 x 4-bit weights
+};
+
+layout(std430, binding = 1) readonly buffer Scales {
+    float16_t w_scale[]; // 1 fp16 scale per 32 weights
+};
+
+layout(std430, binding = 2) readonly buffer InputVec {
+    vec4 x_vec[]; // K floats = K/4 vec4s
+};
+
+layout(std430, binding = 3) writeonly buffer OutputVec {
+    float y_out[];
+};
+
+layout(push_constant) uniform PushConsts {
+    uint num_rows;       // N
+    uint blocks_per_row; // K / 32 = 128
+} pc;
+
+shared float sdata[4][16];
+
+void main() {
+    uint lane = gl_LocalInvocationID.x; // 0..15 (exact 16-wide Mali Valhall warp -> 100% coalesced 256B burst!)
+    uint subRow = gl_LocalInvocationID.y; // 0..3
+    uint row = gl_WorkGroupID.x * 4u + subRow;
+    if (row >= pc.num_rows) return;
+
+    uint base_block = row * pc.blocks_per_row;
+    float sum = 0.0;
+
+    for (uint b = lane; b < pc.blocks_per_row; b += 16u) {
+        uvec4 qw = w_packed[base_block + b];
+        float sc = float(w_scale[base_block + b]);
+        uint x_base = b * 8u;
+
+        vec4 x0 = x_vec[x_base + 0u];
+        vec4 x1 = x_vec[x_base + 1u];
+        vec4 x2 = x_vec[x_base + 2u];
+        vec4 x3 = x_vec[x_base + 3u];
+        vec4 x4 = x_vec[x_base + 4u];
+        vec4 x5 = x_vec[x_base + 5u];
+        vec4 x6 = x_vec[x_base + 6u];
+        vec4 x7 = x_vec[x_base + 7u];
+
+        float bs = 0.0;
+        bs += (float(bitfieldExtract(qw.x,  0, 4)) - 8.0) * x0.x + (float(bitfieldExtract(qw.x,  4, 4)) - 8.0) * x0.y
+            + (float(bitfieldExtract(qw.x,  8, 4)) - 8.0) * x0.z + (float(bitfieldExtract(qw.x, 12, 4)) - 8.0) * x0.w;
+        bs += (float(bitfieldExtract(qw.x, 16, 4)) - 8.0) * x1.x + (float(bitfieldExtract(qw.x, 20, 4)) - 8.0) * x1.y
+            + (float(bitfieldExtract(qw.x, 24, 4)) - 8.0) * x1.z + (float(bitfieldExtract(qw.x, 28, 4)) - 8.0) * x1.w;
+
+        bs += (float(bitfieldExtract(qw.y,  0, 4)) - 8.0) * x2.x + (float(bitfieldExtract(qw.y,  4, 4)) - 8.0) * x2.y
+            + (float(bitfieldExtract(qw.y,  8, 4)) - 8.0) * x2.z + (float(bitfieldExtract(qw.y, 12, 4)) - 8.0) * x2.w;
+        bs += (float(bitfieldExtract(qw.y, 16, 4)) - 8.0) * x3.x + (float(bitfieldExtract(qw.y, 20, 4)) - 8.0) * x3.y
+            + (float(bitfieldExtract(qw.y, 24, 4)) - 8.0) * x3.z + (float(bitfieldExtract(qw.y, 28, 4)) - 8.0) * x3.w;
+
+        bs += (float(bitfieldExtract(qw.z,  0, 4)) - 8.0) * x4.x + (float(bitfieldExtract(qw.z,  4, 4)) - 8.0) * x4.y
+            + (float(bitfieldExtract(qw.z,  8, 4)) - 8.0) * x4.z + (float(bitfieldExtract(qw.z, 12, 4)) - 8.0) * x4.w;
+        bs += (float(bitfieldExtract(qw.z, 16, 4)) - 8.0) * x5.x + (float(bitfieldExtract(qw.z, 20, 4)) - 8.0) * x5.y
+            + (float(bitfieldExtract(qw.z, 24, 4)) - 8.0) * x5.z + (float(bitfieldExtract(qw.z, 28, 4)) - 8.0) * x5.w;
+
+        bs += (float(bitfieldExtract(qw.w,  0, 4)) - 8.0) * x6.x + (float(bitfieldExtract(qw.w,  4, 4)) - 8.0) * x6.y
+            + (float(bitfieldExtract(qw.w,  8, 4)) - 8.0) * x6.z + (float(bitfieldExtract(qw.w, 12, 4)) - 8.0) * x6.w;
+        bs += (float(bitfieldExtract(qw.w, 16, 4)) - 8.0) * x7.x + (float(bitfieldExtract(qw.w, 20, 4)) - 8.0) * x7.y
+            + (float(bitfieldExtract(qw.w, 24, 4)) - 8.0) * x7.z + (float(bitfieldExtract(qw.w, 28, 4)) - 8.0) * x7.w;
+
+        sum += bs * sc;
+    }
+
+    sdata[subRow][lane] = sum;
+    barrier();
+
+    if (lane < 8u) sdata[subRow][lane] += sdata[subRow][lane + 8u];
+    barrier();
+    if (lane < 4u) sdata[subRow][lane] += sdata[subRow][lane + 4u];
+    barrier();
+    if (lane == 0u) {
+        y_out[row] = sdata[subRow][0] + sdata[subRow][1] + sdata[subRow][2] + sdata[subRow][3];
+    }
+}
