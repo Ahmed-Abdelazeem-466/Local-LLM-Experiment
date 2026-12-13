@@ -580,16 +580,27 @@ public class TtsServer {
                 return "utf-8".equalsIgnoreCase(charset);
             }
         }
-        return false;
+        return true; // This endpoint decodes unlabelled text/plain as strict UTF-8.
     }
 
     private static boolean isLoopbackOrigin(String origin) {
         if (origin == null || origin.isEmpty()) {
             return true;
         }
-        return "http://127.0.0.1".equalsIgnoreCase(origin)
-                || "http://localhost".equalsIgnoreCase(origin)
-                || "http://[::1]".equalsIgnoreCase(origin);
+        try {
+            URI uri = new URI(origin);
+            String host = uri.getHost();
+            return "http".equalsIgnoreCase(uri.getScheme())
+                    && ("127.0.0.1".equalsIgnoreCase(host)
+                        || "localhost".equalsIgnoreCase(host)
+                        || "[::1]".equalsIgnoreCase(host)
+                        || "::1".equalsIgnoreCase(host))
+                    && uri.getUserInfo() == null && uri.getRawQuery() == null
+                    && uri.getRawFragment() == null && "".equals(uri.getRawPath())
+                    && uri.getPort() >= -1 && uri.getPort() <= 65535;
+        } catch (Exception exception) {
+            return false;
+        }
     }
 
     private static String corsHeader(String origin) {

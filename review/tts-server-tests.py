@@ -172,6 +172,22 @@ class TtsServerIntegrationTest(unittest.TestCase):
         self.assertEqual(wav[8:12], b"WAVE")
         self.assertGreater(len(wav), 44)
 
+    def test_browser_cors_origin_with_port_and_implicit_utf8(self):
+        origin = "http://127.0.0.1:8080"
+        payload = ("POST /tts HTTP/1.1\r\nHost: localhost\r\n"
+                   f"Origin: {origin}\r\nContent-Type: text/plain\r\n"
+                   "Content-Length: 5\r\nConnection: close\r\n\r\nhello").encode()
+        status, headers, body = request_raw(self.port, payload)
+        self.assertEqual(status, 200)
+        self.assertEqual(headers.get("access-control-allow-origin"), origin)
+        self.assertTrue(body.startswith(b"RIFF"))
+        for bad in ("http://example.com:8080", "http://127.0.0.1.evil:8080"):
+            status, headers, _ = request_raw(self.port,
+                ("OPTIONS /tts HTTP/1.1\r\nHost: localhost\r\n"
+                 f"Origin: {bad}\r\nConnection: close\r\n\r\n").encode())
+            self.assertEqual(status, 403)
+            self.assertNotIn("access-control-allow-origin", headers)
+
     def test_rejects_bad_methods_and_request_limits(self):
         status, headers, _ = request_raw(
             self.port,
