@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url), C = require('../webui/core.js');
 const adbPath = process.env.ADB_PATH || 'C:\\Users\\HP\\platform-tools\\adb.exe';
 const adbPort = process.env.ADB_PORT || '5038';
-const adb = (...args) => execFileSync(adbPath, ['-P', adbPort, ...args], {encoding:'utf8', timeout:600000, windowsHide:true, maxBuffer:8*1024*1024});
+const adb = (...args) => {for(let attempt=0;attempt<3;attempt++){try{return execFileSync(adbPath, ['-P', adbPort, ...args], {encoding:'utf8', timeout:600000, windowsHide:true, maxBuffer:8*1024*1024});}catch(e){if(attempt===2||!/cannot connect to daemon|failed to start daemon|could not read ok from ADB Server/.test(String(e.stderr)))throw e;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,800);}}};
 const devices = adb('devices').split(/\r?\n/).map(x=>x.match(/^(\S+)\s*device\s*$/)?.[1]).filter(Boolean);
 if(devices.length !== 1) throw Error('Trial requires exactly one connected, authorized device');
 const serial=devices[0], dev=(...args)=>adb('-s',serial,...args), sh=cmd=>dev('shell',cmd).trim();
@@ -60,7 +60,7 @@ async function infer(port,item,withTts=false){
  if(!(r.headers.get('content-type')||'').includes('text/event-stream'))throw Error('Expected SSE');
  const timer=setInterval(()=>emit(chunker.push('',Date.now())),200);
  const consume=e=>{if(e==='[DONE]')return;const x=JSON.parse(e);if(x.error)throw Error(JSON.stringify(x.error));if(x.timings)row.serverTimings=x.timings;if(x.usage)row.usage=x.usage;const v=x.choices?.[0]?.delta?.content;if(v){if(row.firstTextMs==null)row.firstTextMs=performance.now()-start;text+=v;emit(chunker.push(v,Date.now()));}if(x.choices?.[0]?.finish_reason)row.finishReason=x.choices[0].finish_reason;};
- try{for await(const b of r.body){if(memoryViolation)throw Error(memoryViolation);for(const e of parser.push(b))consume(e);}for(const e of parser.push(undefined,true))consume(e);emit(chunker.push('',Date.now(),true));row.totalMs=performance.now()-start;row.reply=text;await ttsPromise;if(!text.trim())throw Error('Empty model answer');row.after=snapshot(ownedPid);return row;}finally{clearInterval(timer);}
+ try{for await(const b of r.body){if(memoryViolation)throw Error(memoryViolation);for(const e of parser.push(b))consume(e);}for(const e of parser.push(undefined,true))consume(e);emit(chunker.push('',Date.now(),true));row.totalMs=performance.now()-start;row.reply=text;await ttsPromise;if(!text.trim())throw Error('Empty model answer');try{row.after=snapshot(ownedPid);}catch(e){row.memorySnapshotError=e.message;}return row;}finally{clearInterval(timer);}
 }
 async function launch(context){
  ctx=context;const before=snapshot();if(before.memAvailableKiB<4*1024*1024)throw Error('Less than 4GiB available; leaving original services untouched rather than forcing another engine');
