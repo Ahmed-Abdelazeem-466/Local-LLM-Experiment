@@ -1,0 +1,352 @@
+{
+  "at": "2026-12-13T18:52:48.950Z",
+  "scope": "Analytical planning estimates, NOT measured model RAM. One sequence, FP16 K and V (2+2 bytes), Q4_K_M rounded file sizes, bounded LFM3 sliding-window cache. Core resident budget includes rounded weight file bytes plus KV; Qwen2 includes a theoretical FP32 recurrent matrix state. It excludes allocator/padding, graph/scratch/batch buffers, extra recurrent snapshots, image activations, draft models, Whisper/Piper/vision services, Chrome, Android, and other apps.",
+  "formula": "tokens * global_attention_layers * KV_heads * head_dimension * (bytes_K + bytes_V)",
+  "units": "MiB=2^20 bytes, GiB=2^30 bytes; model repository GB is decimal",
+  "models": [
+    {
+      "name": "LFM2.5-1.2B-Instruct",
+      "globalLayers": 6,
+      "kvHeads": 8,
+      "headDim": 64,
+      "supportedContext": 32768,
+      "roundedWeightBytes": 731000000,
+      "config": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/raw/main/config.json",
+      "weights": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/tree/main",
+      "bytesPerToken": 12288,
+      "contexts": [
+        {
+          "tokens": 2048,
+          "supported": true,
+          "globalKVBytes": 25165824,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 24,
+          "coreResidentBudgetGiB": 0.7042343020439148,
+          "unboundedSlidingKVAlternativeMiB": 24
+        },
+        {
+          "tokens": 4096,
+          "supported": true,
+          "globalKVBytes": 50331648,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 48,
+          "coreResidentBudgetGiB": 0.7276718020439148,
+          "unboundedSlidingKVAlternativeMiB": 48
+        },
+        {
+          "tokens": 8192,
+          "supported": true,
+          "globalKVBytes": 100663296,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 96,
+          "coreResidentBudgetGiB": 0.7745468020439148,
+          "unboundedSlidingKVAlternativeMiB": 96
+        },
+        {
+          "tokens": 16384,
+          "supported": true,
+          "globalKVBytes": 201326592,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 192,
+          "coreResidentBudgetGiB": 0.8682968020439148,
+          "unboundedSlidingKVAlternativeMiB": 192
+        },
+        {
+          "tokens": 32768,
+          "supported": true,
+          "globalKVBytes": 402653184,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 384,
+          "coreResidentBudgetGiB": 1.0557968020439148,
+          "unboundedSlidingKVAlternativeMiB": 384
+        },
+        {
+          "tokens": 65536,
+          "supported": false,
+          "globalKVBytes": 805306368,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 768,
+          "coreResidentBudgetGiB": 1.4307968020439148,
+          "unboundedSlidingKVAlternativeMiB": 768
+        },
+        {
+          "tokens": 131072,
+          "supported": false,
+          "globalKVBytes": 1610612736,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 1536,
+          "coreResidentBudgetGiB": 2.180796802043915,
+          "unboundedSlidingKVAlternativeMiB": 1536
+        },
+        {
+          "tokens": 262144,
+          "supported": false,
+          "globalKVBytes": 3221225472,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 3072,
+          "coreResidentBudgetGiB": 3.680796802043915,
+          "unboundedSlidingKVAlternativeMiB": 3072
+        }
+      ]
+    },
+    {
+      "name": "LFM3-1.7B",
+      "globalLayers": 6,
+      "kvHeads": 4,
+      "headDim": 128,
+      "slidingLayers": 5,
+      "slidingWindow": 256,
+      "supportedContext": 262144,
+      "roundedWeightBytes": 1100000000,
+      "config": "https://huggingface.co/LiquidAI/LFM3-1.7B/raw/main/config.json",
+      "weights": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/tree/main",
+      "bytesPerToken": 12288,
+      "contexts": [
+        {
+          "tokens": 2048,
+          "supported": true,
+          "globalKVBytes": 25165824,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 26.5,
+          "coreResidentBudgetGiB": 1.0503337383270264,
+          "unboundedSlidingKVAlternativeMiB": 44
+        },
+        {
+          "tokens": 4096,
+          "supported": true,
+          "globalKVBytes": 50331648,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 50.5,
+          "coreResidentBudgetGiB": 1.0737712383270264,
+          "unboundedSlidingKVAlternativeMiB": 88
+        },
+        {
+          "tokens": 8192,
+          "supported": true,
+          "globalKVBytes": 100663296,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 98.5,
+          "coreResidentBudgetGiB": 1.1206462383270264,
+          "unboundedSlidingKVAlternativeMiB": 176
+        },
+        {
+          "tokens": 16384,
+          "supported": true,
+          "globalKVBytes": 201326592,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 194.5,
+          "coreResidentBudgetGiB": 1.2143962383270264,
+          "unboundedSlidingKVAlternativeMiB": 352
+        },
+        {
+          "tokens": 32768,
+          "supported": true,
+          "globalKVBytes": 402653184,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 386.5,
+          "coreResidentBudgetGiB": 1.4018962383270264,
+          "unboundedSlidingKVAlternativeMiB": 704
+        },
+        {
+          "tokens": 65536,
+          "supported": true,
+          "globalKVBytes": 805306368,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 770.5,
+          "coreResidentBudgetGiB": 1.7768962383270264,
+          "unboundedSlidingKVAlternativeMiB": 1408
+        },
+        {
+          "tokens": 131072,
+          "supported": true,
+          "globalKVBytes": 1610612736,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 1538.5,
+          "coreResidentBudgetGiB": 2.5268962383270264,
+          "unboundedSlidingKVAlternativeMiB": 2816
+        },
+        {
+          "tokens": 262144,
+          "supported": true,
+          "globalKVBytes": 3221225472,
+          "boundedSlidingKVBytes": 2621440,
+          "kvMiB": 3074.5,
+          "coreResidentBudgetGiB": 4.026896238327026,
+          "unboundedSlidingKVAlternativeMiB": 5632
+        }
+      ]
+    },
+    {
+      "name": "Qwen3.5-2B",
+      "globalLayers": 6,
+      "kvHeads": 2,
+      "headDim": 256,
+      "supportedContext": 262144,
+      "roundedWeightBytes": 1280000000,
+      "recurrentStateBytes": 18874368,
+      "visionWeightBytes": 668000000,
+      "config": "https://huggingface.co/Qwen/Qwen3.5-2B/raw/main/config.json",
+      "weights": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/tree/main",
+      "bytesPerToken": 12288,
+      "contexts": [
+        {
+          "tokens": 2048,
+          "supported": true,
+          "globalKVBytes": 25165824,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 24,
+          "coreResidentBudgetGiB": 1.2331085205078125,
+          "unboundedSlidingKVAlternativeMiB": 24
+        },
+        {
+          "tokens": 4096,
+          "supported": true,
+          "globalKVBytes": 50331648,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 48,
+          "coreResidentBudgetGiB": 1.2565460205078125,
+          "unboundedSlidingKVAlternativeMiB": 48
+        },
+        {
+          "tokens": 8192,
+          "supported": true,
+          "globalKVBytes": 100663296,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 96,
+          "coreResidentBudgetGiB": 1.3034210205078125,
+          "unboundedSlidingKVAlternativeMiB": 96
+        },
+        {
+          "tokens": 16384,
+          "supported": true,
+          "globalKVBytes": 201326592,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 192,
+          "coreResidentBudgetGiB": 1.3971710205078125,
+          "unboundedSlidingKVAlternativeMiB": 192
+        },
+        {
+          "tokens": 32768,
+          "supported": true,
+          "globalKVBytes": 402653184,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 384,
+          "coreResidentBudgetGiB": 1.5846710205078125,
+          "unboundedSlidingKVAlternativeMiB": 384
+        },
+        {
+          "tokens": 65536,
+          "supported": true,
+          "globalKVBytes": 805306368,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 768,
+          "coreResidentBudgetGiB": 1.9596710205078125,
+          "unboundedSlidingKVAlternativeMiB": 768
+        },
+        {
+          "tokens": 131072,
+          "supported": true,
+          "globalKVBytes": 1610612736,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 1536,
+          "coreResidentBudgetGiB": 2.7096710205078125,
+          "unboundedSlidingKVAlternativeMiB": 1536
+        },
+        {
+          "tokens": 262144,
+          "supported": true,
+          "globalKVBytes": 3221225472,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 3072,
+          "coreResidentBudgetGiB": 4.2096710205078125,
+          "unboundedSlidingKVAlternativeMiB": 3072
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-4B-Instruct-2507",
+      "globalLayers": 36,
+      "kvHeads": 8,
+      "headDim": 128,
+      "supportedContext": 262144,
+      "roundedWeightBytes": 2500000000,
+      "config": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/main/config.json",
+      "weights": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/main",
+      "bytesPerToken": 147456,
+      "contexts": [
+        {
+          "tokens": 2048,
+          "supported": true,
+          "globalKVBytes": 301989888,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 288,
+          "coreResidentBudgetGiB": 2.6095564365386963,
+          "unboundedSlidingKVAlternativeMiB": 288
+        },
+        {
+          "tokens": 4096,
+          "supported": true,
+          "globalKVBytes": 603979776,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 576,
+          "coreResidentBudgetGiB": 2.8908064365386963,
+          "unboundedSlidingKVAlternativeMiB": 576
+        },
+        {
+          "tokens": 8192,
+          "supported": true,
+          "globalKVBytes": 1207959552,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 1152,
+          "coreResidentBudgetGiB": 3.4533064365386963,
+          "unboundedSlidingKVAlternativeMiB": 1152
+        },
+        {
+          "tokens": 16384,
+          "supported": true,
+          "globalKVBytes": 2415919104,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 2304,
+          "coreResidentBudgetGiB": 4.578306436538696,
+          "unboundedSlidingKVAlternativeMiB": 2304
+        },
+        {
+          "tokens": 32768,
+          "supported": true,
+          "globalKVBytes": 4831838208,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 4608,
+          "coreResidentBudgetGiB": 6.828306436538696,
+          "unboundedSlidingKVAlternativeMiB": 4608
+        },
+        {
+          "tokens": 65536,
+          "supported": true,
+          "globalKVBytes": 9663676416,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 9216,
+          "coreResidentBudgetGiB": 11.328306436538696,
+          "unboundedSlidingKVAlternativeMiB": 9216
+        },
+        {
+          "tokens": 131072,
+          "supported": true,
+          "globalKVBytes": 19327352832,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 18432,
+          "coreResidentBudgetGiB": 20.328306436538696,
+          "unboundedSlidingKVAlternativeMiB": 18432
+        },
+        {
+          "tokens": 262144,
+          "supported": true,
+          "globalKVBytes": 38654705664,
+          "boundedSlidingKVBytes": 0,
+          "kvMiB": 36864,
+          "coreResidentBudgetGiB": 38.328306436538696,
+          "unboundedSlidingKVAlternativeMiB": 36864
+        }
+      ]
+    }
+  ]
+}
