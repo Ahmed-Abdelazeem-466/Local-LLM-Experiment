@@ -10,6 +10,7 @@
         while((m=re.exec(this.pending))){
           const end=m.index+m[0].length;
           if(m[0][0]==='.'&&/\b(?:Mr|Mrs|Ms|Dr|Prof|e\.g|i\.e)$/i.test(this.pending.slice(0,m.index)))continue;
+          if(m[0][0]==='.'&&/\d/.test(this.pending[m.index-1]||'')&&end===this.pending.length&&!final)continue;
           if(end>=12){cut=end;break;}
         }
         if(!cut&&this.pending.length>=160){let k=this.pending.lastIndexOf(' ',160);cut=k>30?k:160;}

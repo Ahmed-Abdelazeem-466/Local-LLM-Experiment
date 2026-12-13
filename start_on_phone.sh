@@ -5,7 +5,7 @@ BASE=/data/local/tmp/v70ai
 RUN="$BASE/run"
 mkdir -p "$RUN"
 [ -f "$BASE/runtime.env" ] && . "$BASE/runtime.env"
-TTS_MASK=${TTS_MASK:-0f}
+TTS_MASK=${TTS_MASK:-f0}
 TTS_THREADS=${TTS_THREADS:-2}
 BUILD_ID=$(cat "$BASE/build-id.txt" 2>/dev/null || echo unknown)
 stop_one() {
@@ -43,7 +43,7 @@ echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
 echo $! > "$RUN/tts.pid"
 if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
-  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -nc -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
   echo $! > "$RUN/asr.pid"
 else
   echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
