@@ -26,7 +26,7 @@ try{
   ws.onmessage=e=>{const x=JSON.parse(e.data);if(x.id){const p=pending.get(x.id);pending.delete(x.id);if(p){if(x.error)p.reject(Error(JSON.stringify(x.error)));else p.resolve(x.result);}}else if(x.method==='Runtime.exceptionThrown')report.events.push(x);};
   await rpc('Runtime.enable');await rpc('Page.enable');await rpc('Page.reload',{ignoreCache:true});await sleep(700);
   report.original=await evaluate(`({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,build:assistantAudit.build,state:assistantAudit.getState(),css:getComputedStyle(document.body).backgroundColor})`);
-  if(report.original.build!=='away-20261213-v2')throw Error('Unexpected UI build');
+  if(report.original.build!=='prism-glass-20261213-v3')throw Error('Unexpected UI build');
   if(report.original.state.isRecording||report.original.state.activeId||report.original.state.ttsPlaying)throw Error('User activity in progress; UI audit will not interrupt it');
   const refPath=path.resolve(root,'..','Local LLM Backups','images (1).jpg');
   reference='data:image/jpeg;base64,'+fs.readFileSync(refPath).toString('base64');

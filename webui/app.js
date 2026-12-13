@@ -5,7 +5,7 @@ const VOICE_LLM_URL='http://127.0.0.1:8080/v1/chat/completions';
 const VISION_LLM_URL='http://127.0.0.1:8081/v1/chat/completions';
 const NEURAL_TTS_URL='http://127.0.0.1:8082/tts';
 const ASR_URL='http://127.0.0.1:8083/inference';
-const BUILD_ID='away-20261213-v2';
+const BUILD_ID='prism-glass-20261213-v3';
 const SYSTEM="You are Ahmed's helpful local assistant. Answer in one or two short spoken English sentences, without markdown or emojis. Be accurate. If you do not know, say so. Do not claim you performed an action unless a tool actually performed it.";
 let messages=[],attachedDataUrl=null,selectedImage=null,visualArmed=false,liveStream=null,facingMode='environment';
 let ttsEnabled=true,neuralTtsOnline=false,asrOnline=false,abortCtrl=null,activeTurn=null,currentTurn=null,requestId=0;

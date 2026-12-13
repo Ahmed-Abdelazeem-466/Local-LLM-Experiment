@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T18:59:03.083Z",
+  "at": "2026-12-13T19:18:53.511Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -21,8 +21,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 433,
-        "scrollHeight": 433,
+        "clientHeight": 437,
+        "scrollHeight": 437,
         "scrollable": false
       },
       "footer": {
@@ -47,8 +47,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 433,
-        "scrollHeight": 2734,
+        "clientHeight": 437,
+        "scrollHeight": 2736,
         "scrollable": true
       },
       "footer": {
@@ -73,8 +73,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 359,
-        "scrollHeight": 359,
+        "clientHeight": 363,
+        "scrollHeight": 363,
         "scrollable": false
       },
       "footer": {
@@ -99,17 +99,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 478,
-        "scrollHeight": 478,
-        "scrollable": false
+        "clientHeight": 451,
+        "scrollHeight": 595,
+        "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 588.4615478515625,
+        "top": 565.5384521484375,
         "right": 387.69232177734375,
-        "bottom": 711.3846282958984,
+        "bottom": 711.3846130371094,
         "width": 387.69232177734375,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -125,17 +125,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 444,
-        "scrollHeight": 4705,
+        "clientHeight": 417,
+        "scrollHeight": 5864,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 588.4615478515625,
+        "top": 565.5384521484375,
         "right": 387.69232177734375,
-        "bottom": 711.3846282958984,
+        "bottom": 711.3846130371094,
         "width": 387.69232177734375,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -151,17 +151,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 478,
-        "scrollHeight": 647,
+        "clientHeight": 451,
+        "scrollHeight": 791,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 588.4615478515625,
+        "top": 565.5384521484375,
         "right": 387.69232177734375,
-        "bottom": 711.3846282958984,
+        "bottom": 711.3846130371094,
         "width": 387.69232177734375,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -177,8 +177,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 362,
-        "scrollHeight": 362,
+        "clientHeight": 366,
+        "scrollHeight": 366,
         "scrollable": false
       },
       "footer": {
@@ -203,8 +203,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 362,
-        "scrollHeight": 3253,
+        "clientHeight": 366,
+        "scrollHeight": 3255,
         "scrollable": true
       },
       "footer": {
@@ -229,8 +229,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 266,
-        "scrollHeight": 275,
+        "clientHeight": 270,
+        "scrollHeight": 277,
         "scrollable": true
       },
       "footer": {
@@ -255,17 +255,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 406,
-        "scrollHeight": 451,
+        "clientHeight": 379,
+        "scrollHeight": 564,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 517.0769653320312,
+        "top": 494.15386962890625,
         "right": 320,
-        "bottom": 640.0000457763672,
+        "bottom": 640.0000305175781,
         "width": 320,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -281,17 +281,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 354,
-        "scrollHeight": 4924,
+        "clientHeight": 327,
+        "scrollHeight": 5531,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 517.0769653320312,
+        "top": 494.15386962890625,
         "right": 320,
-        "bottom": 640.0000457763672,
+        "bottom": 640.0000305175781,
         "width": 320,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -307,17 +307,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 406,
-        "scrollHeight": 645,
+        "clientHeight": 379,
+        "scrollHeight": 758,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 517.0769653320312,
+        "top": 494.15386962890625,
         "right": 320,
-        "bottom": 640.0000457763672,
+        "bottom": 640.0000305175781,
         "width": 320,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -333,8 +333,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 462,
-        "scrollHeight": 462,
+        "clientHeight": 466,
+        "scrollHeight": 466,
         "scrollable": false
       },
       "footer": {
@@ -359,8 +359,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 462,
-        "scrollHeight": 3207,
+        "clientHeight": 466,
+        "scrollHeight": 3209,
         "scrollable": true
       },
       "footer": {
@@ -385,8 +385,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 388,
-        "scrollHeight": 388,
+        "clientHeight": 392,
+        "scrollHeight": 392,
         "scrollable": false
       },
       "footer": {
@@ -411,17 +411,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 506,
-        "scrollHeight": 506,
-        "scrollable": false
+        "clientHeight": 479,
+        "scrollHeight": 595,
+        "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 617.0769653320312,
+        "top": 594.1538696289062,
         "right": 360,
-        "bottom": 740.0000457763672,
+        "bottom": 740.0000305175781,
         "width": 360,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -437,17 +437,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 472,
-        "scrollHeight": 5355,
+        "clientHeight": 445,
+        "scrollHeight": 5920,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 617.0769653320312,
+        "top": 594.1538696289062,
         "right": 360,
-        "bottom": 740.0000457763672,
+        "bottom": 740.0000305175781,
         "width": 360,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -463,17 +463,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 506,
-        "scrollHeight": 678,
+        "clientHeight": 479,
+        "scrollHeight": 791,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 617.0769653320312,
+        "top": 594.1538696289062,
         "right": 360,
-        "bottom": 740.0000457763672,
+        "bottom": 740.0000305175781,
         "width": 360,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -489,8 +489,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 614,
-        "scrollHeight": 614,
+        "clientHeight": 618,
+        "scrollHeight": 618,
         "scrollable": false
       },
       "footer": {
@@ -515,8 +515,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 614,
-        "scrollHeight": 2710,
+        "clientHeight": 618,
+        "scrollHeight": 2712,
         "scrollable": true
       },
       "footer": {
@@ -541,8 +541,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 540,
-        "scrollHeight": 540,
+        "clientHeight": 544,
+        "scrollHeight": 544,
         "scrollable": false
       },
       "footer": {
@@ -567,17 +567,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 658,
-        "scrollHeight": 658,
+        "clientHeight": 631,
+        "scrollHeight": 631,
         "scrollable": false
       },
       "footer": {
         "left": 0,
-        "top": 769.0769653320312,
+        "top": 746.1538696289062,
         "right": 412.0000305175781,
-        "bottom": 892.0000457763672,
+        "bottom": 892.0000305175781,
         "width": 412.0000305175781,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -593,17 +593,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 642,
-        "scrollHeight": 4655,
+        "clientHeight": 597,
+        "scrollHeight": 5811,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 769.0769653320312,
+        "top": 746.1538696289062,
         "right": 412.0000305175781,
-        "bottom": 892.0000457763672,
+        "bottom": 892.0000305175781,
         "width": 412.0000305175781,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -619,17 +619,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 658,
-        "scrollHeight": 658,
-        "scrollable": false
+        "clientHeight": 631,
+        "scrollHeight": 756,
+        "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 769.0769653320312,
+        "top": 746.1538696289062,
         "right": 412.0000305175781,
-        "bottom": 892.0000457763672,
+        "bottom": 892.0000305175781,
         "width": 412.0000305175781,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -645,8 +645,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 126,
-        "scrollHeight": 275,
+        "clientHeight": 128,
+        "scrollHeight": 277,
         "scrollable": true
       },
       "footer": {
@@ -671,8 +671,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 126,
-        "scrollHeight": 3253,
+        "clientHeight": 128,
+        "scrollHeight": 3255,
         "scrollable": true
       },
       "footer": {
@@ -697,8 +697,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 36,
-        "scrollHeight": 275,
+        "clientHeight": 38,
+        "scrollHeight": 277,
         "scrollable": true
       },
       "footer": {
@@ -723,17 +723,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 170,
-        "scrollHeight": 401,
+        "clientHeight": 150,
+        "scrollHeight": 484,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 320,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 320,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -749,17 +749,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 118,
-        "scrollHeight": 4669,
+        "clientHeight": 98,
+        "scrollHeight": 4828,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 320,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 320,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -775,17 +775,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 170,
-        "scrollHeight": 595,
+        "clientHeight": 150,
+        "scrollHeight": 678,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 320,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 320,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -801,8 +801,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 126,
-        "scrollHeight": 222,
+        "clientHeight": 128,
+        "scrollHeight": 224,
         "scrollable": true
       },
       "footer": {
@@ -827,8 +827,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 126,
-        "scrollHeight": 1706,
+        "clientHeight": 128,
+        "scrollHeight": 1708,
         "scrollable": true
       },
       "footer": {
@@ -853,8 +853,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 56,
-        "scrollHeight": 222,
+        "clientHeight": 58,
+        "scrollHeight": 224,
         "scrollable": true
       },
       "footer": {
@@ -879,17 +879,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 170,
-        "scrollHeight": 347,
+        "clientHeight": 150,
+        "scrollHeight": 402,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 640,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 640,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -905,17 +905,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 154,
-        "scrollHeight": 2791,
+        "clientHeight": 134,
+        "scrollHeight": 2915,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 640,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 640,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -931,17 +931,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 170,
-        "scrollHeight": 543,
+        "clientHeight": 150,
+        "scrollHeight": 598,
         "scrollable": true
       },
       "footer": {
         "left": 0,
-        "top": 259.3077087402344,
+        "top": 242.38462829589844,
         "right": 640,
-        "bottom": 360.0000228881836,
+        "bottom": 360.00001525878906,
         "width": 640,
-        "height": 100.69231414794922
+        "height": 117.61538696289062
       }
     },
     {
@@ -957,8 +957,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 746,
-        "scrollHeight": 746,
+        "clientHeight": 750,
+        "scrollHeight": 750,
         "scrollable": false
       },
       "footer": {
@@ -983,8 +983,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 746,
-        "scrollHeight": 1682,
+        "clientHeight": 750,
+        "scrollHeight": 1684,
         "scrollable": true
       },
       "footer": {
@@ -1009,8 +1009,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 672,
-        "scrollHeight": 672,
+        "clientHeight": 676,
+        "scrollHeight": 676,
         "scrollable": false
       },
       "footer": {
@@ -1035,17 +1035,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 790,
-        "scrollHeight": 790,
+        "clientHeight": 763,
+        "scrollHeight": 763,
         "scrollable": false
       },
       "footer": {
         "left": 24.923078536987305,
-        "top": 901.0769653320312,
+        "top": 878.1538696289062,
         "right": 743.0769481658936,
-        "bottom": 1024.0000457763672,
+        "bottom": 1024.0000305175781,
         "width": 718.1538696289062,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -1061,17 +1061,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 790,
-        "scrollHeight": 3191,
+        "clientHeight": 763,
+        "scrollHeight": 3551,
         "scrollable": true
       },
       "footer": {
         "left": 24.923078536987305,
-        "top": 901.0769653320312,
+        "top": 878.1538696289062,
         "right": 743.0769481658936,
-        "bottom": 1024.0000457763672,
+        "bottom": 1024.0000305175781,
         "width": 718.1538696289062,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     },
     {
@@ -1087,17 +1087,17 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 790,
-        "scrollHeight": 790,
+        "clientHeight": 763,
+        "scrollHeight": 763,
         "scrollable": false
       },
       "footer": {
         "left": 24.923078536987305,
-        "top": 901.0769653320312,
+        "top": 878.1538696289062,
         "right": 743.0769481658936,
-        "bottom": 1024.0000457763672,
+        "bottom": 1024.0000305175781,
         "width": 718.1538696289062,
-        "height": 122.92308044433594
+        "height": 145.84616088867188
       }
     }
   ],
@@ -1106,14 +1106,14 @@
     "width": 387,
     "height": 711,
     "dpr": 3.25,
-    "build": "away-20261213-v2",
+    "build": "prism-glass-20261213-v3",
     "state": {
       "requestId": 0,
       "ttsPlaying": false,
       "isRecording": false,
       "visualArmed": false
     },
-    "css": "rgb(250, 248, 241)"
+    "css": "rgb(13, 13, 19)"
   },
   "inferenceRecordsBefore": 20,
   "menu": {

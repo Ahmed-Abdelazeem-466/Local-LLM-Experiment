@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <meta name="theme-color" content="#faf8f1" />
-  <title>Local AI · Away Edition</title>
+  <meta name="theme-color" content="#0d0d13" />
+  <title>Local AI · Prism Glass</title>
   <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
@@ -24,6 +24,8 @@
 
   <!-- Voice is a browser session, not cellular-call integration. -->
   <div id="callView" class="state-listening" aria-label="Local voice session">
+    <div class="prism-backdrop" aria-hidden="true"></div>
+    <div class="voice-aura" aria-hidden="true"></div>
     <header class="voice-header">
       <div class="jersey-band" aria-hidden="true"></div>
       <div class="voice-heading">
@@ -45,7 +47,8 @@
 
     <main class="call-center" aria-label="Voice conversation">
       <section class="answer-card">
-        <div class="section-heading"><span class="eyebrow">YOUR ASSISTANT</span><span id="centerSpark" class="signal-mark" aria-hidden="true"></span></div>
+        <div id="centerSpark" class="voice-emblem" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="eyebrow voice-kicker">LOCAL AI LIVE</p>
         <div id="callMainText">Push to talk</div>
       </section>
       <section class="caption-card">
@@ -92,10 +95,11 @@
   </div>
 
   <div id="chatView">
+    <div class="prism-backdrop" aria-hidden="true"></div>
     <header class="chat-header">
       <div class="jersey-band" aria-hidden="true"></div>
       <div class="header-row">
-        <div class="brand"><span class="brand-mark" aria-hidden="true">L<span></span></span><div><h1>Local AI</h1><p>AWAY EDITION</p></div></div>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">L<span></span></span><div><h1>Local AI</h1><p>PRISM GLASS</p></div></div>
         <div class="header-actions">
           <button class="voice-cta" onclick="startLiveCall()"><svg class="icon"><use href="#i-mic"/></svg>Voice</button>
           <details class="menu">
