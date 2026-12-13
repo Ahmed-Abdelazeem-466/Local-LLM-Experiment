@@ -431,6 +431,14 @@
       <div id="callMainText">Your move, Ahmed!</div>
       <div id="callUserCaption">Speak naturally — Piper Neural Voice & LFM2-1.2B ready</div>
       <div id="callPerfLine">100% Offline Multi-Model • LFM2-1.2B + SmolVLM2-500M + Piper TTS</div>
+      <img id="callImageThumb" alt="Selected photo" style="display:none;max-width:80px;max-height:80px;object-fit:contain;margin:4px auto" />
+      <div id="callImageStatus" style="font-size:12px;color:var(--muted);margin:4px">No selected photo. Camera preview alone does not send an image.</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
+        <button id="callAskImageBtn" class="chip" onclick="askAboutImage()">Ask about image</button>
+        <button class="chip" onclick="askAboutCamera()">Ask camera frame</button>
+        <button class="chip" onclick="useTextMode()">Text mode</button>
+        <button class="chip" onclick="clearAttachment()">Remove image</button>
+      </div>
       <button class="chip" onclick="assistantAudit.markHeard()">Mark: I heard audio</button>
       <button class="chip" onclick="exportTimings()">Export timings</button>
     </div>
@@ -509,6 +517,7 @@ Transcripts are saved in this browser until you clear them. Cellular calls are o
       <button class="chip" onclick="testNeuralVoice()">🔊 Test Human Voice</button>
       <button class="chip" onclick="quickAsk('Hey! Introduce yourself in two short sentences.')">⚡ Test Speed</button>
       <button class="chip" onclick="askAboutImage()">Ask about image</button>
+      <button class="chip" onclick="askAboutCamera()">Ask camera frame</button>
     </div>
 
     <div class="quick-bar"><button class="chip" onclick="useTextMode()">Text mode</button><button class="chip" onclick="exportTranscript()">Export transcript</button><button class="chip" onclick="exportTimings()">Export timings</button><button class="chip" onclick="assistantAudit.markHeard()">Mark: I heard audio</button></div>

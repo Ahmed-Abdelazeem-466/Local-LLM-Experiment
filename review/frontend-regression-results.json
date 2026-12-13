@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T16:47:47.002Z",
-  "passed": 20,
-  "total": 20,
+  "at": "2026-12-13T18:20:56.544Z",
+  "passed": 25,
+  "total": 25,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -82,6 +82,26 @@
     },
     {
       "name": "timing evidence is saved and restored locally",
+      "passed": true
+    },
+    {
+      "name": "selected gallery photo wins over an open camera",
+      "passed": true
+    },
+    {
+      "name": "fresh camera action deliberately selects a new frame",
+      "passed": true
+    },
+    {
+      "name": "missing image does not arm vision or make a model request",
+      "passed": true
+    },
+    {
+      "name": "voice photo selection shows preview and clear guidance without auto-routing",
+      "passed": true
+    },
+    {
+      "name": "voice view contains explicit image and fresh-camera actions",
       "passed": true
     }
   ]
