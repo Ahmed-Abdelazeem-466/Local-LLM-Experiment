@@ -1,6 +1,18 @@
 # Phone assistant repairs — 13 December 2026
 
-The final **Prism Glass** UI is deployed from the original `D:\Local LLM` project as build **`e9a61a7e441df14f`**, and all four phone services are healthy. It uses red, orange, and yellow triangles with a dark Gemini-style glass voice screen. The frontend passes **32/32 regression tests** and actual phone Chrome passes **42/42 UI geometry cases**. Piper passes **4/4 backend tests**, and downloaders pass **7/7 tests**. Phone screenshots were skipped at Ahmed's request. The earlier live test captured **15 microphone turns**, of which13 reached software playback and5 received delayed human heard taps; the20-turn acceptance criterion was not met. Live voice testing remains stopped. Inference is still **CPU-only, with no GPU offload**.
+**Current build: `7c271f2bfdaab1c6` · 13 December 2026, about 22:07.** The light liquid-glass interface and local-only model selector supersede the earlier Prism Glass version. All four services passed health checks; the same tracked PIDs remained running. Project rollback checkpoint before this revision: `1348d44`. Implementation and tests: `df7409c`.
+
+## Latest revision: a local model menu and a quieter chat
+
+- **Chat and voice (`webui/index.html`, `webui/theme.css`, `webui/app.js`):** Removed the logo, Prism label, service-status strip, persistent ASR/mode footer and timing text in chat bubbles. Exported metrics and service checks still work. A floating glass composer now has one **+** button, an expanding message field and a round Send arrow. The native tools sheet contains Speak, Photo, Camera and Audio. Finish and Stop remain accessible when the sheet is closed. Camera and photo controls in voice now live in the image section, leaving the primary voice controls visible. Clearing chat preserves the camera and empty-state markup.
+- **Local model picker:** Tap the current model at the top. LFM2-1.2B is the existing conversation model on 8080; SmolVLM2-500M is the existing photo specialist on 8081. Choosing a model sends nothing. Vision without a photo prompts for an image instead of silently using text. Choosing Text again routes the next question back to LFM2. No weights, native binaries, context settings, APIs, or credentials were added or changed.
+- **Visual reference:** The supplied glass design board informed the light rims, translucency and highlights. `webui/glass-art.webp` is a 66,500-byte, 960×540 derivative of the supplied abstract glass wallpaper, bundled locally. The wallpaper was not uploaded or modified in place. Check redistribution rights or substitute original art before public release. The interaction reference was the plus menu documented in [ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt) and [Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude); the app uses neither service.
+- **Testing:** 35/35 frontend regressions pass, including local endpoint selection with mocked responses and Finish while tools are closed. In real Android Chrome, 42/42 layout cases and 14/14 modal checks pass over seven sizes. Both local options were selected and their UI states verified; no model generation, microphone, gallery picker or physical keyboard retest ran. Saved transcript and timing storage were unchanged. Page/viewport restored; Wi-Fi on, mobile data off, airplane mode off throughout the UI check. The earlier partial voice acceptance and CPU-only limitations still apply.
+- **Preview:** `review/liquid-ui-preview.webp` shows chat, tools and the model picker rendered by isolated desktop Chrome at a phone viewport; it is not a physical phone screenshot. No personal conversation or device screen was captured.
+- **Deployment:** `tools/phone.ps1` staged and verified nine files, adding `webui/glass-art.webp` to the prior eight-file deployment. The manifest in `review/deployment.json` contains each SHA-256. Phone rollback copies for this deployment: `/data/local/tmp/v70ai/.backups/7c271f2bfdaab1c6`. `tools/verify-delivery.mjs` checks all source hashes, tests, report references and the unchanged launcher. If reverting to before the revision, use Git checkpoint `1348d44`; the most recent phone backup is an intermediate liquid-glass build.
+- **Corrected recommendation:** `MODEL_TEST_PLAN.md` now describes multiple local engines in one app, not cloud providers. Keep the current two roles, then test Qwen3-4B-Instruct-2507 at 2K–4K as a candidate for a stronger text tier. It was not installed or benchmarked here. The original model-specific context/RAM estimates remain in the guide.
+
+The sections below preserve the repair history and previous design checkpoints; where a historical result differs, the revision above is current.
 
 ## Backup and rollback checkpoints
 
@@ -127,13 +139,14 @@ The five new image regressions pass, bringing the suite to25/25. The updated UI 
 
 ## Deployment and integrity
 
-Final deployed build: **`e9a61a7e441df14f`**, deployed at about21:18 with the final Prism Glass theme. All four `/health` endpoints returned HTTP200 and the actual Chrome layout audit passed. The tracked service PIDs remained7200/7202/7204/7205 throughout these cosmetic deployments; no inference-service restart occurred. The earlier live voice run used build`f65d6c18ea16e3ea`; its measurements are not relabeled as results from the later UI correction. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
+Previous Prism Glass deployment: **`e9a61a7e441df14f`**, deployed at about21:18 with the final Prism Glass theme. All four `/health` endpoints returned HTTP200 and the actual Chrome layout audit passed. The tracked service PIDs remained7200/7202/7204/7205 throughout these cosmetic deployments; no inference-service restart occurred. The earlier live voice run used build`f65d6c18ea16e3ea`; its measurements are not relabeled as results from the later UI correction. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
 
 | Local source | Phone target under `/data/local/tmp/v70ai/` |
 |---|---|
 | `start_on_phone.sh` | `start.sh` |
 | `webui/index.html` | `webui/index.html` |
 | `webui/theme.css` | `webui/theme.css` |
+| `webui/glass-art.webp` | `webui/glass-art.webp` |
 | `webui/core.js` | `webui/core.js` |
 | `webui/app.js` | `webui/app.js` |
 | `multimodel/tts_server.jar` | `tts/tts_server.jar` |
@@ -183,7 +196,7 @@ The scripts default to this computer's installed ADB/Node locations, with parame
 The phone's RAM holds model weights, caches, and working buffers; RAM is storage for active computation, not a compute engine. A mobile GPU can potentially accelerate supported tensor operations, especially vision encoding, but requires a compatible backend and does not automatically make every small model faster. The planned encoder-only Vulkan build was blocked before deployment, so there is no measured GPU speedup on this phone. It would be a latency experiment, not a fix for weak reasoning or factual errors.
 
 
-## Final UI redesign and proof
+## Earlier Prism Glass redesign and proof
 
 Ahmed first requested Spain away-shirt inspiration, then explicitly rejected the cream theme and requested **red/orange/yellow triangles with the old glassy Gemini-style voice design**. The final version follows that latest instruction.
 
@@ -203,7 +216,7 @@ During final UI checking, **Wi-Fi ON / mobile data OFF / airplane mode OFF** rem
 
 Latest frontend proof is review/frontend-regression-results.json at about21:18. The full console output is saved in ignored review/frontend-final-console.log. Piper and downloader fixtures were rerun at about20:59; both subprocess exit codes are0 in review/host-test-results.json.
 
-## Model recommendations and context RAM guide
+## Earlier model recommendations (superseded)
 
 Checkpoint `334fa0b` saves **MODEL_TEST_PLAN.md**, with19 source references and a four-model shortlist: LFM2.5-1.2B, LFM3-1.7B, Qwen3.5-2B, and Qwen3-4B-Instruct-2507. It recommends one small local default plus an explicit optional Gemini/Claude selector, starting local voice at2K–4K. These are proposed trials, not installed integrations or phone model benchmarks.
 
