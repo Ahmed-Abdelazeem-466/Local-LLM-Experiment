@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),p=path.join(root,'webui','index.html');let s=fs.readFileSync(p,'utf8');
+s=s.replace(/  <script>[\s\S]*?<\/script>/,'  <script src="core.js"></script>\n  <script src="app.js"></script>');
+s=s.replace(/<div id="chat">[\s\S]*?<\/div>\s*<\/div>\s*<div class="quick-bar">/,'<div id="chat">\n      <div class="msg bot">Local English assistant. Text generation and Piper run on your phone. Voice input requires the separate local Whisper service; there is no remote ASR fallback.\n\nNew image analysis may take about 30 seconds on the CPU. The camera stays separate from ordinary text questions.\n\nTranscripts are saved in this browser until you clear them. Cellular calls are out of scope.</div>\n    </div>\n    <div id="asrStatus" style="padding:8px;color:var(--muted);font-size:12px">Checking local ASR…</div>\n    <div class="quick-bar">');
+s=s.replace(/onclick="quickAsk\('What am I showing you in this image\?'\)"/g,'onclick="askAboutImage()"').replace('👁️ Describe Photo/Cam','Ask about image');
+s=s.replace(/Live Voice Call/g,'Voice Session').replace(/Live Call/g,'Voice Session').replace(/live call/g,'voice session').replace(/Voice Call/g,'Voice Session');
+s=s.replace('Speak naturally — sub-second offline voice ready','Push to talk; strict local ASR only');
+if(!s.includes('onclick="useTextMode()"'))s=s.replace('<div id="attachBar">','<div class="quick-bar"><button class="chip" onclick="useTextMode()">Text mode</button><button class="chip" onclick="exportTranscript()">Export transcript</button><button class="chip" onclick="exportTimings()">Export timings</button><button class="chip" onclick="assistantAudit.markHeard()">Mark: I heard audio</button></div>\n    <div id="attachBar">');
+fs.writeFileSync(p,s);console.log('Integrated core.js/app.js and honest voice/image labels.');
