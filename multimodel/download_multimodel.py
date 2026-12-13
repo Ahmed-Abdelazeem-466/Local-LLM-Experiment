@@ -1,112 +1,74 @@
-import concurrent.futures
+"""Download the multimodel assets listed here with safe verification."""
+from __future__ import annotations
+
+import json
 import os
 import tarfile
-import threading
-import time
-import urllib.request
+from pathlib import Path
+from typing import Optional
 
-BASE = r"d:\Local LLM\multimodel"
-os.makedirs(BASE, exist_ok=True)
 
-ITEMS = [
-    ("https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-android-static-link-onnxruntime.tar.bz2",
-     os.path.join(BASE, "sherpa-onnx-android.tar.bz2"), True),
-    ("https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2",
-     os.path.join(BASE, "piper-lessac.tar.bz2"), True),
-    ("https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf",
-     os.path.join(BASE, "mmproj-smolvlm2-500m-q8_0.gguf"), False),
-    ("https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/SmolVLM2-500M-Video-Instruct-Q8_0.gguf",
-     os.path.join(BASE, "smolvlm2-500m-q8_0.gguf"), False),
-    ("https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf",
-     os.path.join(BASE, "lfm2-1.2b-q4_k_m.gguf"), False),
-]
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_BASE = ROOT / "multimodel"
 
-def download_parallel(url, dest):
-    name = os.path.basename(dest)
-    req_head = urllib.request.Request(url, method="HEAD")
-    with urllib.request.urlopen(req_head, timeout=30) as resp:
-        total = int(resp.headers["Content-Length"])
-        accept_ranges = resp.headers.get("Accept-Ranges", "")
+# Hashes are intentionally absent: provide them through DOWNLOAD_SHA256_MANIFEST
+# (a JSON object keyed by this item's key) or an explicit sha256_url in a local
+# adaptation. The shared helper fails closed when neither is available.
+ITEMS = (
+    ("sherpa_android", "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-android-static-link-onnxruntime.tar.bz2", "sherpa-onnx-android.tar.bz2", True),
+    ("piper_lessac", "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2", "piper-lessac.tar.bz2", True),
+    ("smolvlm_mmproj", "https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf", "mmproj-smolvlm2-500m-q8_0.gguf", False),
+    ("smolvlm", "https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/SmolVLM2-500M-Video-Instruct-Q8_0.gguf", "smolvlm2-500m-q8_0.gguf", False),
+    ("lfm2", "https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf", "lfm2-1.2b-q4_k_m.gguf", False),
+)
 
-    if os.path.exists(dest) and os.path.getsize(dest) == total and total > 0:
-        print(f"[SKIP] {name} already complete ({total/1e6:.1f} MB)", flush=True)
-        return
 
-    print(f"[GET] {name} ({total/1e6:.1f} MB)", flush=True)
-    t0 = time.time()
+def _hashes() -> dict[str, str]:
+    manifest = os.environ.get("DOWNLOAD_SHA256_MANIFEST")
+    if not manifest:
+        return {}
+    path = Path(manifest)
+    if not path.is_absolute():
+        path = ROOT / path
+    with path.open("r", encoding="utf-8") as stream:
+        value = json.load(stream)
+    if not isinstance(value, dict):
+        raise ValueError("DOWNLOAD_SHA256_MANIFEST must contain a JSON object")
+    return {str(key): str(item) for key, item in value.items()}
 
-    if total < 45 * 1024 * 1024 or "bytes" not in accept_ranges.lower():
-        with urllib.request.urlopen(url, timeout=60) as r, open(dest, "wb") as f:
-            done = 0
-            while True:
-                chunk = r.read(2 * 1024 * 1024)
-                if not chunk:
-                    break
-                f.write(chunk)
-                done += len(chunk)
-        dt = max(time.time() - t0, 0.01)
-        print(f"[DONE] {name} ({total/1e6:.1f} MB @ {total/1e6/dt:.1f} MB/s)", flush=True)
-        return
 
-    with open(dest, "wb") as f:
-        f.truncate(total)
+def _safe_extract(archive: Path, base: Path) -> None:
+    base_resolved = base.resolve()
+    with tarfile.open(archive, "r:bz2") as source:
+        for member in source.getmembers():
+            target = (base / member.name).resolve()
+            if os.path.commonpath((str(base_resolved), str(target))) != str(base_resolved):
+                raise RuntimeError(f"refusing archive path outside destination: {member.name}")
+            if member.issym() or member.islnk():
+                raise RuntimeError(f"refusing archive link: {member.name}")
+        source.extractall(base)
 
-    seg_sz = 16 * 1024 * 1024
-    ranges = []
-    pos = 0
-    while pos < total:
-        end = min(pos + seg_sz - 1, total - 1)
-        ranges.append((pos, end))
-        pos = end + 1
 
-    lock = threading.Lock()
-    downloaded = [0]
-    next_pct = [15]
+def main() -> None:
+    from tools.download_asset import download
 
-    def worker(seg):
-        s, e = seg
-        for attempt in range(4):
-            try:
-                req = urllib.request.Request(url, headers={"Range": f"bytes={s}-{e}"})
-                with urllib.request.urlopen(req, timeout=45) as r:
-                    cur = s
-                    while cur <= e:
-                        buf = r.read(min(1024 * 1024, e - cur + 1))
-                        if not buf:
-                            raise IOError("Premature EOF")
-                        with lock:
-                            with open(dest, "r+b") as wf:
-                                wf.seek(cur)
-                                wf.write(buf)
-                            downloaded[0] += len(buf)
-                            pct = int(downloaded[0] * 100 / total)
-                            if pct >= next_pct[0] or downloaded[0] == total:
-                                dt = max(time.time() - t0, 0.01)
-                                print(f"  {name}: {pct}% ({downloaded[0]/1e6:.1f}/{total/1e6:.1f} MB @ {downloaded[0]/1e6/dt:.1f} MB/s)", flush=True)
-                                next_pct[0] = pct + 15
-                        cur += len(buf)
-                return
-            except Exception:
-                if attempt == 3:
-                    raise
-                time.sleep(1.5 * (attempt + 1))
+    base = Path(os.environ.get("MULTIMODEL_DIR", str(DEFAULT_BASE)))
+    if not base.is_absolute():
+        base = ROOT / base
+    base.mkdir(parents=True, exist_ok=True)
+    hashes = _hashes()
+    for key, url, filename, extract in ITEMS:
+        destination = base / filename
+        print(f"[GET] {filename}", flush=True)
+        download(url, destination, expected_sha256=hashes.get(key))
+        if extract:
+            marker = Path(str(destination) + ".extracted")
+            if not marker.exists():
+                print(f"[EXTRACT] {filename}", flush=True)
+                _safe_extract(destination, base)
+                marker.write_text("ok\n", encoding="utf-8")
+    print("ALL_DOWNLOADS_COMPLETE", flush=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        for fut in concurrent.futures.as_completed([ex.submit(worker, seg) for seg in ranges]):
-            fut.result()
-    dt = max(time.time() - t0, 0.01)
-    print(f"[DONE] {name} ({total/1e6:.1f} MB @ {total/1e6/dt:.1f} MB/s)", flush=True)
 
-for url, dest, should_extract in ITEMS:
-    download_parallel(url, dest)
-    if should_extract:
-        marker = dest + ".extracted"
-        if not os.path.exists(marker):
-            print(f"[EXTRACT] {os.path.basename(dest)}...", flush=True)
-            with tarfile.open(dest, "r:bz2") as tf:
-                tf.extractall(BASE)
-            with open(marker, "w") as mf:
-                mf.write("ok")
-            print(f"[EXTRACTED] {os.path.basename(dest)}", flush=True)
-
-print("ALL_DOWNLOADS_COMPLETE", flush=True)
+if __name__ == "__main__":
+    main()

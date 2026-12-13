@@ -1,45 +1,44 @@
-import os, sys, time, urllib.request
+"""Download the two Qwen model files with strict hash verification."""
+from __future__ import annotations
 
-files = [
-    ("https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
-     r"d:\Local LLM\models\mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf"),
-    ("https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
-     r"d:\Local LLM\models\Qwen3VL-4B-Instruct-Q4_K_M.gguf"),
-]
+import json
+import os
+from pathlib import Path
 
-for url, dest in files:
-    name = os.path.basename(dest)
-    existing = os.path.getsize(dest) if os.path.exists(dest) else 0
-    req_head = urllib.request.Request(url, method="HEAD")
-    with urllib.request.urlopen(req_head, timeout=30) as resp:
-        total = int(resp.headers.get("Content-Length", "0"))
-    if total > 0 and existing == total:
-        print(f"[OK] Already downloaded {name} ({total/1e6:.1f} MB)", flush=True)
-        continue
-    headers = {}
-    mode = "wb"
-    if existing > 0 and existing < total:
-        headers["Range"] = f"bytes={existing}-"
-        mode = "ab"
-        print(f"[RESUME] {name} from {existing/1e6:.1f} / {total/1e6:.1f} MB", flush=True)
-    else:
-        existing = 0
-        print(f"[START] {name} ({total/1e6:.1f} MB)", flush=True)
-    req = urllib.request.Request(url, headers=headers)
-    t0 = time.time()
-    done = existing
-    next_pct = int((done * 100) / max(total, 1)) + 10
-    with urllib.request.urlopen(req, timeout=60) as r, open(dest, mode) as f:
-        while True:
-            chunk = r.read(4 * 1024 * 1024)
-            if not chunk:
-                break
-            f.write(chunk)
-            done += len(chunk)
-            pct = int((done * 100) / max(total, 1))
-            if pct >= next_pct or done == total:
-                dt = max(time.time() - t0, 0.001)
-                mb_s = (done - existing) / 1e6 / dt
-                print(f"  {name}: {pct}% ({done/1e6:.1f}/{total/1e6:.1f} MB @ {mb_s:.1f} MB/s)", flush=True)
-                next_pct = pct + 10
-    print(f"[DONE] {name}", flush=True)
+ROOT = Path(__file__).resolve().parents[1]
+FILES = (
+    ("qwen3vl_mmproj", "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf", "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf"),
+    ("qwen3vl_4b_q4_k_m", "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/main/Qwen3VL-4B-Instruct-Q4_K_M.gguf", "Qwen3VL-4B-Instruct-Q4_K_M.gguf"),
+)
+
+
+def _hashes() -> dict[str, str]:
+    manifest_name = os.environ.get("DOWNLOAD_SHA256_MANIFEST")
+    if not manifest_name:
+        return {}
+    path = Path(manifest_name)
+    if not path.is_absolute():
+        path = ROOT / path
+    with path.open("r", encoding="utf-8") as stream:
+        values = json.load(stream)
+    if not isinstance(values, dict):
+        raise ValueError("DOWNLOAD_SHA256_MANIFEST must contain a JSON object")
+    return {str(key): str(value) for key, value in values.items()}
+
+
+def main() -> None:
+    from tools.download_asset import download
+
+    model_dir = Path(os.environ.get("MODEL_DIR", str(ROOT / "models")))
+    if not model_dir.is_absolute():
+        model_dir = ROOT / model_dir
+    hashes = _hashes()
+    for key, url, filename in FILES:
+        destination = model_dir / filename
+        print(f"[GET] {filename}", flush=True)
+        download(url, destination, expected_sha256=hashes.get(key))
+    print("ALL_MODEL_DOWNLOADS_COMPLETE", flush=True)
+
+
+if __name__ == "__main__":
+    main()
