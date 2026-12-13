@@ -12,10 +12,12 @@ const adb = (...args) => execFileSync(adbPath, ['-P', adbPort, ...args], {encodi
 const devices = adb('devices').split(/\r?\n/).map(x=>x.match(/^(\S+)\s*device\s*$/)?.[1]).filter(Boolean);
 if(devices.length !== 1) throw Error('Trial requires exactly one connected, authorized device');
 const serial=devices[0], dev=(...args)=>adb('-s',serial,...args), sh=cmd=>dev('shell',cmd).trim();
-const base='/data/local/tmp/v70ai', trial=base+'/experiments/qwen3-4b';
-const meta=JSON.parse(fs.readFileSync(path.join(root,'review/qwen-asset.json'),'utf8'));
-if(meta.file !== 'Qwen3-4B-Instruct-2507-Q4_K_M.gguf' || !/^[a-f0-9]{64}$/.test(meta.sha256)) throw Error('Unexpected candidate manifest');
-const weight=path.join(root,'models',meta.file), remote=trial+'/'+meta.file, output=path.join(root,'review/qwen-phone-results.json');
+const variant=process.argv.includes('--qwen35'), stem=variant?'qwen35':'qwen';
+const modelName=variant?'Qwen3.5-2B':'Qwen3-4B-Instruct-2507';
+const base='/data/local/tmp/v70ai', trial=base+'/experiments/'+(variant?'qwen35-2b':'qwen3-4b');
+const meta=JSON.parse(fs.readFileSync(path.join(root,'review/'+stem+'-asset.json'),'utf8'));
+if(meta.file !== modelName+'-Q4_K_M.gguf' || !/^[a-f0-9]{64}$/.test(meta.sha256)) throw Error('Unexpected candidate manifest');
+const weight=path.join(root,'models',meta.file), remote=trial+'/'+meta.file, output=path.join(root,'review/'+stem+'-phone-results.json');
 const report={at:new Date().toISOString(), serial, model:meta, scope:'Actual Android ARM64 CPU inference via USB loopback. Request-start timings, not microphone/speech-end or physical heard audio. No UI/model-picker changes.', records:[], launches:[], memorySamples:[], forwards:[]};
 const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -51,10 +53,10 @@ const prompts=[
 ];
 async function infer(port,item,withTts=false){
  if(memoryViolation)throw Error(memoryViolation);
- const row={model:port===8084?'Qwen3-4B-Instruct-2507':'LFM2-1.2B',contextTokens:port===8084?ctx:2048,id:item.id,prompt:item.prompt,expected:item.expected,network:network()};
+ const row={model:port===8084?modelName:'LFM2-1.2B',contextTokens:port===8084?ctx:2048,id:item.id,prompt:item.prompt,expected:item.expected,network:network()};
  const start=performance.now(), chunker=new C.SentenceChunker(), parser=new C.SSEParser();let text='', ttsPromise=null;
  const emit=parts=>{if(parts.length&&row.firstSentenceMs==null){row.firstSentenceMs=performance.now()-start;row.firstSentence=parts[0];if(withTts){ttsPromise=(async()=>{const s=performance.now(),r=await request(8082,'/tts',{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:parts[0]},30000),wav=Buffer.from(await r.arrayBuffer());if(wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,12)!=='WAVE')throw Error('Invalid Piper WAV');row.firstWavReadyMs=performance.now()-start;row.sentenceTtsMs=performance.now()-s;row.firstAudioHeardMs=null;})().catch(e=>{row.ttsError=e.message;});}}};
- const r=await request(port,'/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:"You are Ahmed's local assistant. Be accurate and concise. Follow the user's requested format and language. No markdown unless requested."},{role:'user',content:item.prompt}],stream:true,cache_prompt:false,max_tokens:96,temperature:0.3,min_p:0.15,repeat_penalty:1.05,seed:42,timings:true,stream_options:{include_usage:true}})});
+ const r=await request(port,'/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:"You are Ahmed's local assistant. Be accurate and concise. Follow the user's requested format and language. No markdown unless requested."},{role:'user',content:item.prompt}],stream:true,cache_prompt:false,max_tokens:96,temperature:0.3,min_p:0.15,repeat_penalty:1.05,seed:42,timings:true,chat_template_kwargs:{enable_thinking:false},stream_options:{include_usage:true}})});
  if(!(r.headers.get('content-type')||'').includes('text/event-stream'))throw Error('Expected SSE');
  const timer=setInterval(()=>emit(chunker.push('',Date.now())),200);
  const consume=e=>{if(e==='[DONE]')return;const x=JSON.parse(e);if(x.error)throw Error(JSON.stringify(x.error));if(x.timings)row.serverTimings=x.timings;if(x.usage)row.usage=x.usage;const v=x.choices?.[0]?.delta?.content;if(v){if(row.firstTextMs==null)row.firstTextMs=performance.now()-start;text+=v;emit(chunker.push(v,Date.now()));}if(x.choices?.[0]?.finish_reason)row.finishReason=x.choices[0].finish_reason;};
@@ -63,7 +65,7 @@ async function infer(port,item,withTts=false){
 async function launch(context){
  ctx=context;const before=snapshot();if(before.memAvailableKiB<4*1024*1024)throw Error('Less than 4GiB available; leaving original services untouched rather than forcing another engine');
  const existing=sh(`if [ -f ${trial}/run.pid ]; then p=$(cat ${trial}/run.pid); kill -0 "$p" 2>/dev/null && echo live || echo stale; else echo absent; fi`);if(existing==='live')throw Error('Existing candidate process found; not replacing it');
- const cmd=`setsid taskset f0 ${base}/llama-server -m ${remote} --host 127.0.0.1 --port 8084 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c ${context} --flash-attn on -ngl 0 --temp 0.3 --min-p 0.15 --repeat-penalty 1.05`;
+ const cmd=`setsid taskset f0 ${base}/llama-server -m ${remote} --host 127.0.0.1 --port 8084 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c ${context} --flash-attn on -ngl 0 --no-mmproj --temp 0.3 --min-p 0.15 --repeat-penalty 1.05`;
  const start=performance.now();sh(`${cmd} > ${trial}/qwen-${context}.log 2>&1 < /dev/null & echo $! > ${trial}/run.pid`);ownedPid=Number(sh(`cat ${trial}/run.pid`));if(!Number.isInteger(ownedPid)||ownedPid<=0)throw Error('Invalid candidate PID');
  const launched={contextTokens:context,pid:ownedPid,command:cmd,before};report.launches.push(launched);save();
  for(let k=0;k<120;k++){try{const h=await health(8084);launched.processStartToHealthMs=performance.now()-start;launched.health=h;launched.after=snapshot(ownedPid);console.log('Qwen ready',context,Math.round(launched.processStartToHealthMs),'ms');return;}catch(e){const alive=sh(`kill -0 ${ownedPid} 2>/dev/null && echo yes || echo no`);if(alive==='no')throw Error('Candidate exited before health: '+sh(`tail -35 ${trial}/qwen-${context}.log`));if(performance.now()-start>120000)throw Error('Candidate health deadline exceeded');await sleep(1000);}}
@@ -87,7 +89,7 @@ try{
 }catch(e){report.success=false;report.error=e.stack;console.error(e);process.exitCode=1;}finally{
  if(monitor)clearInterval(monitor);
  try{stopOwned();report.candidateStopped=true;}catch(e){report.cleanupError=e.message;process.exitCode=1;}
- for(const c of report.launches){try{const text=sh(`cat ${trial}/qwen-${c.contextTokens}.log`);fs.writeFileSync(path.join(root,`review/qwen-${c.contextTokens}-phone.log`),text);c.log=path.join(root,`review/qwen-${c.contextTokens}-phone.log`);}catch(e){c.logError=e.message;}}
+ for(const c of report.launches){try{const text=sh(`cat ${trial}/qwen-${c.contextTokens}.log`);fs.writeFileSync(path.join(root,`review/${stem}-${c.contextTokens}-phone.log`),text);c.log=path.join(root,`review/${stem}-${c.contextTokens}-phone.log`);}catch(e){c.logError=e.message;}}
  try{if(report.initialNetwork?.wifi==='1')sh('svc wifi enable');if(report.initialNetwork?.mobileData==='1')sh('svc data enable');await sleep(1200);report.restoredNetwork=network();report.finalServiceState=sh(`sh ${base}/start.sh status`);report.finalPids=Object.fromEntries(['voice','vision','tts','asr'].map(n=>[n,sh(`cat ${base}/run/${n}.pid`)]));report.originalPidsPreserved=JSON.stringify(report.originalPids)===JSON.stringify(report.finalPids);report.finalUiHashes=sh(`sha256sum ${base}/webui/index.html ${base}/webui/theme.css ${base}/webui/app.js ${base}/webui/core.js ${base}/webui/glass-art.webp ${base}/start.sh`);report.uiHashesPreserved=report.initialUiHashes===report.finalUiHashes;report.finalHealth=[];for(const p of [8080,8081,8082,8083])report.finalHealth.push(await health(p));report.finalMemory=snapshot();}catch(e){report.restoreError=e.message;process.exitCode=1;}
  for(const p of Object.values(ports)){try{dev('forward','--remove',`tcp:${p}`);}catch{}}
  report.finishedAt=new Date().toISOString();save();console.log(`Saved ${output}; success=${report.success}; original services preserved=${report.originalPidsPreserved}`);
