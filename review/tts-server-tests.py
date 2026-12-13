@@ -116,6 +116,8 @@ class TtsServerIntegrationTest(unittest.TestCase):
             stderr=subprocess.PIPE,
             text=True,
         )
+        self.addCleanup(self.server.stdout.close)
+        self.addCleanup(self.server.stderr.close)
         deadline = time.monotonic() + 8.0
         while time.monotonic() < deadline:
             if self.server.poll() is not None:

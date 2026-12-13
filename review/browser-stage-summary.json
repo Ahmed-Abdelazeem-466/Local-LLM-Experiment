@@ -1,0 +1,16 @@
+{
+  "scope": "fixture upload; not microphone speech end",
+  "base": "fixture upload start; not microphone speech end",
+  "asrMs": 1175.1000000014901,
+  "firstTextMs": 1458.5,
+  "firstSentenceMs": 1764.800000000745,
+  "firstAudioRenderedMs": 2178.60000000149,
+  "firstAudioHeardMs": null,
+  "network": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "answer": "Two plus two equals four.",
+  "transportSuccess": true
+}
