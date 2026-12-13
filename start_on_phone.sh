@@ -35,9 +35,12 @@ if [ "${1:-start}" = status ]; then
   for name in voice vision tts asr; do if [ -f "$RUN/$name.pid" ]; then pid=$(cat "$RUN/$name.pid"); if kill -0 "$pid" 2>/dev/null; then echo "$name PID $pid running"; else echo "$name PID $pid stopped"; fi; else echo "$name not tracked"; fi; done
   exit 0
 fi
-for name in voice vision tts asr; do stop_one "$name" || exit 1; done
-setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/lfm2-1.2b.gguf" --host 127.0.0.1 --port 8080 --path "$BASE/webui" -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on --temp 0.3 --min-p 0.15 --repeat-penalty 1.05 > "$BASE/voice_llm.log" 2>&1 < /dev/null &
+if [ ! -s "$BASE/text-models.ini" ]; then echo 'Missing Qwen model presets; unchanged.'; exit 1; fi
+case "${1:-start}" in text-only) names=voice;; start) names='voice vision tts asr';; *) echo 'Usage: start.sh start|text-only|stop|status'; exit 2;; esac
+for name in $names; do stop_one "$name" || exit 1; done
+setsid taskset f0 "$BASE/llama-server" --offline --models-preset "$BASE/text-models.ini" --models-max 1 --host 127.0.0.1 --port 8080 --path "$BASE/webui" > "$BASE/voice_llm.log" 2>&1 < /dev/null &
 echo $! > "$RUN/voice.pid"
+[ "${1:-start}" = text-only ] && exit 0
 setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/smolvlm2-500m.gguf" --mmproj "$BASE/models/mmproj-smolvlm2-500m.gguf" --host 127.0.0.1 --port 8081 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on --image-min-tokens 64 --image-max-tokens 64 --temp 0.3 > "$BASE/vision_llm.log" 2>&1 < /dev/null &
 echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
