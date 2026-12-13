@@ -1,0 +1,169 @@
+{
+  "at": "2026-12-13T20:46:12.830Z",
+  "serial": "10JG3Q00CL00069",
+  "model": {
+    "at": "2026-12-13T20:26:30.176Z",
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae",
+    "file": "Qwen3.5-2B-Q4_K_M.gguf",
+    "bytes": 1280835840,
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf"
+  },
+  "scope": "Actual Android ARM64 CPU inference via USB loopback. Request-start timings, not microphone/speech-end or physical heard audio. No UI/model-picker changes.",
+  "records": [],
+  "launches": [
+    {
+      "contextTokens": 2048,
+      "pid": 29801,
+      "command": "setsid taskset f0 /data/local/tmp/v70ai/llama-server -m /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf --host 127.0.0.1 --port 8084 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on -ngl 0 --no-mmproj --temp 0.3 --min-p 0.15 --repeat-penalty 1.05",
+      "before": {
+        "at": "2026-12-13T20:47:14.496Z",
+        "pid": null,
+        "memAvailableKiB": 6445108,
+        "swapFreeKiB": 9337288,
+        "rssKiB": 0,
+        "hwmKiB": 0,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 22.8,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:         1009292 kB\r\nMemAvailable:    6445108 kB\r\nBuffers:            1988 kB\r\nCached:          5267852 kB\r\nSwapCached:        21976 kB\r\nActive:          5172972 kB\r\nInactive:        2216760 kB\r\nActive(anon):     655308 kB\r\nInactive(anon):  1402472 kB\r\nActive(file):    4517664 kB\r\nInactive(file):   814288 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9337288 kB\r\nDirty:             30052 kB\r\nWriteback:             0 kB\r\nAnonPages:       2184060 kB\r\nMapped:           931812 kB\r\nShmem:             29188 kB\r\nKReclaimable:     368980 kB\r\nSlab:             680288 kB\r\nSReclaimable:     202756 kB\r\nSUnreclaim:       477532 kB\r\nKernelStack:      105260 kB\r\nShadowCallStack:   26368 kB\r\nPageTables:       200424 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   112179988 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      399512 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 74\r\n  temperature: 228\r\n  Capacity level: 3"
+      },
+      "processStartToHealthMs": 4505.494299999991,
+      "health": {
+        "port": 8084,
+        "status": 200,
+        "body": "{\"status\":\"ok\"}"
+      },
+      "after": {
+        "at": "2026-12-13T20:47:19.209Z",
+        "pid": 29801,
+        "memAvailableKiB": 5167504,
+        "swapFreeKiB": 9205088,
+        "rssKiB": 2619124,
+        "hwmKiB": 2619124,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 22.8,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          131048 kB\r\nMemAvailable:    5167504 kB\r\nBuffers:            1936 kB\r\nCached:          4926500 kB\r\nSwapCached:        21724 kB\r\nActive:          4220324 kB\r\nInactive:        4046540 kB\r\nActive(anon):     692720 kB\r\nInactive(anon):  2597316 kB\r\nActive(file):    3527604 kB\r\nInactive(file):  1449224 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9205088 kB\r\nDirty:               804 kB\r\nWriteback:           188 kB\r\nAnonPages:       3402752 kB\r\nMapped:          2047616 kB\r\nShmem:             28684 kB\r\nKReclaimable:     324744 kB\r\nSlab:             659456 kB\r\nSReclaimable:     198136 kB\r\nSUnreclaim:       461320 kB\r\nKernelStack:      105552 kB\r\nShadowCallStack:   26424 kB\r\nPageTables:       206332 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   113844776 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      393828 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 74\r\n  temperature: 228\r\n  Capacity level: 3\r\nVmHWM:\t 2619124 kB\r\nVmRSS:\t 2619124 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      },
+      "log": "D:\\Local LLM\\review\\qwen35-2048-phone.log"
+    }
+  ],
+  "memorySamples": [],
+  "forwards": [
+    53565,
+    53569,
+    53573,
+    53577,
+    53581
+  ],
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "before": {
+    "at": "2026-12-13T20:46:13.410Z",
+    "pid": null,
+    "memAvailableKiB": 6739316,
+    "swapFreeKiB": 9190496,
+    "rssKiB": 0,
+    "hwmKiB": 0,
+    "processSwapKiB": 0,
+    "batteryTemperatureC": 22.7,
+    "raw": "MemTotal:       11727264 kB\r\nMemFree:         3118840 kB\r\nMemAvailable:    6739316 kB\r\nBuffers:            1700 kB\r\nCached:          3578104 kB\r\nSwapCached:        13340 kB\r\nActive:          3775368 kB\r\nInactive:        1545696 kB\r\nActive(anon):     589972 kB\r\nInactive(anon):  1185380 kB\r\nActive(file):    3185396 kB\r\nInactive(file):   360316 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9190496 kB\r\nDirty:               272 kB\r\nWriteback:            12 kB\r\nAnonPages:       1811360 kB\r\nMapped:           662380 kB\r\nShmem:             26796 kB\r\nKReclaimable:     339880 kB\r\nSlab:             678280 kB\r\nSReclaimable:     200808 kB\r\nSUnreclaim:       477472 kB\r\nKernelStack:       98008 kB\r\nShadowCallStack:   24508 kB\r\nPageTables:       184444 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   99763368 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      390724 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:            1176 kB\r\n  level: 74\r\n  temperature: 227\r\n  Capacity level: 3"
+  },
+  "initialServiceState": "Build 7c271f2bfdaab1c6; TTS mask=f0 threads=2\r\nvoice PID 7200 running\r\nvision PID 7202 running\r\ntts PID 7204 running\r\nasr PID 7205 running",
+  "build": "7c271f2bfdaab1c6",
+  "originalPids": {
+    "voice": "7200",
+    "vision": "7202",
+    "tts": "7204",
+    "asr": "7205"
+  },
+  "runtime": "9f45f91126b29ee94e03b91ffafd283666060b3a4f5fea8fc2e6b81ebd629f4f  /data/local/tmp/v70ai/llama-server",
+  "initialUiHashes": "c11e236b2c2712552b24e48f27880c60eb4c4aaaea83c4adc09203dee99b4c7e  /data/local/tmp/v70ai/webui/index.html\r\naaba399d12acbba3e2105f8da1b096bf24324c4ebc6c83b02ba1e41e404f1953  /data/local/tmp/v70ai/webui/theme.css\r\n70f3953f60303fb27613e148c2bbe5540f09ac695e6f4a2d1ef211d61ebcf5ce  /data/local/tmp/v70ai/webui/app.js\r\nc01f083f3bcac1c57123a80d8681dda58f0e27c81f32029c1c862675316a18ac  /data/local/tmp/v70ai/webui/core.js\r\ndf143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4  /data/local/tmp/v70ai/webui/glass-art.webp\r\n867e2d6522624371b70fb2b99b93d45607dc06086815a01aefdf9b25d1ae8c86  /data/local/tmp/v70ai/start.sh",
+  "phoneWeight": {
+    "path": "/data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf",
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "bytes": 1280835840
+  },
+  "initialHealth": [
+    {
+      "port": 8080,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "port": 8081,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "port": 8082,
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+    },
+    {
+      "port": 8083,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    }
+  ],
+  "testNetwork": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "success": false,
+  "error": "Error: Command failed: C:\\Users\\HP\\platform-tools\\adb.exe -P 5038 -s 10JG3Q00CL00069 shell cat /proc/meminfo; dumpsys battery | grep -E 'level:|temperature:'; cat /proc/29801/status | grep -E 'VmRSS:|VmHWM:|VmSwap:|Cpus_allowed_list:'\n* daemon not running; starting now at tcp:5038\r\ncould not read ok from ADB Server\r\n* failed to start daemon\r\nadb.exe: cannot connect to daemon\r\n\n    at genericNodeError (node:internal/errors:985:15)\n    at wrappedFn (node:internal/errors:539:14)\n    at checkExecSyncError (node:child_process:925:11)\n    at execFileSync (node:child_process:961:15)\n    at adb (file:///D:/Local%20LLM/tools/phone-qwen-trial.mjs:11:26)\n    at dev (file:///D:/Local%20LLM/tools/phone-qwen-trial.mjs:14:41)\n    at sh (file:///D:/Local%20LLM/tools/phone-qwen-trial.mjs:14:75)\n    at snapshot (file:///D:/Local%20LLM/tools/phone-qwen-trial.mjs:26:12)\n    at infer (file:///D:/Local%20LLM/tools/phone-qwen-trial.mjs:63:346)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)",
+  "candidateStopped": true,
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "finalServiceState": "Build 7c271f2bfdaab1c6; TTS mask=f0 threads=2\r\nvoice PID 7200 running\r\nvision PID 7202 running\r\ntts PID 7204 running\r\nasr PID 7205 running",
+  "finalPids": {
+    "voice": "7200",
+    "vision": "7202",
+    "tts": "7204",
+    "asr": "7205"
+  },
+  "originalPidsPreserved": true,
+  "finalUiHashes": "c11e236b2c2712552b24e48f27880c60eb4c4aaaea83c4adc09203dee99b4c7e  /data/local/tmp/v70ai/webui/index.html\r\naaba399d12acbba3e2105f8da1b096bf24324c4ebc6c83b02ba1e41e404f1953  /data/local/tmp/v70ai/webui/theme.css\r\n70f3953f60303fb27613e148c2bbe5540f09ac695e6f4a2d1ef211d61ebcf5ce  /data/local/tmp/v70ai/webui/app.js\r\nc01f083f3bcac1c57123a80d8681dda58f0e27c81f32029c1c862675316a18ac  /data/local/tmp/v70ai/webui/core.js\r\ndf143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4  /data/local/tmp/v70ai/webui/glass-art.webp\r\n867e2d6522624371b70fb2b99b93d45607dc06086815a01aefdf9b25d1ae8c86  /data/local/tmp/v70ai/start.sh",
+  "uiHashesPreserved": true,
+  "finalHealth": [
+    {
+      "port": 8080,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "port": 8081,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "port": 8082,
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+    },
+    {
+      "port": 8083,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    }
+  ],
+  "finalMemory": {
+    "at": "2026-12-13T20:47:46.630Z",
+    "pid": null,
+    "memAvailableKiB": 6563540,
+    "swapFreeKiB": 9388228,
+    "rssKiB": 0,
+    "hwmKiB": 0,
+    "processSwapKiB": 0,
+    "batteryTemperatureC": 22.8,
+    "raw": "MemTotal:       11727264 kB\r\nMemFree:         1444348 kB\r\nMemAvailable:    6563540 kB\r\nBuffers:            1608 kB\r\nCached:          4977268 kB\r\nSwapCached:        18400 kB\r\nActive:          3889116 kB\r\nInactive:        3146964 kB\r\nActive(anon):    1344204 kB\r\nInactive(anon):   668012 kB\r\nActive(file):    2544912 kB\r\nInactive(file):  2478952 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9388228 kB\r\nDirty:               572 kB\r\nWriteback:             0 kB\r\nAnonPages:       2124156 kB\r\nMapped:           686220 kB\r\nShmem:             27656 kB\r\nKReclaimable:     360444 kB\r\nSlab:             675336 kB\r\nSReclaimable:     197460 kB\r\nSUnreclaim:       477876 kB\r\nKernelStack:      105220 kB\r\nShadowCallStack:   26316 kB\r\nPageTables:       200728 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   112127520 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      399672 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:             324 kB\r\n  level: 74\r\n  temperature: 228\r\n  Capacity level: 3"
+  },
+  "finishedAt": "2026-12-13T20:47:46.859Z"
+}

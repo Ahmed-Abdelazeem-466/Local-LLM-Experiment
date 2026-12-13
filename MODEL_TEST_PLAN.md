@@ -2,7 +2,7 @@
 
 Use **one local model picker**, not a provider menu. Keep a fast model for everyday conversation, a vision specialist for photos, and add a stronger text option only if it earns its extra wait on your phone. All inference stays on the device. Start text trials at **2K–4K context**.
 
-*Prepared by Manus AI · 13 December 2026. Recommendations only: no replacement LLM was downloaded, switched, or integrated.*
+*Prepared by Manus AI · 13 December 2026. Updated after authorized Qwen3-4B and Qwen3.5-2B phone CPU trials. Both are separately stored experimental weights; neither is integrated into the picker or left running. Other candidates remain recommendations.*
 
 ## Which local models to test
 
@@ -12,12 +12,12 @@ Your existing LFM2-1.2B remains the measured baseline. It is fast enough for sho
 |---|---|---:|---:|---|
 | **LFM2.5-1.2B-Instruct** | Efficient everyday voice, extraction, short instructions, retrieval-backed answers | 731 MB ≈ 0.681 GiB | 32,768 tokens | Lowest-disruption comparison with your current model. Supports English and Arabic; its card discourages knowledge-heavy tasks and programming. [1] [5] |
 | **LFM3-1.7B** | A newer efficient local default to compare against LFM2.5 | 1.10 GB ≈ 1.024 GiB | 262,144 tokens | My first efficiency-oriented candidate if a compatible runtime can be built separately. Its card also discourages complex multi-step and agentic coding tasks. [2] [3] [6] |
-| **Qwen3.5-2B** | General local chat and a possible text-plus-image model | 1.28 GB ≈ 1.192 GiB | 262,144 tokens | Worth testing in default non-thinking mode. Its card warns that thinking mode can loop. The separate image projector adds about 668 MB, and CPU image speed must be measured. [4] [7] |
-| **Qwen3-4B-Instruct-2507** | Quality-oriented instructions, reasoning, and small coding tasks when you accept extra latency | 2.50 GB ≈ 2.328 GiB | 262,144 tokens | My quality-first local candidate. It is non-thinking-only. Start at 2K–4K because its attention cache is much larger than the other three. [8] [9] |
+| **Qwen3.5-2B** | General local chat and a possible text-plus-image model | 1.28 GB ≈ 1.192 GiB | 262,144 tokens | Tested text-only at 2K: median first text 1.081 s, generation 11.17 tokens/s. My current balanced text candidate; arithmetic and logic checks passed. No image projector downloaded; vision remains untested. [4] [7] |
+| **Qwen3-4B-Instruct-2507** | Quality-oriented instructions, reasoning, and small coding tasks when you accept extra latency | 2.50 GB ≈ 2.328 GiB | 262,144 tokens | Tested at 2K: median first text 2.060 s, generation 5.90 tokens/s. Arithmetic and logic checks passed. Optional slower text candidate, not the preferred everyday choice from this small trial. [8] [9] |
 
-These are test roles, not measured rankings on your MediaTek phone. Liquid's published mobile speed examples use other devices. Qwen's benchmark scores are not your phone's latency or task accuracy. The Qwen models use Apache 2.0; review Liquid's model-specific license before distributing your app. [1] [2] [4] [8]
+LFM2.5 and LFM3 remain untested roles. The two Qwen figures above are measured on your phone; see `QWEN_PHONE_TRIAL.md` for the task set, settings, memory, and limitations. Liquid's published mobile speed examples use other devices. Qwen's benchmark scores are not your phone's latency or task accuracy. The Qwen models use Apache 2.0; review Liquid's model-specific license before distributing your app. [1] [2] [4] [8]
 
-The prototype's pinned CPU llama-server has not been tested with these newer architectures. A future model trial should first check tokenizer/chat-template support and runtime compatibility. Build a candidate runtime separately and retain the current working binary, models, and launcher.
+The pinned CPU llama-server successfully loaded both Qwen candidates at 2K and 4K without a replacement runtime. LFM2.5/LFM3 compatibility remains untested. Retain the working binary, models, and launcher.
 
 For a compact comparison, reuse the same short English questions and include Arabic if you want Arabic answers. Include the failed spoken arithmetic question, extraction, short writing, and a few retrieval-backed questions. Record correctness separately from first-text and first-audio latency. Keep one local text model loaded at a time so the RAM and CPU comparison stays meaningful.
 
@@ -129,9 +129,10 @@ Use Claude’s model menu as the **interaction pattern**: choose the engine for 
 |---|---|---|
 | Everyday | LFM2-1.2B | Installed. Good baseline for short text and voice turns. |
 | Vision | SmolVLM2-500M | Installed. Choose a photo or explicitly capture a frame. A camera preview alone should never reroute a text prompt. |
-| Stronger text | Qwen3-4B-Instruct-2507 | Candidate, not installed. Test at 2K–4K against the baseline before offering it as a third choice. |
+| Balanced stronger text | Qwen3.5-2B | Separately downloaded and phone-tested, text-only. Not yet integrated or running. Favor this as the next text integration. |
+| Slower text option | Qwen3-4B-Instruct-2507 | Separately downloaded and phone-tested. Not yet integrated or running; add only if harder prompts justify the wait. |
 
-My recommendation is to keep Everyday and Vision in the picker now. Test LFM2.5 or LFM3 as **challengers for Everyday**, not as more nearly identical choices. Promote a stronger model when it answers your actual difficult prompts more accurately and still fits alongside Whisper and Piper. Keep the real model name visible rather than promising a “smart” tier without measurements.
+My recommendation is to keep Everyday and Vision in the picker now. Qwen3.5-2B is the next text-integration candidate from the current measured comparison; Qwen3-4B is optional. Both require spoken-number handling before voice integration. Test LFM2.5 or LFM3 as **challengers for Everyday**, not as more nearly identical choices. Promote a stronger model when it answers your actual difficult prompts more accurately and still fits alongside Whisper and Piper. Keep the real model name visible rather than promising a “smart” tier without measurements.
 
 Today, switching between the two already-running services changes the route for subsequent requests; it does not load another copy of a model. For a future larger text option, keep its weights on disk, unload the inactive text engine, and show a loading state before enabling Send. Retain the transcript in the app and rebuild a bounded prompt for the new engine; its KV cache cannot be transferred. The current vision route takes the chosen image and question rather than replaying the full text conversation. No API keys, subscriptions, or silent online fallback are needed.
 

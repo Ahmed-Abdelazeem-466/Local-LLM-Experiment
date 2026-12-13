@@ -287,3 +287,54 @@ echo "Launched build $BUILD_ID; waiting for health is the host launcher's respon
 ## Implementation source pins
 
 Whisper source: https://github.com/ggml-org/whisper.cpp/commit/c331e9ca30b539cb5104150cabd654b6d6cd011c . Model repository revision: `5359861c739e955e79d9a303bcbc70fb988958b1` in `ggerganov/whisper.cpp`. The authoritative model SHA-256 is `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f`, retained in `review/asr-asset.json` and verified before phone deployment. Server API documentation: https://github.com/ggml-org/whisper.cpp/tree/master/examples/server .
+
+
+## Authorized Qwen trials and MoE/TTS recommendations — 13 December, 22:15–22:54
+
+Ahmed authorized Qwen3-4B, then added Qwen3.5-2B at 22:25. This overrides the earlier no-new-LLM restriction only for these two candidates. Work stayed in the original D:\Local LLM folder. No APK, other MoE/TTS weights, cloud inference, UI rewrite, phone screenshots, or renewed human microphone acceptance was performed. The verified full backup and Git checkpoint 4d4564a remain available.
+
+| Commit | Changes and reason | Test/result |
+|---|---|---|
+| 12d8763 | Added isolated candidate harness, trusted Qwen pin and research notes. Port 8084, owned PID, safe staging/hash, original-service and network checks. | Syntax check and 35/35 frontend regression passed. |
+| 96713ad | Added --qwen35 with independent paths and evidence, non-thinking request and no projector. | Syntax check passed; original app untouched. |
+| cac0ea4 | Added LOCAL_MOE_AND_VOICES.md and second candidate pin. | Verified official model cards and documented ARM64 Android engine routes. |
+| 4a3e740 | Added bounded ADB startup retries and preservation of completed replies through telemetry failures; added summarizer. | Successful Qwen3.5 retry; interrupted attempt retained separately. |
+| Final result checkpoint, see Git log | Added QWEN_PHONE_TRIAL.md, updated MODEL_TEST_PLAN.md, raw records, summary, runtime logs, numeric-TTS diagnostic and this entry. | Both complete trials and preservation checks passed. |
+
+### Files deployed in this step
+
+Only these two authorized weight files were pushed. The existing safe downloader used pinned HF LFS digests, HTTP range validation, streaming hashes and atomic rename. Phone staging used .part files and a second SHA-256/size verification before rename. Downloads finished around 22:39 and 22:40. The older Qwen3VL host file was not substituted.
+
+| Phone file | Verified bytes | Revision | SHA-256 |
+|---|---:|---|---|
+| /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf | 2,497,281,120 | a06e946bb6b655725eafa393f4a9745d460374c9 | 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597 |
+| /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf | 1,280,835,840 | f6d5376be1edb4d416d56da11e5397a961aca8ae | aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223 |
+
+Each experiment folder contains phone-generated qwen-2048.log and qwen-4096.log. Owned run.pid files were removed after cleanup. No candidate binary or launcher was pushed. Neither candidate remains loaded or appears in the picker. The normal start.sh remains exactly the full final code block above, with no original-service restart or settings change.
+
+### Actual phone results
+
+Both candidates loaded in the working Android aarch64 CPU runtime, 1.1.1-dev, commit 0bc838c. Settings: four CPU/batch threads on cores 4–7, one slot, flash attention on, no GPU offload, no image projector. Each trial contained eight Qwen and eight matched LFM2 requests at 2K, then three Qwen requests at 4K. Requests were sequential/interleaved with cache disabled, 96-token output cap, temperature 0.3, min-p 0.15, repetition penalty 1.05 and seed 42. Wi-Fi/mobile data were OFF/OFF during successful inference; restored ON/OFF, airplane OFF.
+
+| 2K model | Median first text | Median complete answer | Median generation |
+|---|---:|---:|---:|
+| Qwen3-4B | 2.060 s | 3.347 s | 5.90 tokens/s |
+| Matched LFM2 | 0.697 s | 1.220 s | 20.32 tokens/s |
+| Qwen3.5-2B | 1.081 s | 1.648 s | 11.17 tokens/s |
+| Matched LFM2 | 0.659 s | 1.125 s | 20.63 tokens/s |
+
+Both Qwens correctly returned 42 for spoken/numeric 19+23 and Yes for the blue-box logic question. LFM2 repeated thirty-two and No. All returned correct short Arabic capital answers. The extraction prompt's person field was ambiguous, so its stored expected Sara is not used for a content score; both Qwens returned plain JSON while LFM2 added Markdown fences.
+
+Measured candidate high-water RSS: Qwen3-4B about 4.97 GiB at 2K and 5.26 GiB at 4K; Qwen3.5 about 2.72 GiB and 2.57 GiB. The latter 4K figure used fewer tasks and does not establish lower memory at larger context. Minimum sampled available phone RAM was 3.18 GiB and 4.74 GiB, respectively. Qwen3-4B process swap reached about 264 MiB; Qwen3.5 sampled process swap was zero. Fresh-process 2K health times were 6.788 s and 3.412 s. Recently hashed files could be cached; these are not uncached-disk, sustained thermal, or long-context benchmarks.
+
+The first Qwen3.5 attempt failed on host ADB daemon startup after successful model load, with zero completed records. It is retained as review/qwen35-attempt1-phone-results.json; the retry is the successful comparison. An initial sandbox Python launch was denied and an initial PowerShell launcher stopped on harmless ADB startup stderr; neither supplied benchmark results. The existing downloader succeeded as the current non-admin Windows user, and native exit codes were handled explicitly.
+
+Both successful trials preserved original PIDs 7200/7202/7204/7205. All four original health checks returned HTTP 200 afterward. Phone hashes for the launcher and five UI assets matched before/after. The UI build remains 7c271f2bfdaab1c6. No browser transcript or timing storage was edited.
+
+### Voice limitation and remaining work
+
+On the capital question, request to Piper WAV-ready was 3.442 s for Qwen3-4B and 1.975 s for Qwen3.5, single API examples only. Arithmetic voice attempts returned HTTP 500 invalid audio output. The follow-up diagnostic reproduced failure for bare 42 and 19 + 23 = 42; Forty two. and Nineteen plus twenty three equals forty two. returned valid WAVs. A sentence fallback also emitted the incomplete expression 19 + 23 = before the last number. Spoken-answer instructions, deterministic number/operator normalization, and avoiding partial-expression chunks are needed before voice integration. No acoustic playback or microphone test occurred. The old partial 15-turn human record and unfinished 20-turn criterion remain unchanged.
+
+Qwen3.5-2B is the preferred next balanced text integration; Qwen3-4B is optional for harder prompts at greater wait. Keep inactive engines on disk and show loading state. Granite 3.1 3B-A800M is the first practical MoE candidate, with 1B-A400M as a smaller option. Kokoro INT8 is the first English voice alternative, Kitten Nano 0.8 INT8 the compact alternative, and Nabra 82M INT8 the MSA Arabic option. These recommendations were not installed.
+
+Final proof: fresh 35/35 frontend regressions; earlier 42/42 geometry and 14/14 modal evidence retained and validated, not rerun or relabeled. The delivery verifier checks the nine existing deployed source hashes. Remaining work is candidate process switching/loading UX, harder and longer prompt tests, sustained CPU/thermal behavior, and spoken-number handling before voice switching.
