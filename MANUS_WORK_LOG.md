@@ -1,6 +1,6 @@
 # Phone assistant repairs — 13 December 2026
 
-The repaired prototype is deployed in the original `D:\Local LLM` project, and all four phone services are healthy. The frontend passes **20/20 regression tests**, Piper passes **4/4 backend tests**, and the downloaders pass **7/7 tests**. The requested **20 live English microphone turns with human-heard timestamps are still pending**. The real-browser ASR check below used prerecorded speech, not a live microphone.
+The repaired prototype is deployed in the original `D:\Local LLM` project, and all four phone services are healthy. The frontend passes **25/25 regression tests**, Piper passes **4/4 backend tests**, and the downloaders pass **7/7 tests**. The live test captured **15 microphone turns**, of which13 reached software playback and5 received delayed human heard taps; the20-turn acceptance criterion was not met. Testing is now stopped at Ahmed's request. The deployed inference remains **CPU-only, with no GPU offload**.
 
 ## Backup and rollback checkpoints
 
@@ -18,6 +18,8 @@ Git baseline: `21a402a37c2a149428913d01f3c342691c23990a`. Weights, vendor checko
 | `10eee8c` | Real-phone-browser CORS fix: accept valid loopback origins with ports; implicit UTF-8 text/plain; fourth backend regression. |
 | `ef96648` | Bounded phone/browser audit tools, updated verifier, final 20-test regression proof, actual offline CPU/vision timings and deployment manifest. |
 | `1bda1a1` | Clean UTF-8 host-test runner and actual exit-code summary; closed test pipes; explicitly labeled browser-fixture stage summary. |
+| `329da10` | Save the earlier results after Ahmed deferred live testing at19:26. |
+| `5ebbe5b` | Fix voice-screen image controls and photo-versus-camera priority; expand to25 frontend regressions; preserve the stopped live microphone summary. |
 
 No replacement text/vision LLM was downloaded or deployed. No APK work was started. Cellular-call answering is out of scope; the visible UI now says **Voice Session**. Some internal `Call` function names remain for compatibility, but they control only the owner's browser voice session.
 
@@ -27,17 +29,19 @@ No replacement text/vision LLM was downloaded or deployed. No APK work was start
 |---|---|---|
 | `webui/index.html` | Remove old inline engine, use separate scripts, expose selected-image/text controls, local-ASR status, transcript/timing exports, human-heard marker, and honest labels. | Actual phone Chrome loads the page and both scripts without JavaScript exceptions. |
 | `webui/app.js` | Per-turn controller/ownership; cancel-and-replace; exactly-once playback settlement; bounded serial POST TTS; checked HTTP/content types; timed health checks; explicit image selection/follow-ups; local transcript save/delete/export. | Original four reproduced defects now pass regression tests. Camera preview alone stays on the text model. |
-| `webui/app.js` — speech | Local WebAudio PCM capture; RMS speech activity threshold; 700 ms silence endpoint; 20 s capture cap; 16 kHz WAV; local Whisper multipart POST; visible ASR failures; Stop rejects stale transcripts. No browser recognition or system-TTS fallback. | Real Chrome ASR fixture and Piper playback pass with both radios OFF. Permission handling and 20 live utterances still need the human test. RMS endpointing is a simple VAD estimate, not a learned noise-robust detector. |
+| `webui/app.js` — speech | Local WebAudio PCM capture; RMS speech activity threshold; 700 ms silence endpoint; 20 s capture cap; 16 kHz WAV; local Whisper multipart POST; visible ASR failures; Stop rejects stale transcripts. No browser recognition or system-TTS fallback. | Actual microphone input worked for15 recorded turns with both radios OFF;13 reached software playback. The20-turn human-heard criterion remains incomplete. RMS endpointing is a simple VAD estimate, not a learned noise-robust detector. |
 | `webui/app.js` — evidence | Persist/export timing records; keep playback onset separate from a first-valid human heard tap. | Tests verify tap eligibility/once-only recording and local timing save/restore. Human tap includes reaction time. |
-| `webui/core.js` | Shared SSE/UTF-8 parser, pair-preserving conservative character/token context budget, sentence chunker with length/time fallback and split-decimal handling, resampler/WAV encoder. | **20/20** total frontend regressions in `review/frontend-regression-results.json`. Context cost is an estimate, not an embedded tokenizer. |
+| `webui/app.js`; `webui/index.html` — images | Add selected-photo preview, Ask about image, Ask camera frame, Text mode, and Remove image to the voice screen. A gallery photo takes precedence over camera preview; only the fresh-camera action replaces it. Missing-image actions do not arm vision. | Five new positive regressions pass. UI correction deployed and reloaded successfully. Full gallery-picker/image-inference workflow was not retested after Ahmed ended live testing. |
+| `webui/core.js` | Shared SSE/UTF-8 parser, pair-preserving conservative character/token context budget, sentence chunker with length/time fallback and split-decimal handling, resampler/WAV encoder. | **25/25** total frontend regressions in `review/frontend-regression-results.json`. Context cost is an estimate, not an embedded tokenizer. |
 | `multimodel/TtsServer.java` | Bounded request line/headers/body/text; POST UTF-8 text/plain plus GET compatibility; single bounded synthesis executor; bounded connections; responsive health; 429 overload; loopback CORS origins including ports; `TTS_THREADS`; mock mode. | **4/4** host integration tests. Native Android jar built and actual Chrome POST/playback passed. A synthesis already executing inside JNI cannot be preempted; Stop cancels client work/output, not native compute already underway. |
 | `tools/build-tts.ps1` | Compile release11 classes, package classes jar for d8, use Android35 library, verify candidate dex jar before replacing deployment artifact. | Final Android jar **20,892 bytes**, with `classes.dex`. Existing JDK/SDK only. |
 | `tools/download_asset.py`; `models/download_models.py`; `models/fast_dl.py`; `multimodel/download_multimodel.py` | Relative/configurable paths, `.part`, validated range responses, hash required, atomic completion, guarded entry points. Fix EOF for responses without Content-Length. | **7/7** localhost fixtures: missing pin, complete-file verification, ignored Range, interrupted resume, wrong range, hash mismatch, lengthless response. No LLM download was run. |
 | `tools/phone.ps1`; `start_phone_ai.bat`; `stop_phone_ai.bat`; `start_on_phone.sh`; `.gitattributes` | Separate deploy/start; seven-file allowlist; staged SHA-256 verification; old phone copies; content build ID; startup health deadline; dynamically selected single device; ADB port5038; tracked project PIDs; no broad process kills; configurable TTS mask; LF shell files. | Actual repeated deployments/restarts and four-service health gate pass. Startup correctly failed before the unsupported Whisper argument was removed. Final native Piper thread check: all **20 observed threads allowed CPUs4–7**. |
 | `tools/build-asr.ps1`; `tools/fetch-asr.mjs`; `review/asr-asset.json` | Pinned whisper.cpp source; authoritative model hash verification; ARM64 static CPU build; use existing SDK; Node fetcher replaces broken isolated-Python fetch path. | Native ASR build and actual phone inference pass. Source commit `c331e9ca30b539cb5104150cabd654b6d6cd011c`; tiny.en size77,704,715 bytes. |
 | `tools/try-vulkan.ps1` | Separate candidate build directory; preserve working CPU binary; intended encoder-only comparison with LLM layers on CPU. | Configure blocked by missing SPIRV-Headers package. No GPU phone benchmark or speedup claim. |
-| `verify_multimodel.py`; `tools/phone-audit.mjs`; `tools/phone-browser.mjs` | Replace hard-coded forwards/paths and non-streamed latency labels. Own temporary forwards; fail health checks; record network state; measure SSE stages; controlled affinity A/B; separate fresh/cache vision; actual Chrome smoke/fixture checks. | Raw actual-device results under `review`. Browser `live --offline` mode is a bounded, human-operated 20-turn collector, prepared but not yet run. Its ten-minute deadline restores initial network settings. |
-| `review/frontend-regression.mjs`; `review/tts-server-tests.py`; `review/tooling-tests.py` | Positive regressions, backend/mock HTTP checks, downloader fixture server. | **20 + 4 + 7 pass**. These counts are software tests, **not 20 live voice turns**. |
+| `verify_multimodel.py`; `tools/phone-audit.mjs`; `tools/phone-browser.mjs` | Replace hard-coded forwards/paths and non-streamed latency labels. Own temporary forwards; fail health checks; record network state; measure SSE stages; controlled affinity A/B; separate fresh/cache vision; actual Chrome smoke/fixture checks. | Browser live collector ran20:06–20:16 and stopped at its ten-minute deadline. All40 radio-state samples were offline; initial network settings were restored. No further live round was started after the user's stop instruction. |
+| `tools/summarize-live.mjs`; `review/live-voice-summary.json` | Reproducible per-turn stage deltas and sample-counted median/p90/range statistics from actual phone microphone records. |15 microphone turns,14 first-text timestamps,13 playback timestamps,5 delayed heard taps. Missing or delayed evidence is preserved, not fabricated. |
+| `review/frontend-regression.mjs`; `review/tts-server-tests.py`; `review/tooling-tests.py` | Positive regressions, backend/mock HTTP checks, downloader fixture server. | **25 + 4 + 7 pass**. These counts are software tests, **not 20 live voice turns**. |
 | `tools/test-host.mjs`; `review/host-test-results.json` | Run the installed host Python with explicit subprocess status and clean UTF-8 logs. | Final actual exit codes0 for both suites: 4 Piper tests, 7 downloader tests. |
 | `tools/integrate-ui.mjs`; `tools/harden-asr-ui.mjs`; `review/*-change-notes.md` | Saved migration/patch helpers and initial agent notes. | Main final status is this work log; initial notes retain earlier tool limitations that were subsequently resolved. |
 
@@ -91,25 +95,35 @@ The repaired actual-browser text-only check reached software playback at2.047 s 
 
 The browser prompt “What is nineteen plus twenty three?” produced **“thirty two”**, incorrectly, twice. The digit-form API prompt produced42. The source fixes did not make this small LLM generally reliable at arithmetic or facts. Do not use the latency measurements as a quality score. No new LLM or silent answer rewriting was introduced to hide this failure.
 
-## Live voice acceptance — still pending
+## Live voice acceptance — partial results, test stopped
 
-Prepared command:
+Ahmed initially deferred at19:26, then resumed at20:04. The four services had stopped in the interim; their existing tracked launcher restarted them and all four health checks passed before the live run. The human-operated collector ran20:06–20:16, reached its ten-minute deadline, exited with code1 because20 fully marked turns were not achieved, and restored Wi-Fi. Ahmed then instructed “finish the test now”; no further microphone round was started.
 
-```powershell
-& 'D:\Program Files\nodejs\node.exe' .\tools\phone-browser.mjs live --offline
-```
+The collector captured17 new turns: **15 microphone turns and2 non-microphone turns**. All15 microphone turns reached ASR completion,14 have first-text timestamps,13 have software playback timestamps, and5 have human heard-button taps. Two voice turns are incomplete at the audio stage. The saved metrics do not fully distinguish interruption from other incomplete paths, so these are not automatically classified as server failures.
 
-It opens the owner voice session, records only newly created microphone turns, displays a0/20 counter, samples phone network settings, and saves progress to `review/phone/browser-live-progress.json`. A complete turn requires ASR, first text, first sentence, software playback, and a **human “Mark: I heard audio” tap**. It stops after20 such turns or ten minutes and restores the initial network state. It does not start microphone capture until the user taps the orb. Permission prompts must be answered on the phone.
+Elapsed times below use the **last RMS-VAD speech sample** as the baseline, including about0.72 s median silence endpointing delay:
 
-For each turn: tap the orb, speak a short English question, stop speaking (or tap again), then tap **Mark: I heard audio** as soon as the speaker starts. Wait for the answer to finish before the next question. Use varied questions and note wrong answers. The baseline is the last RMS-detected speech sample; the heard marker includes human reaction time. Exact acoustic onset would require an independent recording setup.
+| Stage | Measured turns | Median | p90 | Range |
+|---|---:|---:|---:|---:|
+| ASR done |15| **2.144 s** |2.645 s|2.007–2.879 s|
+| First text |14| **2.633 s** |3.490 s|2.365–16.689 s|
+| First sentence ready |13| **3.507 s** |4.154 s|2.892–4.215 s|
+| First audio rendered |13| **4.795 s** |5.286 s|3.950–5.422 s|
+| Human heard-button tap |5|15.365 s|17.173 s|10.940–18.327 s|
 
-**The definition of done is not met until this live test is performed and its results reviewed.** There are currently zero measured human-heard turns. No synthetic fixture is counted toward the required20.
+The five heard taps occurred **6.99–13.37 seconds after software playback started**. They confirm that the user heard replies, but are too delayed to represent precise first-audio-heard latency. No assumed reaction delay was subtracted, and software playback was not relabeled as physically heard audio. The20-turn acceptance criterion remains unmet; the test is now closed at the user's request rather than repeatedly asking for more participation.
 
-**User decision, 19:26 on 13 December 2026:** “Not now—save current results.” The live collector was not started. Current code, deployment manifest, regression proof, and existing phone measurements are preserved; no additional phone test or network change was made after this decision.
+All **40 recorded network samples** showed Wi-Fi OFF and mobile data OFF; airplane mode remained OFF. The helper restored the original Wi-Fi ON / mobile data OFF state, and ADB rechecked it afterward. Raw preserved record: `review/phone/browser-live-20261213-2006.json`. Summary and individual stage rows: `review/live-voice-summary.json`.
+
+### Image-send issue found after the test
+
+The voice screen had a photo picker but no explicit image-send action; the attachment preview/action was hidden in the chat view. In addition, the old explicit-image path preferred a new camera frame over a selected gallery photo. The correction adds visible voice-screen image controls and photo feedback, prioritizes the selected photo, and gives a separate **Ask camera frame** action for deliberate fresh captures. Ordinary text questions still do not auto-route to vision just because the camera is open.
+
+The five new image regressions pass, bringing the suite to25/25. The updated UI was deployed and reloaded without script exceptions; there was no new live voice round or full image-inference retest after Ahmed asked to end testing. His observation that the camera model seemed better is retained as user feedback, not a quantified quality comparison. The text model's weak answers remain a model-quality limitation, not something GPU acceleration would repair.
 
 ## Deployment and integrity
 
-Final deployed build: **`f65d6c18ea16e3ea`**, deployed18:45. All four `/health` endpoints returned HTTP200 after startup and again at18:48. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
+Final deployed build: **`64a4306b7d2e30c4`**, deployed20:21 with the image-control correction. All four `/health` endpoints returned HTTP200 and the local Chrome UI reloaded successfully. The earlier live voice run used build`f65d6c18ea16e3ea`; its measurements are not relabeled as results from the later UI correction. Services bind to phone loopback only: text/UI8080, vision8081, Piper8082, Whisper8083.
 
 | Local source | Phone target under `/data/local/tmp/v70ai/` |
 |---|---|
@@ -149,12 +163,19 @@ The scripts default to this computer's installed ADB/Node locations, with parame
 
 ## Unfinished work and risks
 
-1. Run and review the20 live English voice turns; report ASR, first text, first sentence, and human-heard latency distributions and failures with the recorded network states.
+1. The20-turn live acceptance target was not met:15 microphone turns,13 audio-rendered turns,5 delayed heard taps. Testing is stopped at Ahmed's request; precise first-heard proof remains incomplete.
 2. Vulkan encoder-only performance was **not measured**. Configure failed on missing `SPIRV-HeadersConfig.cmake`; source additionally requires a native host C/C++ compiler for shader generation, and none was found in the initial toolchain inspection. CPU inference remains intact. No global toolchain/driver install was attempted.
 3. English on-device OCR → text-model routing remains a next app-stage feature. It was not implemented by silently adding another model/runtime in this ASR-only build session. Fresh-image CPU latency remains about28 seconds.
 4. Transcripts/timing records are browser-local storage, not encrypted durable notes or retrieval memory. There is no secretary action/tool system. Context budgeting is conservative and approximate; visual follow-ups retain the image but are not full multimodal dialogue memory.
 5. No long-duration thermal, battery, noisy-microphone, echo, or Arabic acceptance suite has been run. Short English replies remain the intended scope. Local-only processing is implemented; model accuracy still needs task-specific acceptance.
 6. Prototype loopback endpoints are not authenticated production APIs. The broader API-key/security redesign was deferred as requested. The final app should use in-app model calls rather than exposing these HTTP prototype services.
+7. The image correction passes code-level regressions and UI reload, but the user's full gallery picker/send workflow needs a later targeted check if the problem persists. No replacement LLM has been introduced; accuracy improvements require a separate model/tool evaluation.
+
+## RAM, CPU, and GPU — current state
+
+**Inference does not use the GPU.** The installed llama-server is the CPU build at commit`0bc838c`; Whisper is also built for CPU and launched with no GPU, and Piper uses CPU synthesis. Text and vision inference use four big cores4–7; Piper's final mask is also4–7 with two synthesis threads. These services share those cores rather than each receiving a separate set of four.
+
+The phone's RAM holds model weights, caches, and working buffers; RAM is storage for active computation, not a compute engine. A mobile GPU can potentially accelerate supported tensor operations, especially vision encoding, but requires a compatible backend and does not automatically make every small model faster. The planned encoder-only Vulkan build was blocked before deployment, so there is no measured GPU speedup on this phone. It would be a latency experiment, not a fix for weak reasoning or factual errors.
 
 ## Final deployed start.sh
 
