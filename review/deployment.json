@@ -1,21 +1,21 @@
 ﻿{
-    "BuildId":  "7c271f2bfdaab1c6",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/7c271f2bfdaab1c6",
+    "BuildId":  "66505661f52d0a10",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/66505661f52d0a10",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
                       "Target":  "start.sh",
-                      "Hash":  "867e2d6522624371b70fb2b99b93d45607dc06086815a01aefdf9b25d1ae8c86"
+                      "Hash":  "6d92e9ae03226eae2cf66f79aaadc0e6e682d09d5e1815811e4dd637d86c1c4a"
                   },
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "c11e236b2c2712552b24e48f27880c60eb4c4aaaea83c4adc09203dee99b4c7e"
+                      "Hash":  "05ad8c2d22f28729f0db89c22357cfbf8383c9d524be6386fdabdc643de58026"
                   },
                   {
                       "Local":  "webui/theme.css",
                       "Target":  "webui/theme.css",
-                      "Hash":  "aaba399d12acbba3e2105f8da1b096bf24324c4ebc6c83b02ba1e41e404f1953"
+                      "Hash":  "fbedaaebed0adcc904319fd8f887306eb491aa037939ba94666110e85864a03f"
                   },
                   {
                       "Local":  "webui/glass-art.webp",
@@ -25,17 +25,47 @@
                   {
                       "Local":  "webui/core.js",
                       "Target":  "webui/core.js",
-                      "Hash":  "c01f083f3bcac1c57123a80d8681dda58f0e27c81f32029c1c862675316a18ac"
+                      "Hash":  "e405724f1edbbb23520763b34a52edbbb64c8ff7ccd38c7552c30f85781b5714"
                   },
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "70f3953f60303fb27613e148c2bbe5540f09ac695e6f4a2d1ef211d61ebcf5ce"
+                      "Hash":  "8062eaf0e19f1a4f549a3d93a8ac30770cd9a039dfe318aea165856a105cfb3e"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
                       "Target":  "tts/tts_server.jar",
                       "Hash":  "f1fa9bcf487185a40de9082860dfe3c7d149d63bf914125bfaa299a9feab756e"
+                  },
+                  {
+                      "Local":  "screen-companion/LocalScreenTutor.apk",
+                      "Target":  "webui/LocalScreenTutor.apk",
+                      "Hash":  "fd917270d68a14488cdb71eede30d7029887f27f4bac94e6342fc7c6f381b59a"
+                  },
+                  {
+                      "Local":  "runtime/llama-router",
+                      "Target":  "llama-router",
+                      "Hash":  "40f3b75516ce8e73ae394481c24d756187aa155c0786b67267906e6229fc61ff"
+                  },
+                  {
+                      "Local":  "search-bridge/lookup.jar",
+                      "Target":  "lookup.jar",
+                      "Hash":  "51808701d6e6d9aeeaa6e1854c06ac1ed4d26d562a3b1c2b694416b1ea1e21bd"
+                  },
+                  {
+                      "Local":  "text-models.ini",
+                      "Target":  "text-models.ini",
+                      "Hash":  "354776d44c84b6829441f7668626c46ce9f6800d8ed96eb59497add06bd9d7b5"
+                  },
+                  {
+                      "Local":  "webui/screen-tools.js",
+                      "Target":  "webui/screen-tools.js",
+                      "Hash":  "fdf27069eccb73aa4391fb55fb4914be5cf641c1b9fc3e1c8826baae5d0f9e34"
+                  },
+                  {
+                      "Local":  "webui/web-lookup.js",
+                      "Target":  "webui/web-lookup.js",
+                      "Hash":  "c9f684cbe552f8ed668ed0fb90dba58a21b28d4fea25bef0d826e20f8879f1cc"
                   },
                   {
                       "Local":  "whisper.cpp/build-android/bin/whisper-server-stripped",
@@ -48,5 +78,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-13T22:07:38.6091183+02:00"
+    "DeployedAt":  "2026-12-13T23:56:05.5424700+02:00"
 }

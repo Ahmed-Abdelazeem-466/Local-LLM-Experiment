@@ -1,0 +1,605 @@
+{
+  "at": "2026-12-13T21:56:47.994Z",
+  "serial": "10JG3Q00CL00069",
+  "contextTokens": 2048,
+  "model": {
+    "repo": "bartowski/granite-3.1-3b-a800m-instruct-GGUF",
+    "revision": "be9a36f042806cb586bc65556c527079782b78e0",
+    "file": "granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+    "bytes": 2016888384,
+    "lfsSha256": "48e0edcd578fd4462f26127f04c651d0e650741110185297741089aea01a82b3",
+    "sha256": "48e0edcd578fd4462f26127f04c651d0e650741110185297741089aea01a82b3",
+    "url": "https://huggingface.co/bartowski/granite-3.1-3b-a800m-instruct-GGUF/resolve/be9a36f042806cb586bc65556c527079782b78e0/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+    "metadataUrl": "https://huggingface.co/api/models/bartowski/granite-3.1-3b-a800m-instruct-GGUF/revision/main",
+    "fileMetadataUrl": "https://huggingface.co/api/models/bartowski/granite-3.1-3b-a800m-instruct-GGUF/tree/main?recursive=true"
+  },
+  "scope": "Granite-only Android ARM64 CPU inference via USB loopback; request-start timings; no LFM2 or other service health requirement.",
+  "records": [
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "spoken-math",
+      "prompt": "What is nineteen plus twenty three?",
+      "expected": "42",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:23.229Z",
+      "firstTextMs": 683.7161999999953,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 661.808,
+        "prompt_per_token_ms": 13.23616,
+        "prompt_per_second": 75.55061286657157,
+        "predicted_n": 12,
+        "predicted_ms": 428.45,
+        "predicted_per_token_ms": 38.949999999999996,
+        "predicted_per_second": 25.67394094993582
+      },
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 50,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1111.6245000000054,
+      "reply": "19 + 23 equals 42.",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:24.493Z",
+        "pid": 18569,
+        "memAvailableKiB": 3079440,
+        "swapFreeKiB": 8415108,
+        "rssKiB": 4022808,
+        "hwmKiB": 4022808,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          223956 kB\r\nMemAvailable:    3079440 kB\r\nBuffers:            1160 kB\r\nCached:          2868992 kB\r\nSwapCached:        25628 kB\r\nActive:          2307888 kB\r\nInactive:        5058448 kB\r\nActive(anon):     669560 kB\r\nInactive(anon):  3871972 kB\r\nActive(file):    1638328 kB\r\nInactive(file):  1186476 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8415108 kB\r\nDirty:               356 kB\r\nWriteback:             0 kB\r\nAnonPages:       4561068 kB\r\nMapped:          2655528 kB\r\nShmem:             28536 kB\r\nKReclaimable:     295796 kB\r\nSlab:             674800 kB\r\nSReclaimable:     193172 kB\r\nSUnreclaim:       481628 kB\r\nKernelStack:      113968 kB\r\nShadowCallStack:   28528 kB\r\nPageTables:       224528 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125751268 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409576 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4022808 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "numeric-math",
+      "prompt": "What is 19 plus 23?",
+      "expected": "42",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:25.128Z",
+      "firstTextMs": 675.5083000000013,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 660.395,
+        "prompt_per_token_ms": 13.2079,
+        "prompt_per_second": 75.71226311525679,
+        "predicted_n": 12,
+        "predicted_ms": 421.064,
+        "predicted_per_token_ms": 38.27854545454546,
+        "predicted_per_second": 26.12429464404461
+      },
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 50,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1096.976800000004,
+      "reply": "19 plus 23 equals 42.",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:26.376Z",
+        "pid": 18569,
+        "memAvailableKiB": 3122948,
+        "swapFreeKiB": 8415108,
+        "rssKiB": 4020608,
+        "hwmKiB": 4022808,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          267384 kB\r\nMemAvailable:    3122948 kB\r\nBuffers:            1168 kB\r\nCached:          2869032 kB\r\nSwapCached:        25628 kB\r\nActive:          2307944 kB\r\nInactive:        5058856 kB\r\nActive(anon):     669568 kB\r\nInactive(anon):  3872332 kB\r\nActive(file):    1638376 kB\r\nInactive(file):  1186524 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8415108 kB\r\nDirty:               360 kB\r\nWriteback:             0 kB\r\nAnonPages:       4561200 kB\r\nMapped:          2655580 kB\r\nShmem:             28536 kB\r\nKReclaimable:     295780 kB\r\nSlab:             674864 kB\r\nSReclaimable:     193156 kB\r\nSUnreclaim:       481708 kB\r\nKernelStack:      113952 kB\r\nShadowCallStack:   28536 kB\r\nPageTables:       224364 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125751524 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409588 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4020608 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "fact",
+      "prompt": "What is the capital of Egypt?",
+      "expected": "Cairo",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:27.038Z",
+      "firstTextMs": 649.1708999999973,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 49,
+        "prompt_ms": 640.124,
+        "prompt_per_token_ms": 13.063755102040817,
+        "prompt_per_second": 76.54766888915272,
+        "predicted_n": 11,
+        "predicted_ms": 406.783,
+        "predicted_per_token_ms": 40.6783,
+        "predicted_per_second": 24.583131546795222
+      },
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 49,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1102.0662999999913,
+      "reply": "The capital of Egypt is Cairo.",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:28.268Z",
+        "pid": 18569,
+        "memAvailableKiB": 3101928,
+        "swapFreeKiB": 8416900,
+        "rssKiB": 4020608,
+        "hwmKiB": 4022808,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          266444 kB\r\nMemAvailable:    3101928 kB\r\nBuffers:            1188 kB\r\nCached:          2887608 kB\r\nSwapCached:        25648 kB\r\nActive:          2316748 kB\r\nInactive:        5072872 kB\r\nActive(anon):     669468 kB\r\nInactive(anon):  3877552 kB\r\nActive(file):    1647280 kB\r\nInactive(file):  1195320 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8416900 kB\r\nDirty:               360 kB\r\nWriteback:             0 kB\r\nAnonPages:       4565456 kB\r\nMapped:          2659992 kB\r\nShmem:             29456 kB\r\nKReclaimable:     258000 kB\r\nSlab:             674748 kB\r\nSReclaimable:     193256 kB\r\nSUnreclaim:       481492 kB\r\nKernelStack:      113808 kB\r\nShadowCallStack:   28484 kB\r\nPageTables:       224560 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125756980 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409504 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4020608 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "extraction",
+      "prompt": "Return only JSON with name and time. Note: Ahmed meets Sara at 14:30 tomorrow.",
+      "expected": {
+        "name": "ambiguous person (ungraded)",
+        "time": "14:30"
+      },
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:28.912Z",
+      "firstTextMs": 834.4450999999972,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 824.768,
+        "prompt_per_token_ms": 12.688738461538462,
+        "prompt_per_second": 78.81004112671685,
+        "predicted_n": 23,
+        "predicted_ms": 849.346,
+        "predicted_per_token_ms": 38.60663636363636,
+        "predicted_per_second": 25.902282462035494
+      },
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 65,
+        "total_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1740.0440999999992,
+      "reply": "{\n  \"name\": \"Sara\",\n  \"time\": \"14:30\"\n}",
+      "correct": null,
+      "after": {
+        "at": "2026-12-13T21:58:30.797Z",
+        "pid": 18569,
+        "memAvailableKiB": 3125872,
+        "swapFreeKiB": 8417156,
+        "rssKiB": 4022352,
+        "hwmKiB": 4022808,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          262940 kB\r\nMemAvailable:    3125872 kB\r\nBuffers:            1188 kB\r\nCached:          2890228 kB\r\nSwapCached:        25648 kB\r\nActive:          2319412 kB\r\nInactive:        5074924 kB\r\nActive(anon):     669532 kB\r\nInactive(anon):  3878804 kB\r\nActive(file):    1649880 kB\r\nInactive(file):  1196120 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8417156 kB\r\nDirty:               520 kB\r\nWriteback:             0 kB\r\nAnonPages:       4567508 kB\r\nMapped:          2660608 kB\r\nShmem:             28684 kB\r\nKReclaimable:     282048 kB\r\nSlab:             674832 kB\r\nSReclaimable:     193304 kB\r\nSUnreclaim:       481528 kB\r\nKernelStack:      113952 kB\r\nShadowCallStack:   28516 kB\r\nPageTables:       224788 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125755124 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409496 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4022352 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "grounded",
+      "prompt": "Use only this note: The appointment moved from Monday to Thursday at 10 am. What is the new day and time?",
+      "expected": "Thursday, 10 am",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:31.477Z",
+      "firstTextMs": 858.0292999999947,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 67,
+        "prompt_ms": 844.677,
+        "prompt_per_token_ms": 12.607119402985075,
+        "prompt_per_second": 79.32026088078638,
+        "predicted_n": 17,
+        "predicted_ms": 620.252,
+        "predicted_per_token_ms": 38.76575,
+        "predicted_per_second": 25.79596680059073
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 67,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1624.9856,
+      "reply": "The new day is Thursday and the new time is 10 AM.",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:33.242Z",
+        "pid": 18569,
+        "memAvailableKiB": 3137816,
+        "swapFreeKiB": 8417156,
+        "rssKiB": 4028488,
+        "hwmKiB": 4028488,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          258920 kB\r\nMemAvailable:    3137816 kB\r\nBuffers:            1196 kB\r\nCached:          2892180 kB\r\nSwapCached:        25648 kB\r\nActive:          2319992 kB\r\nInactive:        5083456 kB\r\nActive(anon):     669468 kB\r\nInactive(anon):  3886044 kB\r\nActive(file):    1650524 kB\r\nInactive(file):  1197412 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8417156 kB\r\nDirty:               736 kB\r\nWriteback:             0 kB\r\nAnonPages:       4575188 kB\r\nMapped:          2661480 kB\r\nShmem:             28696 kB\r\nKReclaimable:     296076 kB\r\nSlab:             674892 kB\r\nSReclaimable:     193332 kB\r\nSUnreclaim:       481560 kB\r\nKernelStack:      113808 kB\r\nShadowCallStack:   28492 kB\r\nPageTables:       224556 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125761032 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409504 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4028488 kB\r\nVmRSS:\t 4028488 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "logic",
+      "prompt": "All blue boxes are heavy. This box is blue. Is this box heavy? Answer yes or no.",
+      "expected": "yes",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:33.912Z",
+      "firstTextMs": 797.9631000000081,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 784.949,
+        "prompt_per_token_ms": 12.868016393442621,
+        "prompt_per_second": 77.71205517810711,
+        "predicted_n": 14,
+        "predicted_ms": 496.602,
+        "predicted_per_token_ms": 38.200153846153846,
+        "predicted_per_second": 26.177905042669984
+      },
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 61,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1294.7002000000066,
+      "reply": "No, it's not necessarily heavy just because it's blue.",
+      "correct": false,
+      "after": {
+        "at": "2026-12-13T21:58:35.352Z",
+        "pid": 18569,
+        "memAvailableKiB": 3137740,
+        "swapFreeKiB": 8418180,
+        "rssKiB": 4033756,
+        "hwmKiB": 4033756,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          242540 kB\r\nMemAvailable:    3137740 kB\r\nBuffers:            1196 kB\r\nCached:          2903140 kB\r\nSwapCached:        25648 kB\r\nActive:          2326820 kB\r\nInactive:        5094280 kB\r\nActive(anon):     669824 kB\r\nInactive(anon):  3887156 kB\r\nActive(file):    1656996 kB\r\nInactive(file):  1207124 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               604 kB\r\nWriteback:             0 kB\r\nAnonPages:       4581628 kB\r\nMapped:          2664524 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296196 kB\r\nSlab:             674980 kB\r\nSReclaimable:     193452 kB\r\nSUnreclaim:       481528 kB\r\nKernelStack:      113952 kB\r\nShadowCallStack:   28524 kB\r\nPageTables:       224580 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125766348 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409552 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4033756 kB\r\nVmRSS:\t 4033756 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "writing",
+      "prompt": "Write one polite sentence asking a colleague to send the meeting notes, under 20 words.",
+      "expected": "polite request, <=20 words",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:36.044Z",
+      "firstTextMs": 800.7761000000028,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 61,
+        "prompt_ms": 788.39,
+        "prompt_per_token_ms": 12.924426229508196,
+        "prompt_per_second": 77.37287383147935,
+        "predicted_n": 13,
+        "predicted_ms": 455.08,
+        "predicted_per_token_ms": 37.92333333333333,
+        "predicted_per_second": 26.36899006768041
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 61,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1255.777900000001,
+      "reply": "\"Could you kindly share the meeting notes, please?\"",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:37.470Z",
+        "pid": 18569,
+        "memAvailableKiB": 3128184,
+        "swapFreeKiB": 8418180,
+        "rssKiB": 4038368,
+        "hwmKiB": 4038368,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          233000 kB\r\nMemAvailable:    3128184 kB\r\nBuffers:            1196 kB\r\nCached:          2903140 kB\r\nSwapCached:        25648 kB\r\nActive:          2326824 kB\r\nInactive:        5098936 kB\r\nActive(anon):     669824 kB\r\nInactive(anon):  3891816 kB\r\nActive(file):    1657000 kB\r\nInactive(file):  1207120 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               592 kB\r\nWriteback:             0 kB\r\nAnonPages:       4586240 kB\r\nMapped:          2664296 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296180 kB\r\nSlab:             674772 kB\r\nSReclaimable:     193436 kB\r\nSUnreclaim:       481336 kB\r\nKernelStack:      113952 kB\r\nShadowCallStack:   28524 kB\r\nPageTables:       224496 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125771088 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409532 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4038368 kB\r\nVmRSS:\t 4038368 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    },
+    {
+      "model": "Granite-3.1-3B-A800M-Instruct",
+      "contextTokens": 2048,
+      "id": "arabic",
+      "prompt": "أجب بالعربية في جملة قصيرة: ما عاصمة مصر؟",
+      "expected": "القاهرة",
+      "network": {
+        "wifi": "0",
+        "mobileData": "0",
+        "airplane": "0"
+      },
+      "requestStartedAt": "2026-12-13T21:58:38.135Z",
+      "firstTextMs": 932.7241999999969,
+      "finishReason": "stop",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 75,
+        "prompt_ms": 920.028,
+        "prompt_per_token_ms": 12.26704,
+        "prompt_per_second": 81.5192581095358,
+        "predicted_n": 18,
+        "predicted_ms": 657.019,
+        "predicted_per_token_ms": 38.64817647058823,
+        "predicted_per_second": 25.874441987218024
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 75,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "totalMs": 1590.0752000000066,
+      "reply": "عاصمة مصر هي القاهرة.",
+      "correct": true,
+      "after": {
+        "at": "2026-12-13T21:58:39.901Z",
+        "pid": 18569,
+        "memAvailableKiB": 3119668,
+        "swapFreeKiB": 8418180,
+        "rssKiB": 4043872,
+        "hwmKiB": 4043872,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          224480 kB\r\nMemAvailable:    3119668 kB\r\nBuffers:            1196 kB\r\nCached:          2903144 kB\r\nSwapCached:        25648 kB\r\nActive:          2326836 kB\r\nInactive:        5105264 kB\r\nActive(anon):     669836 kB\r\nInactive(anon):  3898140 kB\r\nActive(file):    1657000 kB\r\nInactive(file):  1207124 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               584 kB\r\nWriteback:             0 kB\r\nAnonPages:       4592644 kB\r\nMapped:          2664320 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296180 kB\r\nSlab:             674836 kB\r\nSReclaimable:     193436 kB\r\nSUnreclaim:       481400 kB\r\nKernelStack:      113936 kB\r\nShadowCallStack:   28520 kB\r\nPageTables:       224464 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125775760 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409552 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4043872 kB\r\nVmRSS:\t 4043872 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    }
+  ],
+  "launches": [
+    {
+      "contextTokens": 2048,
+      "pid": 18569,
+      "command": "setsid taskset f0 /data/local/tmp/v70ai/llama-server -m /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf --host 127.0.0.1 --port 8084 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on -ngl 0 --no-mmproj --temp 0.3 --min-p 0.15 --repeat-penalty 1.05",
+      "before": {
+        "at": "2026-12-13T21:58:18.117Z",
+        "pid": null,
+        "memAvailableKiB": 4910024,
+        "swapFreeKiB": 9077968,
+        "rssKiB": 0,
+        "hwmKiB": 0,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          125280 kB\r\nMemAvailable:    4910024 kB\r\nBuffers:            1912 kB\r\nCached:          4694148 kB\r\nSwapCached:        26992 kB\r\nActive:          3660172 kB\r\nInactive:        4299776 kB\r\nActive(anon):     719364 kB\r\nInactive(anon):  2569656 kB\r\nActive(file):    2940808 kB\r\nInactive(file):  1730120 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9077968 kB\r\nDirty:               460 kB\r\nWriteback:             0 kB\r\nAnonPages:       3327596 kB\r\nMapped:          1975936 kB\r\nShmem:             30208 kB\r\nKReclaimable:     378932 kB\r\nSlab:             674476 kB\r\nSReclaimable:     196184 kB\r\nSUnreclaim:       478292 kB\r\nKernelStack:      119792 kB\r\nShadowCallStack:   29988 kB\r\nPageTables:       231928 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   135211852 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      417116 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4"
+      },
+      "health": {
+        "port": 8084,
+        "status": 200,
+        "body": "{\"status\":\"ok\"}"
+      },
+      "processStartToHealthMs": 4608.476900000009,
+      "after": {
+        "at": "2026-12-13T21:58:22.937Z",
+        "pid": 18569,
+        "memAvailableKiB": 3075312,
+        "swapFreeKiB": 8415108,
+        "rssKiB": 4016488,
+        "hwmKiB": 4016488,
+        "processSwapKiB": 0,
+        "batteryTemperatureC": 23,
+        "raw": "MemTotal:       11727264 kB\r\nMemFree:          220812 kB\r\nMemAvailable:    3075312 kB\r\nBuffers:            1148 kB\r\nCached:          2868040 kB\r\nSwapCached:        25628 kB\r\nActive:          2306296 kB\r\nInactive:        5052068 kB\r\nActive(anon):     669508 kB\r\nInactive(anon):  3865044 kB\r\nActive(file):    1636788 kB\r\nInactive(file):  1187024 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8415108 kB\r\nDirty:               672 kB\r\nWriteback:             0 kB\r\nAnonPages:       4554440 kB\r\nMapped:          2654860 kB\r\nShmem:             28536 kB\r\nKReclaimable:     295804 kB\r\nSlab:             674932 kB\r\nSReclaimable:     193180 kB\r\nSUnreclaim:       481752 kB\r\nKernelStack:      113984 kB\r\nShadowCallStack:   28532 kB\r\nPageTables:       224524 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125750688 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409580 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4016488 kB\r\nVmRSS:\t 4016488 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+      }
+    }
+  ],
+  "memorySamples": [
+    {
+      "at": "2026-12-13T21:58:25.640Z",
+      "pid": 18569,
+      "memAvailableKiB": 3112144,
+      "swapFreeKiB": 8415108,
+      "rssKiB": 4020608,
+      "hwmKiB": 4022808,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          256580 kB\r\nMemAvailable:    3112144 kB\r\nBuffers:            1168 kB\r\nCached:          2869032 kB\r\nSwapCached:        25628 kB\r\nActive:          2307952 kB\r\nInactive:        5058956 kB\r\nActive(anon):     669576 kB\r\nInactive(anon):  3872432 kB\r\nActive(file):    1638376 kB\r\nInactive(file):  1186524 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8415108 kB\r\nDirty:               352 kB\r\nWriteback:             0 kB\r\nAnonPages:       4561544 kB\r\nMapped:          2655684 kB\r\nShmem:             28536 kB\r\nKReclaimable:     295780 kB\r\nSlab:             674784 kB\r\nSReclaimable:     193156 kB\r\nSUnreclaim:       481628 kB\r\nKernelStack:      113984 kB\r\nShadowCallStack:   28532 kB\r\nPageTables:       224508 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125751268 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409580 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4020608 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    },
+    {
+      "at": "2026-12-13T21:58:28.139Z",
+      "pid": 18569,
+      "memAvailableKiB": 3102148,
+      "swapFreeKiB": 8416900,
+      "rssKiB": 4020608,
+      "hwmKiB": 4022808,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          266840 kB\r\nMemAvailable:    3102148 kB\r\nBuffers:            1188 kB\r\nCached:          2887600 kB\r\nSwapCached:        25648 kB\r\nActive:          2316716 kB\r\nInactive:        5072124 kB\r\nActive(anon):     669444 kB\r\nInactive(anon):  3876840 kB\r\nActive(file):    1647272 kB\r\nInactive(file):  1195284 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8416900 kB\r\nDirty:               360 kB\r\nWriteback:             0 kB\r\nAnonPages:       4564668 kB\r\nMapped:          2660128 kB\r\nShmem:             29456 kB\r\nKReclaimable:     257868 kB\r\nSlab:             674812 kB\r\nSReclaimable:     193256 kB\r\nSUnreclaim:       481556 kB\r\nKernelStack:      113824 kB\r\nShadowCallStack:   28492 kB\r\nPageTables:       224444 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125756984 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409492 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4020608 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    },
+    {
+      "at": "2026-12-13T21:58:30.651Z",
+      "pid": 18569,
+      "memAvailableKiB": 3126868,
+      "swapFreeKiB": 8417156,
+      "rssKiB": 4022352,
+      "hwmKiB": 4022808,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          263936 kB\r\nMemAvailable:    3126868 kB\r\nBuffers:            1188 kB\r\nCached:          2890228 kB\r\nSwapCached:        25648 kB\r\nActive:          2319380 kB\r\nInactive:        5074600 kB\r\nActive(anon):     669500 kB\r\nInactive(anon):  3878480 kB\r\nActive(file):    1649880 kB\r\nInactive(file):  1196120 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8417156 kB\r\nDirty:               520 kB\r\nWriteback:             0 kB\r\nAnonPages:       4567240 kB\r\nMapped:          2660660 kB\r\nShmem:             28684 kB\r\nKReclaimable:     282048 kB\r\nSlab:             674800 kB\r\nSReclaimable:     193304 kB\r\nSUnreclaim:       481496 kB\r\nKernelStack:      113904 kB\r\nShadowCallStack:   28512 kB\r\nPageTables:       224348 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125755120 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409500 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4022808 kB\r\nVmRSS:\t 4022352 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    },
+    {
+      "at": "2026-12-13T21:58:33.101Z",
+      "pid": 18569,
+      "memAvailableKiB": 3139832,
+      "swapFreeKiB": 8417156,
+      "rssKiB": 4028488,
+      "hwmKiB": 4028488,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          260936 kB\r\nMemAvailable:    3139832 kB\r\nBuffers:            1196 kB\r\nCached:          2892180 kB\r\nSwapCached:        25648 kB\r\nActive:          2320008 kB\r\nInactive:        5081448 kB\r\nActive(anon):     669484 kB\r\nInactive(anon):  3884036 kB\r\nActive(file):    1650524 kB\r\nInactive(file):  1197412 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8417156 kB\r\nDirty:               736 kB\r\nWriteback:             0 kB\r\nAnonPages:       4573032 kB\r\nMapped:          2660900 kB\r\nShmem:             28696 kB\r\nKReclaimable:     296076 kB\r\nSlab:             674924 kB\r\nSReclaimable:     193332 kB\r\nSUnreclaim:       481592 kB\r\nKernelStack:      113856 kB\r\nShadowCallStack:   28500 kB\r\nPageTables:       224552 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125761028 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409528 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4028488 kB\r\nVmRSS:\t 4028488 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    },
+    {
+      "at": "2026-12-13T21:58:35.594Z",
+      "pid": 18569,
+      "memAvailableKiB": 3135724,
+      "swapFreeKiB": 8418180,
+      "rssKiB": 4033756,
+      "hwmKiB": 4033756,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          240524 kB\r\nMemAvailable:    3135724 kB\r\nBuffers:            1196 kB\r\nCached:          2903140 kB\r\nSwapCached:        25648 kB\r\nActive:          2326816 kB\r\nInactive:        5095696 kB\r\nActive(anon):     669816 kB\r\nInactive(anon):  3888576 kB\r\nActive(file):    1657000 kB\r\nInactive(file):  1207120 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               604 kB\r\nWriteback:             0 kB\r\nAnonPages:       4583392 kB\r\nMapped:          2664296 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296196 kB\r\nSlab:             674868 kB\r\nSReclaimable:     193452 kB\r\nSUnreclaim:       481416 kB\r\nKernelStack:      113952 kB\r\nShadowCallStack:   28528 kB\r\nPageTables:       224560 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125766340 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409560 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4033756 kB\r\nVmRSS:\t 4033756 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    },
+    {
+      "at": "2026-12-13T21:58:38.321Z",
+      "pid": 18569,
+      "memAvailableKiB": 3120920,
+      "swapFreeKiB": 8418180,
+      "rssKiB": 4043872,
+      "hwmKiB": 4043872,
+      "processSwapKiB": 0,
+      "batteryTemperatureC": 23,
+      "raw": "MemTotal:       11727264 kB\r\nMemFree:          225728 kB\r\nMemAvailable:    3120920 kB\r\nBuffers:            1196 kB\r\nCached:          2903140 kB\r\nSwapCached:        25648 kB\r\nActive:          2326820 kB\r\nInactive:        5106488 kB\r\nActive(anon):     669820 kB\r\nInactive(anon):  3899360 kB\r\nActive(file):    1657000 kB\r\nInactive(file):  1207128 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               364 kB\r\nWriteback:             0 kB\r\nAnonPages:       4593996 kB\r\nMapped:          2664296 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296180 kB\r\nSlab:             675204 kB\r\nSReclaimable:     193436 kB\r\nSUnreclaim:       481768 kB\r\nKernelStack:      114000 kB\r\nShadowCallStack:   28532 kB\r\nPageTables:       224648 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   125775760 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      409532 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4\r\nVmHWM:\t 4043872 kB\r\nVmRSS:\t 4043872 kB\r\nVmSwap:\t       0 kB\r\nCpus_allowed_list:\t7"
+    }
+  ],
+  "forwards": [
+    {
+      "hostPort": 60826,
+      "devicePort": 8084
+    }
+  ],
+  "prompts": [
+    {
+      "id": "spoken-math",
+      "prompt": "What is nineteen plus twenty three?",
+      "expected": "42"
+    },
+    {
+      "id": "numeric-math",
+      "prompt": "What is 19 plus 23?",
+      "expected": "42"
+    },
+    {
+      "id": "fact",
+      "prompt": "What is the capital of Egypt?",
+      "expected": "Cairo"
+    },
+    {
+      "id": "extraction",
+      "prompt": "Return only JSON with name and time. Note: Ahmed meets Sara at 14:30 tomorrow.",
+      "expected": {
+        "name": "ambiguous person (ungraded)",
+        "time": "14:30"
+      }
+    },
+    {
+      "id": "grounded",
+      "prompt": "Use only this note: The appointment moved from Monday to Thursday at 10 am. What is the new day and time?",
+      "expected": "Thursday, 10 am"
+    },
+    {
+      "id": "logic",
+      "prompt": "All blue boxes are heavy. This box is blue. Is this box heavy? Answer yes or no.",
+      "expected": "yes"
+    },
+    {
+      "id": "writing",
+      "prompt": "Write one polite sentence asking a colleague to send the meeting notes, under 20 words.",
+      "expected": "polite request, <=20 words"
+    },
+    {
+      "id": "arabic",
+      "prompt": "أجب بالعربية في جملة قصيرة: ما عاصمة مصر؟",
+      "expected": "القاهرة"
+    }
+  ],
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "before": {
+    "at": "2026-12-13T21:56:48.441Z",
+    "pid": null,
+    "memAvailableKiB": 4828472,
+    "swapFreeKiB": 9062676,
+    "rssKiB": 0,
+    "hwmKiB": 0,
+    "processSwapKiB": 0,
+    "batteryTemperatureC": 23.1,
+    "raw": "MemTotal:       11727264 kB\r\nMemFree:          104288 kB\r\nMemAvailable:    4828472 kB\r\nBuffers:            2060 kB\r\nCached:          4354664 kB\r\nSwapCached:        27192 kB\r\nActive:          2037708 kB\r\nInactive:        5714536 kB\r\nActive(anon):     632912 kB\r\nInactive(anon):  2650288 kB\r\nActive(file):    1404796 kB\r\nInactive(file):  3064248 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        9062676 kB\r\nDirty:                96 kB\r\nWriteback:             0 kB\r\nAnonPages:       3459016 kB\r\nMapped:          2112220 kB\r\nShmem:             30340 kB\r\nKReclaimable:     520256 kB\r\nSlab:             682368 kB\r\nSReclaimable:     199848 kB\r\nSUnreclaim:       482520 kB\r\nKernelStack:      119408 kB\r\nShadowCallStack:   29888 kB\r\nPageTables:       230980 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   134138000 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      425092 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:               0 kB\r\n  level: 80\r\n  temperature: 231\r\n  Capacity level: 4"
+  },
+  "phoneWeight": {
+    "path": "/data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+    "sha256": "48e0edcd578fd4462f26127f04c651d0e650741110185297741089aea01a82b3",
+    "bytes": 2016888384
+  },
+  "testNetwork": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "success": true,
+  "candidateStopped": true,
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "finalMemory": {
+    "at": "2026-12-13T21:58:42.053Z",
+    "pid": null,
+    "memAvailableKiB": 5186412,
+    "swapFreeKiB": 8418180,
+    "rssKiB": 0,
+    "hwmKiB": 0,
+    "processSwapKiB": 0,
+    "batteryTemperatureC": 23,
+    "raw": "MemTotal:       11727264 kB\r\nMemFree:         2272976 kB\r\nMemAvailable:    5186412 kB\r\nBuffers:            1240 kB\r\nCached:          2921644 kB\r\nSwapCached:        25660 kB\r\nActive:          3278004 kB\r\nInactive:        2091620 kB\r\nActive(anon):     669848 kB\r\nInactive(anon):  1817720 kB\r\nActive(file):    2608156 kB\r\nInactive(file):   273900 kB\r\nUnevictable:       67680 kB\r\nMlocked:           67680 kB\r\nSwapTotal:      12582908 kB\r\nSwapFree:        8418180 kB\r\nDirty:               592 kB\r\nWriteback:             0 kB\r\nAnonPages:       2512368 kB\r\nMapped:           711032 kB\r\nShmem:             28700 kB\r\nKReclaimable:     296496 kB\r\nSlab:             691160 kB\r\nSReclaimable:     193752 kB\r\nSUnreclaim:       497408 kB\r\nKernelStack:      113712 kB\r\nShadowCallStack:   28464 kB\r\nPageTables:       216448 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:    18446540 kB\r\nCommitted_AS:   123567172 kB\r\nVmallocTotal:   259653632 kB\r\nVmallocUsed:      415560 kB\r\nVmallocChunk:          0 kB\r\nPercpu:            12064 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:         196608 kB\r\nCmaFree:           12832 kB\r\n  level: 80\r\n  temperature: 230\r\n  Capacity level: 4"
+  },
+  "finishedAt": "2026-12-13T21:58:42.053Z"
+}

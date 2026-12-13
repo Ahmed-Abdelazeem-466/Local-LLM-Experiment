@@ -338,3 +338,101 @@ On the capital question, request to Piper WAV-ready was 3.442 s for Qwen3-4B and
 Qwen3.5-2B is the preferred next balanced text integration; Qwen3-4B is optional for harder prompts at greater wait. Keep inactive engines on disk and show loading state. Granite 3.1 3B-A800M is the first practical MoE candidate, with 1B-A400M as a smaller option. Kokoro INT8 is the first English voice alternative, Kitten Nano 0.8 INT8 the compact alternative, and Nabra 82M INT8 the MSA Arabic option. These recommendations were not installed.
 
 Final proof: fresh 35/35 frontend regressions; earlier 42/42 geometry and 14/14 modal evidence retained and validated, not rerun or relabeled. The delivery verifier checks the nine existing deployed source hashes. Remaining work is candidate process switching/loading UX, harder and longer prompt tests, sustained CPU/thermal behavior, and spoken-number handling before voice switching.
+
+
+## Qwen, Granite and local tools — 13 December 2026
+
+This phase's checkpoints are `a197e35` (one-worker llama.cpp router and matched vision harness), `bbd99be` (glass UI controls, screen, tutor, search and vision trials), and `2ef9d4b` (exclusive Qwen switching and LFM2 retirement). The full pre-repair copy at `D:\Local LLM Backups\before-fixes-20261213-1812` passed SHA-256 verification for all 6,478 files. The final app deployment is `66505661f52d0a10`; per-file local/phone hashes, five service health results and restored phone state are in `review/upgrade-postflight.json`.
+
+| Files | Reason for change | Test/result | Incomplete or risk |
+|---|---|---|---|
+| `runtime/llama-router`, `text-models.ini`, `start_on_phone.sh`, `webui/app.js`, `webui/core.js` | Build separate pinned llama.cpp router with subprocess support. Keep Qwen3.5-2B loaded and Qwen3-4B lazy, only one worker in memory; remove active LFM2. Normalize numeric replies before Piper. | Actual phone transitions among both Qwens. Each returned a valid WAV. All five health ports pass. Postflight confirms only `qwen35` loaded. | Repeated number-only arithmetic prompt returned `46` twice from 2B while 4B returned `42`. Both answered ordinary arithmetic correctly. Prompt-specific, not an overall model score. |
+| `webui/index.html`, `webui/theme.css`, `webui/screen-tools.js`, `screen-companion/*`, `tools/build-screen.ps1` | Keep glass styling, group Camera/Screen/Speak/End in voice dock, move additional controls to sheets; add one-time screenshot path and optional native Android MediaProjection companion. | Current Android Chrome: 42/42 geometry, 14/14 dialogs. Downloaded companion digest matches signed APK. No private screenshot or capture permission. | Browser display capture is undefined on this device. Companion was built and download-verified, **not installed or capture-tested**. |
+| `webui/app.js`, `webui/web-lookup.js`, `search-bridge/SearchBridge.java`, `search-bridge/lookup.jar`, `tools/phone-lookup-smoke.mjs` | Search Off by default, Auto/On controls, public Wikipedia and general web through Ollama HTTPS bridge. Send the explicit current question only. | Seven host lookup tests pass including public query. Isolated actual Android Chrome public Apollo 11 lookup → local Qwen returns the date. Bridge health 200, missing key 401, foreign origin 403. | No user key; authenticated general-web search not exercised. “I don't know” detection is heuristic. |
+| `review/granite-phone-results.json`, `tools/phone-granite-trial.mjs`, pinned `models/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf` | Actually stage, verify hash, load, benchmark eight serialized prompts, watch available memory and restore radios. | Offline phone: 6/7 unambiguous prompts right, one extraction ungraded, entailment prompt wrong. Median first text 0.799 s; complete answer 1.275 s; 25.89 tokens/s; 3.86 GiB peak RSS. Candidate stopped and port removed. | Small task set; fast but does not supersede Qwens. Weight remains outside active picker. |
+| `review/vision-match-{smol,vl4,vl2}.json`, `tools/vision-match.mjs` | Matched two fixtures and questions across the existing SmolVLM2, Qwen3-VL-4B, and Qwen3.5-2B with its pinned matching image projector. | Offline new-image times: Smol 27.064/23.848 s; VL4 22.462/22.117 s; VL2 33.025/33.073 s. Both Qwens read the exact headline; all identify a river. Same-image/same-prompt repeat was separately recorded. | Not a live camera benchmark. Preserve Smol as deployed vision worker for RAM; recommend OCR as next English text-reading test. VL4 peaked at 4.62 GiB process RSS. |
+| `VOICE_AND_TUTOR_OPTIONS.md`, `PHONE_UPGRADE_RESULTS.md` | Document voice options, tutor’s ASR/acoustic difference, actual on-device usage, citations and remaining risks. | Prior human trial remains visibly separate: 15 microphone turns, first-text median 2.633 s (14), software-rendered audio median 4.795 s (13). | No new mic turns. Earlier requested acceptance remains closed at 15/20. TTS alternatives are sourced suggestions, none was installed or timed. |
+
+Fresh regression results: frontend 38/38; lookup 7/7. On-phone geometry 42/42 and modal checks 14/14. Final postflight validates all 15 deployed hashes; health 200 on ports 8080, 8081, 8082, 8083 and 8086. Existing vision/Piper/ASR PIDs remain 7202/7204/7205. Wi-Fi restored on; mobile data and airplane mode remain off. LFM2 is absent from the active host path and phone, with its hash in the verified full backup.
+
+### Every file in final deployment
+
+| Source → target | SHA-256 |
+|---|---|
+| `start_on_phone.sh` → `start.sh` | `6d92e9ae03226eae2cf66f79aaadc0e6e682d09d5e1815811e4dd637d86c1c4a` |
+| `webui/index.html` → `webui/index.html` | `05ad8c2d22f28729f0db89c22357cfbf8383c9d524be6386fdabdc643de58026` |
+| `webui/theme.css` → `webui/theme.css` | `fbedaaebed0adcc904319fd8f887306eb491aa037939ba94666110e85864a03f` |
+| `webui/glass-art.webp` → `webui/glass-art.webp` | `df143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4` |
+| `webui/core.js` → `webui/core.js` | `e405724f1edbbb23520763b34a52edbbb64c8ff7ccd38c7552c30f85781b5714` |
+| `webui/app.js` → `webui/app.js` | `8062eaf0e19f1a4f549a3d93a8ac30770cd9a039dfe318aea165856a105cfb3e` |
+| `multimodel/tts_server.jar` → `tts/tts_server.jar` | `f1fa9bcf487185a40de9082860dfe3c7d149d63bf914125bfaa299a9feab756e` |
+| `screen-companion/LocalScreenTutor.apk` → `webui/LocalScreenTutor.apk` | `fd917270d68a14488cdb71eede30d7029887f27f4bac94e6342fc7c6f381b59a` |
+| `runtime/llama-router` → `llama-router` | `40f3b75516ce8e73ae394481c24d756187aa155c0786b67267906e6229fc61ff` |
+| `search-bridge/lookup.jar` → `lookup.jar` | `51808701d6e6d9aeeaa6e1854c06ac1ed4d26d562a3b1c2b694416b1ea1e21bd` |
+| `text-models.ini` → `text-models.ini` | `354776d44c84b6829441f7668626c46ce9f6800d8ed96eb59497add06bd9d7b5` |
+| `webui/screen-tools.js` → `webui/screen-tools.js` | `fdf27069eccb73aa4391fb55fb4914be5cf641c1b9fc3e1c8826baae5d0f9e34` |
+| `webui/web-lookup.js` → `webui/web-lookup.js` | `c9f684cbe552f8ed668ed0fb90dba58a21b28d4fea25bef0d826e20f8879f1cc` |
+| `whisper.cpp/build-android/bin/whisper-server-stripped` → `whisper-server` | `d7ddebda6977b8d5d0e9ebb39b91a5dc7260378f3ad7a825d47e6d64d0288b9d` |
+| `asr/ggml-tiny.en.bin` → `asr/ggml-tiny.en.bin` | `921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f` |
+
+The timestamped verified full backup is the original-tree rollback. `review/deployment.json` records the immediate on-phone rollback map; the phone backup for build `66505661f52d0a10` is only the previous intermediate version, not the original. Keep downloaded Granite and vision experiment weights out of source commits.
+
+### Exact `start_on_phone.sh` deployed as `/data/local/tmp/v70ai/start.sh`
+```sh
+#!/system/bin/sh
+# Owner voice assistant only; no cellular-call functionality.
+set -u
+BASE=/data/local/tmp/v70ai
+RUN="$BASE/run"
+mkdir -p "$RUN"
+[ -f "$BASE/runtime.env" ] && . "$BASE/runtime.env"
+TTS_MASK=${TTS_MASK:-f0}
+TTS_THREADS=${TTS_THREADS:-2}
+BUILD_ID=$(cat "$BASE/build-id.txt" 2>/dev/null || echo unknown)
+stop_one() {
+  name="$1"; file="$RUN/$name.pid"
+  [ -f "$file" ] || return 0
+  pid=$(cat "$file")
+  case "$pid" in ''|*[!0-9]*) echo "Invalid PID file: $name"; return 1;; esac
+  if [ -r "/proc/$pid/cmdline" ]; then
+    cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline")
+    case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill "$pid" 2>/dev/null || true;; *) echo "Refusing unrelated PID $pid ($name)"; return 1;; esac
+    i=0
+    while kill -0 "$pid" 2>/dev/null && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i+1)); done
+    if kill -0 "$pid" 2>/dev/null; then
+      cmd=$(tr '\000' ' ' < "/proc/$pid/cmdline" 2>/dev/null)
+      case "$cmd" in *"$BASE/"*|*"$BASE local.ahmed.lookup.SearchBridge"*) kill -9 "$pid" 2>/dev/null || true;; esac
+    fi
+  fi
+  rm -f "$file"
+}
+if [ "${1:-start}" = stop ]; then
+  for name in voice vision tts asr lookup; do stop_one "$name" || exit 1; done
+  echo "Stopped this project's tracked processes. Build $BUILD_ID"
+  exit 0
+fi
+if [ "${1:-start}" = status ]; then
+  echo "Build $BUILD_ID; TTS mask=$TTS_MASK threads=$TTS_THREADS"
+  for name in voice vision tts asr lookup; do if [ -f "$RUN/$name.pid" ]; then pid=$(cat "$RUN/$name.pid"); if kill -0 "$pid" 2>/dev/null; then echo "$name PID $pid running"; else echo "$name PID $pid stopped"; fi; else echo "$name not tracked"; fi; done
+  exit 0
+fi
+if [ ! -s "$BASE/text-models.ini" ] || [ ! -x "$BASE/llama-router" ] || [ ! -s "$BASE/lookup.jar" ]; then echo 'Missing Qwen model presets; unchanged.'; exit 1; fi
+case "${1:-start}" in text-only) names='voice lookup';; start) names='voice vision tts asr lookup';; *) echo 'Usage: start.sh start|text-only|stop|status'; exit 2;; esac
+for name in $names; do stop_one "$name" || exit 1; done
+setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/text-models.ini" --models-max 1 --host 127.0.0.1 --port 8080 --path "$BASE/webui" > "$BASE/voice_llm.log" 2>&1 < /dev/null &
+echo $! > "$RUN/voice.pid"
+setsid env CLASSPATH="$BASE/lookup.jar" /system/bin/app_process64 "$BASE/" local.ahmed.lookup.SearchBridge > "$BASE/lookup.log" 2>&1 < /dev/null &
+echo $! > "$RUN/lookup.pid"
+[ "${1:-start}" = text-only ] && exit 0
+setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/smolvlm2-500m.gguf" --mmproj "$BASE/models/mmproj-smolvlm2-500m.gguf" --host 127.0.0.1 --port 8081 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -c 2048 --flash-attn on --image-min-tokens 64 --image-max-tokens 64 --temp 0.3 > "$BASE/vision_llm.log" 2>&1 < /dev/null &
+echo $! > "$RUN/vision.pid"
+setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
+echo $! > "$RUN/tts.pid"
+if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+  echo $! > "$RUN/asr.pid"
+else
+  echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
+fi
+echo "Launched build $BUILD_ID; waiting for health is the host launcher's responsibility."
+```

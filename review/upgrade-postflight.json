@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-13T21:59:06.459Z",
+  "build": "66505661f52d0a10",
+  "health": {
+    "8080": 200,
+    "8081": 200,
+    "8082": 200,
+    "8083": 200,
+    "8086": 200
+  },
+  "pids": {
+    "voice": 17256,
+    "vision": 7202,
+    "tts": 7204,
+    "asr": 7205,
+    "lookup": 17257
+  },
+  "files": [
+    {
+      "target": "start.sh",
+      "hash": "6d92e9ae03226eae2cf66f79aaadc0e6e682d09d5e1815811e4dd637d86c1c4a",
+      "match": true
+    },
+    {
+      "target": "webui/index.html",
+      "hash": "05ad8c2d22f28729f0db89c22357cfbf8383c9d524be6386fdabdc643de58026",
+      "match": true
+    },
+    {
+      "target": "webui/theme.css",
+      "hash": "fbedaaebed0adcc904319fd8f887306eb491aa037939ba94666110e85864a03f",
+      "match": true
+    },
+    {
+      "target": "webui/glass-art.webp",
+      "hash": "df143ced87a0cc20174a0234ef5bf50415db7bc32714e66c2bf727a0d6cc98d4",
+      "match": true
+    },
+    {
+      "target": "webui/core.js",
+      "hash": "e405724f1edbbb23520763b34a52edbbb64c8ff7ccd38c7552c30f85781b5714",
+      "match": true
+    },
+    {
+      "target": "webui/app.js",
+      "hash": "8062eaf0e19f1a4f549a3d93a8ac30770cd9a039dfe318aea165856a105cfb3e",
+      "match": true
+    },
+    {
+      "target": "tts/tts_server.jar",
+      "hash": "f1fa9bcf487185a40de9082860dfe3c7d149d63bf914125bfaa299a9feab756e",
+      "match": true
+    },
+    {
+      "target": "webui/LocalScreenTutor.apk",
+      "hash": "fd917270d68a14488cdb71eede30d7029887f27f4bac94e6342fc7c6f381b59a",
+      "match": true
+    },
+    {
+      "target": "llama-router",
+      "hash": "40f3b75516ce8e73ae394481c24d756187aa155c0786b67267906e6229fc61ff",
+      "match": true
+    },
+    {
+      "target": "lookup.jar",
+      "hash": "51808701d6e6d9aeeaa6e1854c06ac1ed4d26d562a3b1c2b694416b1ea1e21bd",
+      "match": true
+    },
+    {
+      "target": "text-models.ini",
+      "hash": "354776d44c84b6829441f7668626c46ce9f6800d8ed96eb59497add06bd9d7b5",
+      "match": true
+    },
+    {
+      "target": "webui/screen-tools.js",
+      "hash": "fdf27069eccb73aa4391fb55fb4914be5cf641c1b9fc3e1c8826baae5d0f9e34",
+      "match": true
+    },
+    {
+      "target": "webui/web-lookup.js",
+      "hash": "c9f684cbe552f8ed668ed0fb90dba58a21b28d4fea25bef0d826e20f8879f1cc",
+      "match": true
+    },
+    {
+      "target": "whisper-server",
+      "hash": "d7ddebda6977b8d5d0e9ebb39b91a5dc7260378f3ad7a825d47e6d64d0288b9d",
+      "match": true
+    },
+    {
+      "target": "asr/ggml-tiny.en.bin",
+      "hash": "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f",
+      "match": true
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen35",
+      "status": "loaded"
+    },
+    {
+      "id": "qwen4",
+      "status": "unloaded"
+    }
+  ],
+  "launcherStatus": "Build 66505661f52d0a10; TTS mask=f0 threads=2\r\nvoice PID 17256 running\r\nvision PID 7202 running\r\ntts PID 7204 running\r\nasr PID 7205 running\r\nlookup PID 17257 running",
+  "lfmAbsent": true,
+  "granitePidfileAbsent": true,
+  "graniteListenerAbsent": true,
+  "radios": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "ok": true
+}

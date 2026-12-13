@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-13T22:03:24.520Z",
+  "success": true,
+  "checks": {
+    "phone": true,
+    "deployment": true,
+    "ui": true,
+    "frontend": true,
+    "qwen": true,
+    "retirement": true,
+    "granite": true,
+    "vision": true,
+    "sharing": true,
+    "lookup": true,
+    "report": true,
+    "workLog": true
+  },
+  "build": "66505661f52d0a10",
+  "files": [
+    {
+      "target": "start.sh",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/index.html",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/theme.css",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/glass-art.webp",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/core.js",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/app.js",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "tts/tts_server.jar",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/LocalScreenTutor.apk",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "llama-router",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "lookup.jar",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "text-models.ini",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/screen-tools.js",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "webui/web-lookup.js",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "whisper-server",
+      "local": true,
+      "phone": true
+    },
+    {
+      "target": "asr/ggml-tiny.en.bin",
+      "local": true,
+      "phone": true
+    }
+  ],
+  "granite": {
+    "tasks": 8,
+    "medianFirstSeconds": 0.7993696000000055,
+    "medianCompleteSeconds": 1.2752390500000037,
+    "medianGenerationTokensPerSecond": 25.88836222462676
+  }
+}

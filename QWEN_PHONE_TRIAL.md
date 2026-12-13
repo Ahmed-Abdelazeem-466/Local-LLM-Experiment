@@ -1,5 +1,7 @@
 # Qwen phone trial results
 
+> **Historical checkpoint:** This trial predates the current app integration. LFM2 was subsequently removed from the active host path and phone, and the single-worker Qwen router was deployed. Qwen3.5-2B is now preloaded, and Qwen3-4B is a selectable lazy option. For current roles, phone-switch results, and the Granite test, read [PHONE_UPGRADE_RESULTS.md](PHONE_UPGRADE_RESULTS.md). The timings and Qwen run outputs below remain the original trial records.
+
 **Qwen3.5-2B is the better balanced text candidate for this phone.** It answered the same arithmetic and logic checks correctly as Qwen3-4B, with roughly half the first-text wait and much less measured process memory. LFM2 remains faster, but repeated the arithmetic and logic errors. Keep the existing default unchanged until the candidate is integrated with model loading and spoken-number handling.
 
 *Manus AI · 13 December 2026. Actual Android ARM64 CPU trials; no cloud inference, APK installation, phone screenshots, or live microphone tests.*

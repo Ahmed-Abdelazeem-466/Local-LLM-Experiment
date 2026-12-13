@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-13T21:56:34.352Z",
+  "scope": "Android Chrome isolated JS world; public Apollo 11 query only; no active chat state or user messages used.",
+  "network": "1\r\n0",
+  "result": {
+    "ok": true,
+    "sources": [
+      {
+        "title": "Apollo 11",
+        "url": "https://en.wikipedia.org/wiki/Apollo_11"
+      },
+      {
+        "title": "Apollo program",
+        "url": "https://en.wikipedia.org/wiki/Apollo_program"
+      },
+      {
+        "title": "Apollo 11 (disambiguation)",
+        "url": "https://en.wikipedia.org/wiki/Apollo_11_(disambiguation)"
+      }
+    ],
+    "contextChars": 4224,
+    "reply": "Apollo 11 landed on the Moon on July 20, 1969.",
+    "status": 200
+  },
+  "ok": true
+}
