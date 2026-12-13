@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-13T16:38:40.059Z",
+  "mode": "basic",
+  "scope": "Actual phone inference through USB-forwarded loopback APIs; excludes microphone/VAD and physical speaker-heard latency.",
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "records": [
+    {
+      "kind": "health",
+      "port": 8080,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8081,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8082,
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8083,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "text",
+      "prompt": "What is 19 plus 23?",
+      "port": 8080,
+      "firstTextMs": 507.52639999999974,
+      "firstSentenceMs": 1049.7716999999993,
+      "firstSentence": "The sum of 19 and 23 is 42.",
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 42,
+        "prompt_ms": 478.253,
+        "prompt_per_token_ms": 11.38697619047619,
+        "prompt_per_second": 87.81962685022363,
+        "predicted_n": 13,
+        "predicted_ms": 592.453,
+        "predicted_per_token_ms": 49.37108333333333,
+        "predicted_per_second": 20.254771264556005
+      },
+      "totalMs": 1100.5990000000002,
+      "reply": "The sum of 19 and 23 is 42.",
+      "firstWavReadyMs": 1738.1540000000005,
+      "firstSentenceTtsMs": 688.1991999999991,
+      "firstSentenceAudioSeconds": 1.0448979591836736
+    },
+    {
+      "kind": "text",
+      "prompt": "What is the capital of Egypt?",
+      "port": 8080,
+      "firstTextMs": 214.02510000000075,
+      "firstSentenceMs": 511.3852999999999,
+      "firstSentence": "The capital of Egypt is Cairo.",
+      "serverTimings": {
+        "cache_n": 26,
+        "prompt_n": 15,
+        "prompt_ms": 202.781,
+        "prompt_per_token_ms": 13.518733333333333,
+        "prompt_per_second": 73.97142730334696,
+        "predicted_n": 8,
+        "predicted_ms": 347.736,
+        "predicted_per_token_ms": 49.67657142857143,
+        "predicted_per_second": 20.13021372535487
+      },
+      "totalMs": 561.4175000000014,
+      "reply": "The capital of Egypt is Cairo.",
+      "firstWavReadyMs": 1717.485700000001,
+      "firstSentenceTtsMs": 1206.0874999999996,
+      "firstSentenceAudioSeconds": 1.9272562358276644
+    },
+    {
+      "kind": "tts-overlimit",
+      "status": 413,
+      "expected": 413
+    },
+    {
+      "kind": "health-during-synthesis",
+      "status": 200,
+      "ms": 10.402000000000044
+    },
+    {
+      "kind": "tts",
+      "ms": 1510.9261000000006,
+      "audioSeconds": 2.5425850340136056
+    }
+  ],
+  "testNetwork": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "build": "02706698d5127a45",
+  "phone": "V2550",
+  "uptime": "68104.81 116157.27",
+  "success": true,
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "finishedAt": "2026-12-13T16:38:49.046Z"
+}

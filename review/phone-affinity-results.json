@@ -1,0 +1,286 @@
+{
+  "at": "2026-12-13T16:38:49.179Z",
+  "mode": "affinity",
+  "scope": "Actual phone inference through USB-forwarded loopback APIs; excludes microphone/VAD and physical speaker-heard latency.",
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "records": [
+    {
+      "kind": "health",
+      "port": 8080,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8081,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8082,
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8083,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 0,
+      "ms": 616.6770000000001,
+      "audioSeconds": 4.410975056689343
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 1,
+      "ms": 610.6758999999993,
+      "audioSeconds": 4.383809523809524
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 2,
+      "ms": 593.9516999999996,
+      "audioSeconds": 4.493061224489796
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 0,
+      "ms": 1734.2533000000003,
+      "audioSeconds": 4.423401360544218,
+      "competingLlmTotalMs": 4061.6420000000007,
+      "competingLlmTokensPerSecond": 13.89227706090541
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 1,
+      "ms": 1669.3641000000007,
+      "audioSeconds": 4.400181405895691,
+      "competingLlmTotalMs": 3732.431199999999,
+      "competingLlmTokensPerSecond": 12.550779498901942
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 2,
+      "ms": 1481.6745999999985,
+      "audioSeconds": 4.391791383219955,
+      "competingLlmTotalMs": 3181.5318000000007,
+      "competingLlmTokensPerSecond": 13.820038670396578
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 0,
+      "ms": 2605.6356000000014,
+      "audioSeconds": 4.446621315192743
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 1,
+      "ms": 2593.016499999998,
+      "audioSeconds": 4.458231292517007
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 2,
+      "ms": 2609.9064,
+      "audioSeconds": 4.551111111111111
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 0,
+      "ms": 3653.1381,
+      "audioSeconds": 4.597551020408163,
+      "competingLlmTotalMs": 2309.7031000000025,
+      "competingLlmTokensPerSecond": 19.23550068218927
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 1,
+      "ms": 3596.1242999999995,
+      "audioSeconds": 4.504671201814059,
+      "competingLlmTotalMs": 2389.999100000001,
+      "competingLlmTokensPerSecond": 19.811216335467634
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 2,
+      "ms": 3874.749299999996,
+      "audioSeconds": 4.388571428571429,
+      "competingLlmTotalMs": 2560.877999999997,
+      "competingLlmTokensPerSecond": 19.687048252553492
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 0,
+      "ms": 2590.4407999999967,
+      "audioSeconds": 4.516281179138322
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 1,
+      "ms": 2636.7122999999992,
+      "audioSeconds": 4.423401360544218
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": false,
+      "trial": 2,
+      "ms": 2614.432099999998,
+      "audioSeconds": 4.374603174603174
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 0,
+      "ms": 3796.745999999999,
+      "audioSeconds": 4.504671201814059,
+      "competingLlmTotalMs": 2470.8989,
+      "competingLlmTokensPerSecond": 19.195571998834914
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 1,
+      "ms": 3701.266199999998,
+      "audioSeconds": 4.493061224489796,
+      "competingLlmTotalMs": 2622.6693000000014,
+      "competingLlmTokensPerSecond": 19.559733862437177
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "0f",
+      "concurrentTextLoad": true,
+      "trial": 2,
+      "ms": 3590.8502999999982,
+      "audioSeconds": 4.35374149659864,
+      "competingLlmTotalMs": 2001.9086000000025,
+      "competingLlmTokensPerSecond": 19.638202298289823
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 0,
+      "ms": 589.0780000000013,
+      "audioSeconds": 4.46984126984127
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 1,
+      "ms": 594.157100000004,
+      "audioSeconds": 4.458231292517007
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": false,
+      "trial": 2,
+      "ms": 601.6817999999985,
+      "audioSeconds": 4.562721088435374
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 0,
+      "ms": 1527.5066000000006,
+      "audioSeconds": 4.516281179138322,
+      "competingLlmTotalMs": 3718.8010000000068,
+      "competingLlmTokensPerSecond": 13.99488336087947
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 1,
+      "ms": 1425.3464999999997,
+      "audioSeconds": 4.41827664399093,
+      "competingLlmTotalMs": 3741.1754000000074,
+      "competingLlmTokensPerSecond": 13.615741976243253
+    },
+    {
+      "kind": "piper-affinity",
+      "mask": "f0",
+      "concurrentTextLoad": true,
+      "trial": 2,
+      "ms": 1332.7688999999955,
+      "audioSeconds": 4.4117913832199545,
+      "competingLlmTotalMs": 3198.6812000000064,
+      "competingLlmTokensPerSecond": 14.068452614094351
+    }
+  ],
+  "testNetwork": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "build": "02706698d5127a45",
+  "phone": "V2550",
+  "uptime": "68113.98 116208.75",
+  "affinity": [
+    {
+      "mask": "f0",
+      "observed": "pid 27671's current affinity mask: f\r\npid 27671's new affinity mask: f0\r\npid 27709's current affinity mask: f\r\npid 27709's new affinity mask: f0\r\npid 27710's current affinity mask: f\r\npid 27710's new affinity mask: f0\r\npid 27711's current affinity mask: f\r\npid 27711's new affinity mask: f0\r\npid 27712's current affinity mask: f\r\npid 27712's new affinity mask: f0\r\npid 27713's current affinity mask: f\r\npid 27713's new affinity mask: f0\r\npid 27715's current affinity mask: f\r\npid 27715's new affinity mask: f0\r\npid 27716's current affinity mask: f\r\npid 27716's new affinity mask: f0\r\npid 27717's current affinity mask: f\r\npid 27717's new affinity mask: f0\r\npid 27718's current affinity mask: f\r\npid 27718's new affinity mask: f0\r\npid 27724's current affinity mask: f\r\npid 27724's new affinity mask: f0\r\npid 27731's current affinity mask: f\r\npid 27731's new affinity mask: f0\r\npid 27734's current affinity mask: f\r\npid 27734's new affinity mask: f0\r\npid 27737's current affinity mask: f\r\npid 27737's new affinity mask: f0\r\npid 27739's current affinity mask: f\r\npid 27739's new affinity mask: f0\r\npid 27741's current affinity mask: f\r\npid 27741's new affinity mask: f0\r\npid 27745's current affinity mask: f\r\npid 27745's new affinity mask: f0\r\npid 27874's current affinity mask: f\r\npid 27874's new affinity mask: f0\r\npid 27875's current affinity mask: f\r\npid 27875's new affinity mask: f0\r\npid 27876's current affinity mask: f\r\npid 27876's new affinity mask: f0\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7"
+    },
+    {
+      "mask": "0f",
+      "observed": "pid 27671's current affinity mask: f0\r\npid 27671's new affinity mask: f\r\npid 27709's current affinity mask: f0\r\npid 27709's new affinity mask: f\r\npid 27710's current affinity mask: f0\r\npid 27710's new affinity mask: f\r\npid 27711's current affinity mask: f0\r\npid 27711's new affinity mask: f\r\npid 27712's current affinity mask: f0\r\npid 27712's new affinity mask: f\r\npid 27713's current affinity mask: f0\r\npid 27713's new affinity mask: f\r\npid 27715's current affinity mask: f0\r\npid 27715's new affinity mask: f\r\npid 27716's current affinity mask: f0\r\npid 27716's new affinity mask: f\r\npid 27717's current affinity mask: f0\r\npid 27717's new affinity mask: f\r\npid 27718's current affinity mask: f0\r\npid 27718's new affinity mask: f\r\npid 27724's current affinity mask: f0\r\npid 27724's new affinity mask: f\r\npid 27731's current affinity mask: f0\r\npid 27731's new affinity mask: f\r\npid 27734's current affinity mask: f0\r\npid 27734's new affinity mask: f\r\npid 27737's current affinity mask: f0\r\npid 27737's new affinity mask: f\r\npid 27739's current affinity mask: f0\r\npid 27739's new affinity mask: f\r\npid 27741's current affinity mask: f0\r\npid 27741's new affinity mask: f\r\npid 27745's current affinity mask: f0\r\npid 27745's new affinity mask: f\r\npid 27874's current affinity mask: f0\r\npid 27874's new affinity mask: f\r\npid 27875's current affinity mask: f0\r\npid 27875's new affinity mask: f\r\npid 27876's current affinity mask: f0\r\npid 27876's new affinity mask: f\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3"
+    },
+    {
+      "mask": "0f",
+      "observed": "pid 27671's current affinity mask: f\r\npid 27671's new affinity mask: f\r\npid 27709's current affinity mask: f\r\npid 27709's new affinity mask: f\r\npid 27710's current affinity mask: f\r\npid 27710's new affinity mask: f\r\npid 27711's current affinity mask: f\r\npid 27711's new affinity mask: f\r\npid 27712's current affinity mask: f\r\npid 27712's new affinity mask: f\r\npid 27713's current affinity mask: f\r\npid 27713's new affinity mask: f\r\npid 27715's current affinity mask: f\r\npid 27715's new affinity mask: f\r\npid 27716's current affinity mask: f\r\npid 27716's new affinity mask: f\r\npid 27717's current affinity mask: f\r\npid 27717's new affinity mask: f\r\npid 27718's current affinity mask: f\r\npid 27718's new affinity mask: f\r\npid 27724's current affinity mask: f\r\npid 27724's new affinity mask: f\r\npid 27731's current affinity mask: f\r\npid 27731's new affinity mask: f\r\npid 27734's current affinity mask: f\r\npid 27734's new affinity mask: f\r\npid 27737's current affinity mask: f\r\npid 27737's new affinity mask: f\r\npid 27739's current affinity mask: f\r\npid 27739's new affinity mask: f\r\npid 27741's current affinity mask: f\r\npid 27741's new affinity mask: f\r\npid 27745's current affinity mask: f\r\npid 27745's new affinity mask: f\r\npid 27874's current affinity mask: f\r\npid 27874's new affinity mask: f\r\npid 27875's current affinity mask: f\r\npid 27875's new affinity mask: f\r\npid 27876's current affinity mask: f\r\npid 27876's new affinity mask: f\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3"
+    },
+    {
+      "mask": "f0",
+      "observed": "pid 27671's current affinity mask: f\r\npid 27671's new affinity mask: f0\r\npid 27709's current affinity mask: f\r\npid 27709's new affinity mask: f0\r\npid 27710's current affinity mask: f\r\npid 27710's new affinity mask: f0\r\npid 27711's current affinity mask: f\r\npid 27711's new affinity mask: f0\r\npid 27712's current affinity mask: f\r\npid 27712's new affinity mask: f0\r\npid 27713's current affinity mask: f\r\npid 27713's new affinity mask: f0\r\npid 27715's current affinity mask: f\r\npid 27715's new affinity mask: f0\r\npid 27716's current affinity mask: f\r\npid 27716's new affinity mask: f0\r\npid 27717's current affinity mask: f\r\npid 27717's new affinity mask: f0\r\npid 27718's current affinity mask: f\r\npid 27718's new affinity mask: f0\r\npid 27724's current affinity mask: f\r\npid 27724's new affinity mask: f0\r\npid 27731's current affinity mask: f\r\npid 27731's new affinity mask: f0\r\npid 27734's current affinity mask: f\r\npid 27734's new affinity mask: f0\r\npid 27737's current affinity mask: f\r\npid 27737's new affinity mask: f0\r\npid 27739's current affinity mask: f\r\npid 27739's new affinity mask: f0\r\npid 27741's current affinity mask: f\r\npid 27741's new affinity mask: f0\r\npid 27745's current affinity mask: f\r\npid 27745's new affinity mask: f0\r\npid 27874's current affinity mask: f\r\npid 27874's new affinity mask: f0\r\npid 27875's current affinity mask: f\r\npid 27875's new affinity mask: f0\r\npid 27876's current affinity mask: f\r\npid 27876's new affinity mask: f0\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7\r\nCpus_allowed_list:\t4-7"
+    }
+  ],
+  "success": true,
+  "restoredTtsAffinity": "pid 27671's current affinity mask: f0\r\npid 27671's new affinity mask: f\r\npid 27709's current affinity mask: f0\r\npid 27709's new affinity mask: f\r\npid 27710's current affinity mask: f0\r\npid 27710's new affinity mask: f\r\npid 27711's current affinity mask: f0\r\npid 27711's new affinity mask: f\r\npid 27712's current affinity mask: f0\r\npid 27712's new affinity mask: f\r\npid 27713's current affinity mask: f0\r\npid 27713's new affinity mask: f\r\npid 27715's current affinity mask: f0\r\npid 27715's new affinity mask: f\r\npid 27716's current affinity mask: f0\r\npid 27716's new affinity mask: f\r\npid 27717's current affinity mask: f0\r\npid 27717's new affinity mask: f\r\npid 27718's current affinity mask: f0\r\npid 27718's new affinity mask: f\r\npid 27724's current affinity mask: f0\r\npid 27724's new affinity mask: f\r\npid 27731's current affinity mask: f0\r\npid 27731's new affinity mask: f\r\npid 27734's current affinity mask: f0\r\npid 27734's new affinity mask: f\r\npid 27737's current affinity mask: f0\r\npid 27737's new affinity mask: f\r\npid 27739's current affinity mask: f0\r\npid 27739's new affinity mask: f\r\npid 27741's current affinity mask: f0\r\npid 27741's new affinity mask: f\r\npid 27745's current affinity mask: f0\r\npid 27745's new affinity mask: f\r\npid 27874's current affinity mask: f0\r\npid 27874's new affinity mask: f\r\npid 27875's current affinity mask: f0\r\npid 27875's new affinity mask: f\r\npid 27876's current affinity mask: f0\r\npid 27876's new affinity mask: f\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3\r\nCpus_allowed_list:\t0-3",
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "finishedAt": "2026-12-13T16:40:04.382Z"
+}

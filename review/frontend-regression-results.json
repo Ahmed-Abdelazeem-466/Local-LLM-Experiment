@@ -1,0 +1,88 @@
+{
+  "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
+  "at": "2026-12-13T16:47:47.002Z",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "short first sentence does not block a later sentence",
+      "passed": true
+    },
+    {
+      "name": "sentence leftovers and short final answer flush",
+      "passed": true
+    },
+    {
+      "name": "length and elapsed-time speech fallbacks",
+      "passed": true
+    },
+    {
+      "name": "decimal punctuation is not a false sentence boundary",
+      "passed": true
+    },
+    {
+      "name": "SSE handles split Unicode, CRLF and trailing event",
+      "passed": true
+    },
+    {
+      "name": "HTTP 503 is surfaced and never creates empty history",
+      "passed": true
+    },
+    {
+      "name": "wrong content type fails visibly",
+      "passed": true
+    },
+    {
+      "name": "newer request owns Stop after earlier request finishes",
+      "passed": true
+    },
+    {
+      "name": "audio stop settles playback exactly once",
+      "passed": true
+    },
+    {
+      "name": "camera preview alone leaves arithmetic on text model",
+      "passed": true
+    },
+    {
+      "name": "explicit image selection survives follow-up",
+      "passed": true
+    },
+    {
+      "name": "context preserves complete pairs and rejects oversized prompts",
+      "passed": true
+    },
+    {
+      "name": "PCM WAV header and resampling are valid",
+      "passed": true
+    },
+    {
+      "name": "no browser recognition or system-TTS remote fallback remains",
+      "passed": true
+    },
+    {
+      "name": "heard marker requires playback and records first human tap only",
+      "passed": true
+    },
+    {
+      "name": "split streamed decimal is not spoken as a complete sentence",
+      "passed": true
+    },
+    {
+      "name": "ASR HTTP failure resets controls and preserves failure evidence",
+      "passed": true
+    },
+    {
+      "name": "Stop during ASR rejects a stale transcript without a model request",
+      "passed": true
+    },
+    {
+      "name": "all literal DOM references exist in the actual HTML",
+      "passed": true
+    },
+    {
+      "name": "timing evidence is saved and restored locally",
+      "passed": true
+    }
+  ]
+}

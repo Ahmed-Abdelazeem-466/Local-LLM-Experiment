@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-13T16:40:04.522Z",
+  "mode": "vision",
+  "scope": "Actual phone inference through USB-forwarded loopback APIs; excludes microphone/VAD and physical speaker-heard latency.",
+  "initialNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "records": [
+    {
+      "kind": "health",
+      "port": 8080,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8081,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8082,
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"engine\":\"piper-vits\"}"
+    },
+    {
+      "kind": "health",
+      "port": 8083,
+      "status": 200,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "kind": "fresh-image",
+      "prompt": "What app name is shown in this image? Answer in one short sentence.",
+      "port": 8081,
+      "firstTextMs": 27778.6947,
+      "serverTimings": {
+        "cache_n": 0,
+        "prompt_n": 158,
+        "prompt_ms": 27711.016,
+        "prompt_per_token_ms": 175.38617721518986,
+        "prompt_per_second": 5.701703611300286,
+        "predicted_n": 5,
+        "predicted_ms": 116.683,
+        "predicted_per_token_ms": 29.17075,
+        "predicted_per_second": 34.28091495762022
+      },
+      "firstSentenceMs": 27895.3737,
+      "firstSentence": "Mamoon AI.",
+      "totalMs": 27895.3797,
+      "reply": " Mamoon AI."
+    },
+    {
+      "kind": "cached-repeat",
+      "prompt": "What app name is shown in this image? Answer in one short sentence.",
+      "port": 8081,
+      "firstTextMs": 62.54559999999765,
+      "serverTimings": {
+        "cache_n": 157,
+        "prompt_n": 1,
+        "prompt_ms": 27.398,
+        "prompt_per_token_ms": 27.398,
+        "prompt_per_second": 36.49901452660778,
+        "predicted_n": 5,
+        "predicted_ms": 109.153,
+        "predicted_per_token_ms": 27.28825,
+        "predicted_per_second": 36.645809093657526
+      },
+      "firstSentenceMs": 172.70639999999912,
+      "firstSentence": "Mamoon AI.",
+      "totalMs": 172.71010000000024,
+      "reply": " Mamoon AI."
+    }
+  ],
+  "testNetwork": {
+    "wifi": "0",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "build": "02706698d5127a45",
+  "phone": "V2550",
+  "uptime": "68189.32 116537.89",
+  "image": {
+    "file": "vision-input.jpg",
+    "bytes": 9589
+  },
+  "success": true,
+  "restoredNetwork": {
+    "wifi": "1",
+    "mobileData": "0",
+    "airplane": "0"
+  },
+  "finishedAt": "2026-12-13T16:40:36.680Z"
+}
