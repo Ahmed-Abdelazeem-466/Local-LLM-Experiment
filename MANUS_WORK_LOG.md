@@ -299,7 +299,7 @@ Ahmed authorized Qwen3-4B, then added Qwen3.5-2B at 22:25. This overrides the ea
 | 96713ad | Added --qwen35 with independent paths and evidence, non-thinking request and no projector. | Syntax check passed; original app untouched. |
 | cac0ea4 | Added LOCAL_MOE_AND_VOICES.md and second candidate pin. | Verified official model cards and documented ARM64 Android engine routes. |
 | 4a3e740 | Added bounded ADB startup retries and preservation of completed replies through telemetry failures; added summarizer. | Successful Qwen3.5 retry; interrupted attempt retained separately. |
-| Final result checkpoint, see Git log | Added QWEN_PHONE_TRIAL.md, updated MODEL_TEST_PLAN.md, raw records, summary, runtime logs, numeric-TTS diagnostic and this entry. | Both complete trials and preservation checks passed. |
+| 3028439 | Added QWEN_PHONE_TRIAL.md, updated MODEL_TEST_PLAN.md, raw records, summary, runtime logs, numeric-TTS diagnostic and this entry. | Both complete trials and preservation checks passed. |
 
 ### Files deployed in this step
 
