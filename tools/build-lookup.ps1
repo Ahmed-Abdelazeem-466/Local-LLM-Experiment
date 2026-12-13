@@ -1,0 +1,3 @@
+param([string]$Sdk="$env:LOCALAPPDATA\Android\Sdk")
+$ErrorActionPreference='Stop';$r=Split-Path $PSScriptRoot -Parent;$s="$r\search-bridge";$b="$s\.build";$lib="$Sdk\platforms\android-35\android.jar"; New-Item -ItemType Directory -Force "$b\classes","$b\dex" | Out-Null
+& javac --release 11 -cp $lib -d "$b\classes" "$s\SearchBridge.java";if($LASTEXITCODE){throw 'javac failed'};& jar cf "$b\in.jar" -C "$b\classes" .;if($LASTEXITCODE){throw 'jar failed'};& "$Sdk\build-tools\35.0.0\d8.bat" --min-api 31 --lib $lib --output "$b\dex" "$b\in.jar";if($LASTEXITCODE){throw 'D8 failed'};& jar cf "$s\lookup.jar" -C "$b\dex" classes.dex;if($LASTEXITCODE){throw 'packaging failed'};Get-FileHash "$s\lookup.jar"

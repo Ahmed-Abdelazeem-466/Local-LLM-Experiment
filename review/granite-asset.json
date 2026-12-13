@@ -1,0 +1,11 @@
+{
+  "repo": "bartowski/granite-3.1-3b-a800m-instruct-GGUF",
+  "revision": "be9a36f042806cb586bc65556c527079782b78e0",
+  "file": "granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+  "bytes": 2016888384,
+  "lfsSha256": "48e0edcd578fd4462f26127f04c651d0e650741110185297741089aea01a82b3",
+  "sha256": "48e0edcd578fd4462f26127f04c651d0e650741110185297741089aea01a82b3",
+  "url": "https://huggingface.co/bartowski/granite-3.1-3b-a800m-instruct-GGUF/resolve/be9a36f042806cb586bc65556c527079782b78e0/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf",
+  "metadataUrl": "https://huggingface.co/api/models/bartowski/granite-3.1-3b-a800m-instruct-GGUF/revision/main",
+  "fileMetadataUrl": "https://huggingface.co/api/models/bartowski/granite-3.1-3b-a800m-instruct-GGUF/tree/main?recursive=true"
+}

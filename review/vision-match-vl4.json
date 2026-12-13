@@ -1,0 +1,126 @@
+{
+  "started": "2026-12-13T21:42:46.929Z",
+  "model": "Qwen3-VL-4B",
+  "paths": [
+    "/data/local/tmp/v70ai/models/qwen3vl-4b.gguf",
+    "/data/local/tmp/v70ai/models/mmproj.gguf"
+  ],
+  "cpu": "4 big cores, CPU only; 2K, one slot, image budget 64",
+  "rows": [
+    {
+      "name": "news",
+      "phase": "first image request",
+      "file": "llama.cpp/tools/mtmd/test-1.jpeg",
+      "sha256": "2dff664c0c8aaea18aff8cbe7e868845b775e90cdd7a0bac98df709b131deaa3",
+      "prompt": "Read only the largest headline on this newspaper, word for word.",
+      "expected": "MEN WALK ON MOON",
+      "reply": "MEN WALK ON MOON",
+      "firstTextMs": 22462.2888,
+      "totalMs": 23677.774199999996,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 77,
+        "prompt_ms": 22386.709,
+        "prompt_per_token_ms": 290.7364805194805,
+        "prompt_per_second": 3.439540845418592,
+        "predicted_n": 8,
+        "predicted_ms": 1215.053,
+        "predicted_per_token_ms": 173.579,
+        "predicted_per_second": 5.761065566687214
+      },
+      "memory": "VmHWM:\t 4839876 kB\r\nVmRSS:\t 4282640 kB\r\nVmSwap:\t   33432 kB\r\nMemAvailable:    3312172 kB"
+    },
+    {
+      "name": "news",
+      "phase": "identical repeat",
+      "file": "llama.cpp/tools/mtmd/test-1.jpeg",
+      "sha256": "2dff664c0c8aaea18aff8cbe7e868845b775e90cdd7a0bac98df709b131deaa3",
+      "prompt": "Read only the largest headline on this newspaper, word for word.",
+      "expected": "MEN WALK ON MOON",
+      "reply": "MEN WALK ON MOON",
+      "firstTextMs": 226.97560000000522,
+      "totalMs": 1399.4979999999996,
+      "timings": {
+        "cache_n": 76,
+        "prompt_n": 1,
+        "prompt_ms": 169.687,
+        "prompt_per_token_ms": 169.687,
+        "prompt_per_second": 5.893203368555045,
+        "predicted_n": 8,
+        "predicted_ms": 1172.346,
+        "predicted_per_token_ms": 167.478,
+        "predicted_per_second": 5.970933495742725
+      },
+      "memory": "VmHWM:\t 4839876 kB\r\nVmRSS:\t 4283720 kB\r\nVmSwap:\t   33420 kB\r\nMemAvailable:    3306968 kB"
+    },
+    {
+      "name": "landscape",
+      "phase": "first image request",
+      "file": "llama.cpp/ui/apps/chat/tests/stories/fixtures/assets/1.jpg",
+      "sha256": "ddbdb9cdb5f109c567d2aafd076288cd57187e7a97d94898c72591dbfe28235c",
+      "prompt": "What runs between the steep mountains at the bottom of the valley? Answer in a few words.",
+      "expected": "water: river, lake or fjord",
+      "reply": " River",
+      "firstTextMs": 22116.720499999996,
+      "totalMs": 22282.980899999995,
+      "timings": {
+        "cache_n": 4,
+        "prompt_n": 79,
+        "prompt_ms": 22055.291,
+        "prompt_per_token_ms": 279.1808987341772,
+        "prompt_per_second": 3.5819069446873315,
+        "predicted_n": 2,
+        "predicted_ms": 166.687,
+        "predicted_per_token_ms": 166.687,
+        "predicted_per_second": 5.999268089293106
+      },
+      "memory": "VmHWM:\t 4839876 kB\r\nVmRSS:\t 4053236 kB\r\nVmSwap:\t  276756 kB\r\nMemAvailable:    3578424 kB"
+    },
+    {
+      "name": "landscape",
+      "phase": "identical repeat",
+      "file": "llama.cpp/ui/apps/chat/tests/stories/fixtures/assets/1.jpg",
+      "sha256": "ddbdb9cdb5f109c567d2aafd076288cd57187e7a97d94898c72591dbfe28235c",
+      "prompt": "What runs between the steep mountains at the bottom of the valley? Answer in a few words.",
+      "expected": "water: river, lake or fjord",
+      "reply": " River",
+      "firstTextMs": 211.21659999999974,
+      "totalMs": 378.30860000000393,
+      "timings": {
+        "cache_n": 82,
+        "prompt_n": 1,
+        "prompt_ms": 166.77,
+        "prompt_per_token_ms": 166.77,
+        "prompt_per_second": 5.996282304970918,
+        "predicted_n": 2,
+        "predicted_ms": 166.605,
+        "predicted_per_token_ms": 166.605,
+        "predicted_per_second": 6.0022208217040305
+      },
+      "memory": "VmHWM:\t 4839876 kB\r\nVmRSS:\t 4056104 kB\r\nVmSwap:\t  276756 kB\r\nMemAvailable:    3576484 kB"
+    }
+  ],
+  "initialNetwork": {
+    "wifi_on": "1",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "phoneHashes": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a  /data/local/tmp/v70ai/models/qwen3vl-4b.gguf\r\n30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d  /data/local/tmp/v70ai/models/mmproj.gguf",
+  "testNetwork": {
+    "wifi_on": "0",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "loadMs": 10222.972800000001,
+  "command": "setsid taskset f0 /data/local/tmp/v70ai/llama-server --offline -m /data/local/tmp/v70ai/models/qwen3vl-4b.gguf --mmproj /data/local/tmp/v70ai/models/mmproj.gguf --host 127.0.0.1 --port 8085 -np 1 -t 4 -tb 4 --cpu-range 4-7 --cpu-strict 1 --cpu-range-batch 4-7 --cpu-strict-batch 1 -ngl 0 --no-mmproj-offload -c 2048 --flash-attn on --image-min-tokens 64 --image-max-tokens 64 --reasoning off",
+  "pid": 13667,
+  "ok": true,
+  "candidateStopped": true,
+  "logTail": "0.33.873.935 I slot      release: id  0 | task 0 | stop processing: n_tokens = 84, truncated = 0\r\n0.34.164.751 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.917\r\n0.34.164.843 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0\r\n0.34.164.858 W slot   operator(): id  0 | task 10 | need to evaluate at least 1 token for each active slot (n_past = 77, task.n_tokens() = 77)\r\n0.34.164.859 W slot   operator(): id  0 | task 10 | n_past was set to 76\r\n0.35.506.966 I slot print_timing: id  0 | task 10 | prompt eval time =     169.69 ms /     1 tokens (  169.69 ms per token,     5.89 tokens per second)\r\n0.35.507.022 I slot print_timing: id  0 | task 10 |        eval time =    1172.35 ms /     8 tokens (  167.48 ms per token,     5.97 tokens per second)\r\n0.35.507.045 I slot print_timing: id  0 | task 10 |       total time =    1342.03 ms /     9 tokens\r\n0.35.507.062 I slot print_timing: id  0 | task 10 |    graphs reused =         15\r\n0.35.507.077 I slot print_timing: id  0 | task 10 |   graph reallocs =          0    /     0        (same size) / (changed size)\r\n0.35.507.934 I slot      release: id  0 | task 10 | stop processing: n_tokens = 84, truncated = 0\r\n0.35.781.625 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 84, t_last = 35199125589\r\n0.35.794.684 I slot launch_slot_: id  0 | task 19 | processing task, is_child = 0\r\n0.58.016.803 I slot print_timing: id  0 | task 19 | prompt eval time =   22055.29 ms /    79 tokens (  279.18 ms per token,     3.58 tokens per second)\r\n0.58.016.861 I slot print_timing: id  0 | task 19 |        eval time =     166.69 ms /     2 tokens (  166.69 ms per token,     6.00 tokens per second)\r\n0.58.016.881 I slot print_timing: id  0 | task 19 |       total time =   22221.98 ms /    81 tokens\r\n0.58.016.898 I slot print_timing: id  0 | task 19 |    graphs reused =         15\r\n0.58.016.933 I slot print_timing: id  0 | task 19 |   graph reallocs =          0    /     0        (same size) / (changed size)\r\n0.58.017.584 I slot      release: id  0 | task 19 | stop processing: n_tokens = 84, truncated = 0\r\n0.58.247.191 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.988\r\n0.58.247.326 I slot launch_slot_: id  0 | task 22 | processing task, is_child = 0\r\n0.58.247.348 W slot   operator(): id  0 | task 22 | need to evaluate at least 1 token for each active slot (n_past = 83, task.n_tokens() = 83)\r\n0.58.247.350 W slot   operator(): id  0 | task 22 | n_past was set to 82\r\n0.58.580.815 I slot print_timing: id  0 | task 22 | prompt eval time =     166.77 ms /     1 tokens (  166.77 ms per token,     6.00 tokens per second)\r\n0.58.580.873 I slot print_timing: id  0 | task 22 |        eval time =     166.60 ms /     2 tokens (  166.60 ms per token,     6.00 tokens per second)\r\n0.58.580.895 I slot print_timing: id  0 | task 22 |       total time =     333.38 ms /     3 tokens\r\n0.58.580.915 I slot print_timing: id  0 | task 22 |    graphs reused =         17\r\n0.58.580.932 I slot print_timing: id  0 | task 22 |   graph reallocs =          0    /     0        (same size) / (changed size)\r\n0.58.581.224 I slot      release: id  0 | task 22 | stop processing: n_tokens = 84, truncated = 0\r\n0.58.816.657 I srv    operator(): operator(): cleaning up before exit...",
+  "restored": {
+    "wifi_on": "1",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "finished": "2026-12-13T21:43:57.370Z"
+}

@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T20:21:40.476Z",
-  "passed": 35,
-  "total": 35,
+  "at": "2026-12-13T21:49:54.273Z",
+  "passed": 37,
+  "total": 37,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -101,7 +101,7 @@
       "passed": true
     },
     {
-      "name": "voice view contains explicit image and fresh-camera actions",
+      "name": "voice image sheet contains explicit image, fresh-camera and return-to-text actions",
       "passed": true
     },
     {
@@ -142,6 +142,14 @@
     },
     {
       "name": "clearing the transcript preserves the camera and empty-state shell",
+      "passed": true
+    },
+    {
+      "name": "both Qwen model IDs are sent to the real router contract",
+      "passed": true
+    },
+    {
+      "name": "numeric Piper speech is words and streaming arithmetic waits for the operand",
       "passed": true
     }
   ]

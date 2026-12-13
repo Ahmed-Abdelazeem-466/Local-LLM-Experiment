@@ -19,7 +19,6 @@ ITEMS = (
     ("piper_lessac", "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2", "piper-lessac.tar.bz2", True),
     ("smolvlm_mmproj", "https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf", "mmproj-smolvlm2-500m-q8_0.gguf", False),
     ("smolvlm", "https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF/resolve/main/SmolVLM2-500M-Video-Instruct-Q8_0.gguf", "smolvlm2-500m-q8_0.gguf", False),
-    ("lfm2", "https://huggingface.co/LiquidAI/LFM2-1.2B-GGUF/resolve/main/LFM2-1.2B-Q4_K_M.gguf", "lfm2-1.2b-q4_k_m.gguf", False),
 )
 
 

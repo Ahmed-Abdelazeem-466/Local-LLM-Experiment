@@ -1,0 +1,122 @@
+{
+  "started": "2026-12-13T21:41:42.546Z",
+  "model": "SmolVLM2-500M",
+  "paths": [
+    "/data/local/tmp/v70ai/models/smolvlm2-500m.gguf",
+    "/data/local/tmp/v70ai/models/mmproj-smolvlm2-500m.gguf"
+  ],
+  "cpu": "4 big cores, CPU only; 2K, one slot, image budget 64",
+  "rows": [
+    {
+      "name": "news",
+      "phase": "first image request",
+      "file": "llama.cpp/tools/mtmd/test-1.jpeg",
+      "sha256": "2dff664c0c8aaea18aff8cbe7e868845b775e90cdd7a0bac98df709b131deaa3",
+      "prompt": "Read only the largest headline on this newspaper, word for word.",
+      "expected": "MEN WALK ON MOON",
+      "reply": " MEN WALK ON MOON ASTRONAUTS LAND ON PLAN; COLLECT ROCKS, PLANT FLAG. Voice",
+      "firstTextMs": 27063.798799999997,
+      "totalMs": 28121.639799999997,
+      "timings": {
+        "cache_n": 6,
+        "prompt_n": 150,
+        "prompt_ms": 26768.548,
+        "prompt_per_token_ms": 178.45698666666667,
+        "prompt_per_second": 5.603591199642207,
+        "predicted_n": 32,
+        "predicted_ms": 1059.653,
+        "predicted_per_token_ms": 34.18235483870968,
+        "predicted_per_second": 29.25485984562871
+      },
+      "memory": "VmHWM:\t  982076 kB\r\nVmRSS:\t  553900 kB\r\nVmSwap:\t   96596 kB\r\nMemAvailable:    5477584 kB"
+    },
+    {
+      "name": "news",
+      "phase": "identical repeat",
+      "file": "llama.cpp/tools/mtmd/test-1.jpeg",
+      "sha256": "2dff664c0c8aaea18aff8cbe7e868845b775e90cdd7a0bac98df709b131deaa3",
+      "prompt": "Read only the largest headline on this newspaper, word for word.",
+      "expected": "MEN WALK ON MOON",
+      "reply": " MEN WALK ON MOON ASTRONAUTS LAND ON PLAN; COLLECT ROCKS, PLANT FLAG. Voice",
+      "firstTextMs": 81.7809999999954,
+      "totalMs": 935.5352999999959,
+      "timings": {
+        "cache_n": 155,
+        "prompt_n": 1,
+        "prompt_ms": 39.405,
+        "prompt_per_token_ms": 39.405,
+        "prompt_per_second": 25.37749016622256,
+        "predicted_n": 32,
+        "predicted_ms": 853.942,
+        "predicted_per_token_ms": 27.54651612903226,
+        "predicted_per_second": 36.3022312990812
+      },
+      "memory": "VmHWM:\t  982076 kB\r\nVmRSS:\t  562188 kB\r\nVmSwap:\t   96488 kB\r\nMemAvailable:    5490368 kB"
+    },
+    {
+      "name": "landscape",
+      "phase": "first image request",
+      "file": "llama.cpp/ui/apps/chat/tests/stories/fixtures/assets/1.jpg",
+      "sha256": "ddbdb9cdb5f109c567d2aafd076288cd57187e7a97d94898c72591dbfe28235c",
+      "prompt": "What runs between the steep mountains at the bottom of the valley? Answer in a few words.",
+      "expected": "water: river, lake or fjord",
+      "reply": " River.",
+      "firstTextMs": 23848.111999999994,
+      "totalMs": 23902.873,
+      "timings": {
+        "cache_n": 6,
+        "prompt_n": 156,
+        "prompt_ms": 23769.258,
+        "prompt_per_token_ms": 152.36703846153847,
+        "prompt_per_second": 6.56309927722607,
+        "predicted_n": 3,
+        "predicted_ms": 53.877,
+        "predicted_per_token_ms": 26.9385,
+        "predicted_per_second": 37.121591773855265
+      },
+      "memory": "VmHWM:\t  982076 kB\r\nVmRSS:\t  563012 kB\r\nVmSwap:\t   95284 kB\r\nMemAvailable:    5530788 kB"
+    },
+    {
+      "name": "landscape",
+      "phase": "identical repeat",
+      "file": "llama.cpp/ui/apps/chat/tests/stories/fixtures/assets/1.jpg",
+      "sha256": "ddbdb9cdb5f109c567d2aafd076288cd57187e7a97d94898c72591dbfe28235c",
+      "prompt": "What runs between the steep mountains at the bottom of the valley? Answer in a few words.",
+      "expected": "water: river, lake or fjord",
+      "reply": " River.",
+      "firstTextMs": 89.2783999999956,
+      "totalMs": 162.9409999999989,
+      "timings": {
+        "cache_n": 161,
+        "prompt_n": 1,
+        "prompt_ms": 26.711,
+        "prompt_per_token_ms": 26.711,
+        "prompt_per_second": 37.43775972445809,
+        "predicted_n": 3,
+        "predicted_ms": 71.807,
+        "predicted_per_token_ms": 35.9035,
+        "predicted_per_second": 27.8524377846171
+      },
+      "memory": "VmHWM:\t  982076 kB\r\nVmRSS:\t  568976 kB\r\nVmSwap:\t   95248 kB\r\nMemAvailable:    5538668 kB"
+    }
+  ],
+  "initialNetwork": {
+    "wifi_on": "1",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "phoneHashes": "6f67b8036b2469fcd71728702720c6b51aebd759b78137a8120733b4d66438bc  /data/local/tmp/v70ai/models/smolvlm2-500m.gguf\r\n921dc7e259f308e5b027111fa185efcbf33db13f6e35749ddf7f5cdb60ef520b  /data/local/tmp/v70ai/models/mmproj-smolvlm2-500m.gguf",
+  "testNetwork": {
+    "wifi_on": "0",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "pid": 7202,
+  "ok": true,
+  "restored": {
+    "wifi_on": "1",
+    "mobile_data": "0",
+    "airplane_mode_on": "0"
+  },
+  "finished": "2026-12-13T21:42:46.781Z"
+}
