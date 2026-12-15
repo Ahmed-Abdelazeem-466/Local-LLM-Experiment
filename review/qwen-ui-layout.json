@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T18:55:28.938Z",
+  "at": "2026-12-15T19:11:30.475Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -7,10 +7,1344 @@
     "mobileData": "0",
     "airplane": "0"
   },
-  "cases": [],
+  "cases": [
+    {
+      "sizeName": "actual",
+      "state": "chat",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 574,
+        "scrollHeight": 574,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 631.5385131835938,
+        "right": 387.69232177734375,
+        "bottom": 711.3846664428711,
+        "width": 387.69232177734375,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "actual",
+      "state": "chat-long",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 574,
+        "scrollHeight": 2797,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 631.5385131835938,
+        "right": 387.69232177734375,
+        "bottom": 711.3846664428711,
+        "width": 387.69232177734375,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "actual",
+      "state": "chat-image",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 488,
+        "scrollHeight": 488,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 545.6923217773438,
+        "right": 387.69232177734375,
+        "bottom": 711.3846282958984,
+        "width": 387.69232177734375,
+        "height": 165.6923065185547
+      }
+    },
+    {
+      "sizeName": "actual",
+      "state": "voice",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 512,
+        "scrollHeight": 512,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 606.5385131835938,
+        "right": 387.69232177734375,
+        "bottom": 711.3846740722656,
+        "width": 387.69232177734375,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "actual",
+      "state": "voice-long",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 494,
+        "scrollHeight": 4104,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 606.5385131835938,
+        "right": 387.69232177734375,
+        "bottom": 711.3846740722656,
+        "width": 387.69232177734375,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "actual",
+      "state": "voice-image",
+      "viewport": {
+        "width": 387.69232177734375,
+        "height": 711.3846435546875
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 512,
+        "scrollHeight": 512,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 606.5385131835938,
+        "right": 387.69232177734375,
+        "bottom": 711.3846740722656,
+        "width": 387.69232177734375,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "chat",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 502,
+        "scrollHeight": 502,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 560.1538696289062,
+        "right": 320,
+        "bottom": 640.0000228881836,
+        "width": 320,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "chat-long",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 502,
+        "scrollHeight": 3339,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 560.1538696289062,
+        "right": 320,
+        "bottom": 640.0000228881836,
+        "width": 320,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "chat-image",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 416,
+        "scrollHeight": 416,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 474.3077087402344,
+        "right": 320,
+        "bottom": 640.0000152587891,
+        "width": 320,
+        "height": 165.6923065185547
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "voice",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 422,
+        "scrollHeight": 422,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 517.1538696289062,
+        "right": 320,
+        "bottom": 640.0000305175781,
+        "width": 320,
+        "height": 122.84616088867188
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "voice-long",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 386,
+        "scrollHeight": 4748,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 517.1538696289062,
+        "right": 320,
+        "bottom": 640.0000305175781,
+        "width": 320,
+        "height": 122.84616088867188
+      }
+    },
+    {
+      "sizeName": "small",
+      "state": "voice-image",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 422,
+        "scrollHeight": 422,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 517.1538696289062,
+        "right": 320,
+        "bottom": 640.0000305175781,
+        "width": 320,
+        "height": 122.84616088867188
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "chat",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 602,
+        "scrollHeight": 602,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 660.1538696289062,
+        "right": 360,
+        "bottom": 740.0000228881836,
+        "width": 360,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "chat-long",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 602,
+        "scrollHeight": 2840,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 660.1538696289062,
+        "right": 360,
+        "bottom": 740.0000228881836,
+        "width": 360,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "chat-image",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 516,
+        "scrollHeight": 516,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 574.3077392578125,
+        "right": 360,
+        "bottom": 740.0000457763672,
+        "width": 360,
+        "height": 165.6923065185547
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "voice",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 540,
+        "scrollHeight": 540,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 635.1538696289062,
+        "right": 360,
+        "bottom": 740.0000305175781,
+        "width": 360,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "voice-long",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 504,
+        "scrollHeight": 4123,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 635.1538696289062,
+        "right": 360,
+        "bottom": 740.0000305175781,
+        "width": 360,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "narrow",
+      "state": "voice-image",
+      "viewport": {
+        "width": 360,
+        "height": 740
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 540,
+        "scrollHeight": 540,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 635.1538696289062,
+        "right": 360,
+        "bottom": 740.0000305175781,
+        "width": 360,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "chat",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 754,
+        "scrollHeight": 754,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 812.1538696289062,
+        "right": 412.0000305175781,
+        "bottom": 892.0000228881836,
+        "width": 412.0000305175781,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "chat-long",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 754,
+        "scrollHeight": 2797,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 812.1538696289062,
+        "right": 412.0000305175781,
+        "bottom": 892.0000228881836,
+        "width": 412.0000305175781,
+        "height": 79.84615325927734
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "chat-image",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 690,
+        "scrollHeight": 690,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 748.3077392578125,
+        "right": 412.0000305175781,
+        "bottom": 892.0000457763672,
+        "width": 412.0000305175781,
+        "height": 143.6923065185547
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "voice",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 692,
+        "scrollHeight": 692,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 787.1538696289062,
+        "right": 412.0000305175781,
+        "bottom": 892.0000305175781,
+        "width": 412.0000305175781,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "voice-long",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 674,
+        "scrollHeight": 3529,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 787.1538696289062,
+        "right": 412.0000305175781,
+        "bottom": 892.0000305175781,
+        "width": 412.0000305175781,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "tall",
+      "state": "voice-image",
+      "viewport": {
+        "width": 412,
+        "height": 892
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 692,
+        "scrollHeight": 692,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 787.1538696289062,
+        "right": 412.0000305175781,
+        "bottom": 892.0000305175781,
+        "width": 412.0000305175781,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "chat",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 243,
+        "scrollHeight": 243,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 295.15386962890625,
+        "right": 320,
+        "bottom": 360.0000228881836,
+        "width": 320,
+        "height": 64.84615325927734
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "chat-long",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 243,
+        "scrollHeight": 3339,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 295.15386962890625,
+        "right": 320,
+        "bottom": 360.0000228881836,
+        "width": 320,
+        "height": 64.84615325927734
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "chat-image",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 157,
+        "scrollHeight": 226,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 209.3076934814453,
+        "right": 320,
+        "bottom": 360,
+        "width": 320,
+        "height": 150.6923065185547
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "voice",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 208,
+        "scrollHeight": 343,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 320,
+        "bottom": 360.0000228881836,
+        "width": 320,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "voice-long",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 172,
+        "scrollHeight": 4689,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 320,
+        "bottom": 360.0000228881836,
+        "width": 320,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "short-keyboard-like",
+      "state": "voice-image",
+      "viewport": {
+        "width": 320,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 208,
+        "scrollHeight": 362,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 320,
+        "bottom": 360.0000228881836,
+        "width": 320,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "chat",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 225,
+        "scrollHeight": 225,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 277.15386962890625,
+        "right": 640,
+        "bottom": 360.0000228881836,
+        "width": 640,
+        "height": 82.84615325927734
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "chat-long",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 225,
+        "scrollHeight": 1739,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 277.15386962890625,
+        "right": 640,
+        "bottom": 360.0000228881836,
+        "width": 640,
+        "height": 82.84615325927734
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "chat-image",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 161,
+        "scrollHeight": 176,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 213.3076934814453,
+        "right": 640,
+        "bottom": 360,
+        "width": 640,
+        "height": 146.6923065185547
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "voice",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 208,
+        "scrollHeight": 321,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 640,
+        "bottom": 360.0000228881836,
+        "width": 640,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "voice-long",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 190,
+        "scrollHeight": 4671,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 640,
+        "bottom": 360.0000228881836,
+        "width": 640,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "landscape",
+      "state": "voice-image",
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 208,
+        "scrollHeight": 321,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 287.15386962890625,
+        "right": 640,
+        "bottom": 360.0000228881836,
+        "width": 640,
+        "height": 72.84615325927734
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "chat",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 878,
+        "scrollHeight": 878,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 936.1538696289062,
+        "right": 768,
+        "bottom": 1024.0000305175781,
+        "width": 768,
+        "height": 87.84616088867188
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "chat-long",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 5,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 878,
+        "scrollHeight": 1714,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 936.1538696289062,
+        "right": 768,
+        "bottom": 1024.0000305175781,
+        "width": 768,
+        "height": 87.84616088867188
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "chat-image",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 7,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 814,
+        "scrollHeight": 814,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 872.3077392578125,
+        "right": 768,
+        "bottom": 1024.0000457763672,
+        "width": 768,
+        "height": 151.6923065185547
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "voice",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 824,
+        "scrollHeight": 824,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 919.1538696289062,
+        "right": 768,
+        "bottom": 1024.0000305175781,
+        "width": 768,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "voice-long",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 824,
+        "scrollHeight": 3866,
+        "scrollable": true
+      },
+      "footer": {
+        "left": 0,
+        "top": 919.1538696289062,
+        "right": 768,
+        "bottom": 1024.0000305175781,
+        "width": 768,
+        "height": 104.84616088867188
+      }
+    },
+    {
+      "sizeName": "tablet",
+      "state": "voice-image",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "failures": [],
+      "visibleControls": 6,
+      "minTarget": {
+        "width": 44,
+        "height": 44
+      },
+      "conversation": {
+        "clientHeight": 824,
+        "scrollHeight": 824,
+        "scrollable": false
+      },
+      "footer": {
+        "left": 0,
+        "top": 919.1538696289062,
+        "right": 768,
+        "bottom": 1024.0000305175781,
+        "width": 768,
+        "height": 104.84616088867188
+      }
+    }
+  ],
   "events": [],
-  "error": "Error: Active user turn; not reloading\n    at file:///D:/Local%20LLM/tools/qwen-ui-layout.mjs:27:228",
-  "success": false,
+  "original": {
+    "width": 387,
+    "height": 711,
+    "dpr": 3.25,
+    "build": "qwen-local-v7",
+    "state": {
+      "requestId": 0,
+      "ttsPlaying": false,
+      "isRecording": false,
+      "visualArmed": false,
+      "model": "qwen35",
+      "lookupMode": "off"
+    },
+    "css": "rgba(0, 0, 0, 0)"
+  },
+  "screenCapability": {
+    "displayMedia": "undefined",
+    "secureContext": true,
+    "screenHelper": "function"
+  },
+  "inferenceRecordsBefore": 39,
+  "dialogChecks": [
+    {
+      "viewport": "actual",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "small",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "tall",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "short-keyboard-like",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "landscape",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    },
+    {
+      "viewport": "tablet",
+      "results": [
+        {
+          "id": "toolSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        },
+        {
+          "id": "modelSheet",
+          "fits": true,
+          "closed": true,
+          "focusReturned": true
+        }
+      ]
+    }
+  ],
+  "menu": {
+    "left": 19,
+    "right": 304,
+    "viewport": 320,
+    "buttons": [
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      },
+      {
+        "width": 267.15386962890625,
+        "height": 44
+      }
+    ]
+  },
+  "pickerSwitches": true,
+  "voiceControls": {
+    "dock": [
+      "voiceCameraBtn",
+      "voiceScreenBtn",
+      "voiceOrb",
+      "endSessionBtn"
+    ],
+    "image": true,
+    "timing": true
+  },
+  "localApk": {
+    "status": 200,
+    "bytes": 20890,
+    "sha256": "89d7ace7c9eac474d6c1e881fff596530186d265d2827a4630c2517b1bfde30b"
+  },
+  "inferenceRecordsAfter": 39,
+  "noInferenceAdded": true,
+  "passed": 42,
+  "total": 42,
+  "dialogsPassed": 14,
+  "storageUnchanged": true,
+  "success": true,
+  "pageRestored": true,
   "finalNetwork": {
     "wifi": "1",
     "mobileData": "0",

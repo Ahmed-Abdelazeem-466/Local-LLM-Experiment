@@ -464,6 +464,12 @@ At Ahmed's request, Qwen3-VL-4B was removed: `chooseVision4B` button in `webui/i
 
 Note: after a long idle period the phone's old service PIDs had been reused by an unrelated app; the launcher refused to kill them (correct). Only the stale PID files were removed before restarting.
 
+## Qwen3-VL-4B as the automatic vision model â€” 15 December 2026
+
+Ahmed reversed the previous removal: **SmolVLM2 removed, Qwen3-VL-4B is the only vision model and is not shown in the picker.** Changes: `vision-models.ini` (single `[qwen3vl4b]`, lazy, `sleep-idle-seconds = 180`), `webui/index.html` (no vision picker button; file input accepts video), `webui/app.js` (build `qwen-local-v7`; a selected photo is armed for the next question and consumed once sent; video file â†’ middle frame), `screen-companion/Main.java` (always `qwen3vl4b`). Weights re-pushed and SHA-256 verified (`66358cb1â€¦0a0a`, `30ba2c7dâ€¦d06d`); SmolVLM2 weights deleted from the phone. Deployed build **`4a68f8eab3baa360`**; frontend regressions **42/42**.
+
+Bug fixed: after a photo was sent, the image stayed armed, so every later typed or spoken message was re-sent with the same photo (the DevFest answer repeated for "You are stupid"). The photo is now sent once; later messages go to the text model, and "Ask about image" re-asks about it.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

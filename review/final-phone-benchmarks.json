@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T18:53:00.385Z",
-  "build": "0d52aab243b3a031",
+  "at": "2026-12-15T19:07:56.933Z",
+  "build": "4a68f8eab3baa360",
   "initialNetwork": {
     "wifi": "1",
     "mobileData": "0",
@@ -8,7 +8,7 @@
   },
   "companionApk": {
     "installed": true,
-    "apkPathOnDevice": "package:/data/app/~~EdY2ZuAsrmBGuy-EmK1txQ==/local.ahmed.screen-7UvelAdQJXhmCTZu59AQWw==/base.apk",
+    "apkPathOnDevice": "package:/data/app/~~_nzDcaGXGZEcw5l0-8lIdA==/local.ahmed.screen-ap67ivypt2lIKS5t7-TjRA==/base.apk",
     "mediaProjectionDeclared": true
   },
   "ttsBenchmark": [
@@ -16,66 +16,66 @@
       "label": "Piper Lessac (warm)",
       "voice": "piper:0",
       "activeEngine": "piper-vits",
-      "latencyMs": 512.3,
-      "audioDurationSec": 5.056,
-      "rtf": 0.101,
-      "fasterThanRealtimeX": 9.9,
+      "latencyMs": 584.6,
+      "audioDurationSec": 4.955,
+      "rtf": 0.118,
+      "fasterThanRealtimeX": 8.47,
       "sampleRate": 22050,
-      "wavBytes": 223012,
+      "wavBytes": 218568,
       "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
-      "memAvailableKiB": 3586724
+      "memAvailableKiB": 4118504
     },
     {
       "label": "Kokoro-82M FP32 Bella US-F (cold model swap + synth)",
       "voice": "kokoro:1",
       "activeEngine": "kokoro-fp32",
-      "latencyMs": 8341,
+      "latencyMs": 11456.7,
       "audioDurationSec": 5.9,
-      "rtf": 1.414,
-      "fasterThanRealtimeX": 0.71,
+      "rtf": 1.942,
+      "fasterThanRealtimeX": 0.51,
       "sampleRate": 24000,
-      "wavBytes": 283258,
+      "wavBytes": 283240,
       "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
-      "memAvailableKiB": 3384072
+      "memAvailableKiB": 4059484
     },
     {
       "label": "Kokoro-82M FP32 Bella US-F (warm synth)",
       "voice": "kokoro:1",
       "activeEngine": "kokoro-fp32",
-      "latencyMs": 4894.1,
-      "audioDurationSec": 5.9,
-      "rtf": 0.83,
-      "fasterThanRealtimeX": 1.2,
+      "latencyMs": 5465,
+      "audioDurationSec": 5.901,
+      "rtf": 0.926,
+      "fasterThanRealtimeX": 1.08,
       "sampleRate": 24000,
-      "wavBytes": 283226,
+      "wavBytes": 283276,
       "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
-      "memAvailableKiB": 3283780
+      "memAvailableKiB": 4000524
     },
     {
       "label": "Kokoro-82M FP32 Michael US-M (warm speaker switch)",
       "voice": "kokoro:6",
       "activeEngine": "kokoro-fp32",
-      "latencyMs": 5287.7,
+      "latencyMs": 7502,
       "audioDurationSec": 6.563,
-      "rtf": 0.806,
-      "fasterThanRealtimeX": 1.24,
+      "rtf": 1.143,
+      "fasterThanRealtimeX": 0.87,
       "sampleRate": 24000,
       "wavBytes": 315078,
       "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
-      "memAvailableKiB": 3359676
+      "memAvailableKiB": 3957540
     },
     {
       "label": "Piper Lessac (swap back & free Kokoro RAM)",
       "voice": "piper:0",
       "activeEngine": "piper-vits",
-      "latencyMs": 2597.6,
-      "audioDurationSec": 5.028,
-      "rtf": 0.517,
-      "fasterThanRealtimeX": 1.93,
+      "latencyMs": 3280.1,
+      "audioDurationSec": 4.84,
+      "rtf": 0.678,
+      "fasterThanRealtimeX": 1.47,
       "sampleRate": 22050,
-      "wavBytes": 221778,
+      "wavBytes": 213468,
       "normalizedText": "first test: Qwen two B and four B run one hundred percent offline on four big CPU cores.",
-      "memAvailableKiB": 3840120
+      "memAvailableKiB": 4426180
     }
   ],
   "textRouterSwitching": [
@@ -85,9 +85,9 @@
         "qwen35"
       ],
       "reply": "The three primary colors of light are red, green, and blue.",
-      "firstTextMs": 644.8,
-      "totalMs": 1919.8,
-      "memAvailableKiB": 3814112
+      "firstTextMs": 871.3,
+      "totalMs": 2439.5,
+      "memAvailableKiB": 4415912
     },
     {
       "model": "granite",
@@ -95,9 +95,9 @@
         "granite"
       ],
       "reply": "The three primary colors of light are red, green, and blue.",
-      "firstTextMs": 7341.7,
-      "totalMs": 7900,
-      "memAvailableKiB": 3695788
+      "firstTextMs": 8257.5,
+      "totalMs": 8867.4,
+      "memAvailableKiB": 3927412
     },
     {
       "model": "qwen4",
@@ -105,9 +105,9 @@
         "qwen4"
       ],
       "reply": "The three primary colors of light are red, green, and blue.",
-      "firstTextMs": 11749.5,
-      "totalMs": 14757.2,
-      "memAvailableKiB": 3446948
+      "firstTextMs": 11617.7,
+      "totalMs": 14334.5,
+      "memAvailableKiB": 3797524
     },
     {
       "model": "qwen35",
@@ -115,20 +115,19 @@
         "qwen35"
       ],
       "reply": "The three primary colors of light are red, green, and blue.",
-      "firstTextMs": 5330.3,
-      "totalMs": 6636.5,
-      "memAvailableKiB": 4943164
+      "firstTextMs": 6231.8,
+      "totalMs": 7644.4,
+      "memAvailableKiB": 5094332
     }
   ],
   "visionRouterCheck": {
     "models": [
       {
-        "id": "smolvlm2",
-        "status": "loaded"
+        "id": "qwen3vl4b",
+        "status": "unloaded"
       }
     ],
-    "smolvlm2Loaded": true,
-    "singleModelCapRespected": true
+    "onlyQwen3vl4b": true
   },
   "offlineVoiceLoop": {
     "testNetwork": {
@@ -146,15 +145,15 @@
           "airplane": "0"
         },
         "transcript": "What is the capital of France? Answer in one short sentence.",
-        "asrMs": 1284.7,
-        "llmFirstTextMs": 914.9,
-        "llmFirstSentenceMs": 1594.1,
-        "llmTotalMs": 1720.8,
+        "asrMs": 1512.3,
+        "llmFirstTextMs": 972.9,
+        "llmFirstSentenceMs": 1543,
+        "llmTotalMs": 1641.5,
         "reply": "The capital of France is Paris.",
-        "firstAudioSynthMs": 189,
-        "firstAudioDurationSec": 1.73,
+        "firstAudioSynthMs": 201.5,
+        "firstAudioDurationSec": 1.741,
         "firstAudioSampleRate": 22050,
-        "e2eSpeechEndToFirstWavReadyMs": 3196.1
+        "e2eSpeechEndToFirstWavReadyMs": 3357.3
       },
       {
         "turnName": "Offline Turn 2 (Piper Lessac warm repeat)",
@@ -165,15 +164,15 @@
           "airplane": "0"
         },
         "transcript": "What is the capital of France? Answer in one short sentence.",
-        "asrMs": 1115.3,
-        "llmFirstTextMs": 132.1,
-        "llmFirstSentenceMs": 697,
-        "llmTotalMs": 792.5,
+        "asrMs": 1384.4,
+        "llmFirstTextMs": 158.4,
+        "llmFirstSentenceMs": 734.2,
+        "llmTotalMs": 829.6,
         "reply": "The capital of France is Paris.",
-        "firstAudioSynthMs": 175,
-        "firstAudioDurationSec": 1.673,
+        "firstAudioSynthMs": 201,
+        "firstAudioDurationSec": 1.707,
         "firstAudioSampleRate": 22050,
-        "e2eSpeechEndToFirstWavReadyMs": 2083.8
+        "e2eSpeechEndToFirstWavReadyMs": 2416.6
       },
       {
         "turnName": "Offline Turn 3 (Kokoro-82M FP32 Bella warm)",
@@ -184,15 +183,15 @@
           "airplane": "0"
         },
         "transcript": "What is the capital of France? Answer in one short sentence.",
-        "asrMs": 1136.1,
-        "llmFirstTextMs": 146,
-        "llmFirstSentenceMs": 697.7,
-        "llmTotalMs": 787.7,
+        "asrMs": 1359.6,
+        "llmFirstTextMs": 167.1,
+        "llmFirstSentenceMs": 732.9,
+        "llmTotalMs": 826.4,
         "reply": "The capital of France is Paris.",
-        "firstAudioSynthMs": 1857.5,
+        "firstAudioSynthMs": 2239.2,
         "firstAudioDurationSec": 1.869,
         "firstAudioSampleRate": 24000,
-        "e2eSpeechEndToFirstWavReadyMs": 3782.6
+        "e2eSpeechEndToFirstWavReadyMs": 4426.2
       }
     ]
   },
@@ -201,5 +200,19 @@
     "mobileData": "0",
     "airplane": "0"
   },
-  "ok": true
+  "ok": true,
+  "visionPhoto": {
+    "reply": "A breathtaking view from a rocky cliff overlooking a deep, winding fjord nestled between towering, lush green mountains under a bright blue sky.",
+    "firstTextMs": 40205,
+    "totalMs": 44882.6,
+    "memAvailableKiBBefore": 4856992,
+    "memAvailableKiBAfter": 2392608,
+    "states": [
+      {
+        "id": "qwen3vl4b",
+        "status": "loaded"
+      }
+    ],
+    "loaded": true
+  }
 }

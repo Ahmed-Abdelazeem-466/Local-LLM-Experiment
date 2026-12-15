@@ -210,10 +210,9 @@ try {
   const visStates = (visModelsJson.data || []).map(m => ({id: m.id, status: m.status?.value || m.status}));
   report.visionRouterCheck = {
     models: visStates,
-    smolvlm2Loaded: visStates.some(m => m.id === 'smolvlm2' && m.status === 'loaded'),
-    singleModelCapRespected: visStates.filter(m => m.status === 'loaded').length === 1
+    onlyQwen3vl4b: visStates.length === 1 && visStates[0].id === 'qwen3vl4b'
   };
-  if (!report.visionRouterCheck.smolvlm2Loaded) {
+  if (!report.visionRouterCheck.onlyQwen3vl4b) {
     throw Error(`Vision router preset unexpected: ${JSON.stringify(visStates)}`);
   }
 
@@ -285,6 +284,22 @@ try {
   // Pre-warm Kokoro so we measure realistic warm voice-call turn with Kokoro FP32, plus we already recorded cold swap above
   await synthTts('Warming Kokoro.', 'kokoro:1');
   report.offlineVoiceLoop.turns.push(await runOfflineTurn('Offline Turn 3 (Kokoro-82M FP32 Bella warm)', 'kokoro:1'));
+
+  // Photo test: the only vision model (Qwen3-VL-4B) loads on demand, reads a fixture, then follow-up text goes elsewhere.
+  const imgB64 = fs.readFileSync(path.join(root, 'llama.cpp', 'ui', 'apps', 'chat', 'tests', 'stories', 'fixtures', 'assets', '1.jpg')).toString('base64');
+  const memBeforeVision = getMemAvailableKiB();
+  const vis = await streamChat(8081, {
+    model: 'qwen3vl4b',
+    messages: [{role: 'user', content: [{type: 'image_url', image_url: {url: 'data:image/jpeg;base64,' + imgB64}}, {type: 'text', text: 'Describe this image in one short sentence.'}]}],
+    max_tokens: 60, temperature: 0.2, chat_template_kwargs: {enable_thinking: false}
+  });
+  const visStates2 = ((await (await req(8081, '/models')).json()).data || []).map(m => ({id: m.id, status: m.status?.value || m.status}));
+  report.visionPhoto = {
+    reply: vis.reply, firstTextMs: vis.firstTextMs, totalMs: vis.totalMs,
+    memAvailableKiBBefore: memBeforeVision, memAvailableKiBAfter: getMemAvailableKiB(),
+    states: visStates2, loaded: visStates2.some(m => m.status === 'loaded')
+  };
+  if (!vis.reply || !report.visionPhoto.loaded) throw Error('Qwen3-VL-4B photo test failed');
 
   // Leave Piper as the default low-RAM startup engine ready for immediate use (user can pick Kokoro anytime in UI)
   await synthTts('Ready.', 'piper:0');

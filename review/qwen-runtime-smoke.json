@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T18:54:22.087Z",
+  "at": "2026-12-15T19:10:16.734Z",
   "cases": [
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 545.6407,
-      "totalMs": 778.831,
+      "firstTextMs": 3198.1076000000003,
+      "totalMs": 3454.1416,
       "models": {
         "data": [
           {
@@ -14,7 +14,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360856,
+            "created": 1797361813,
             "status": {
               "value": "unloaded",
               "args": [
@@ -34,7 +34,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "54901",
+                "51613",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -82,7 +82,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360856,
+            "created": 1797361813,
             "status": {
               "value": "loaded",
               "args": [
@@ -102,7 +102,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "54209",
+                "40325",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -160,7 +160,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360856,
+            "created": 1797361813,
             "status": {
               "value": "unloaded",
               "args": [
@@ -180,7 +180,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "50279",
+                "50213",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -232,15 +232,15 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 34860,
+        "bytes": 36908,
         "wav": true
       }
     },
     {
       "model": "qwen4",
       "reply": "42",
-      "firstTextMs": 11228.801,
-      "totalMs": 11570.1842,
+      "firstTextMs": 18752.0846,
+      "totalMs": 19089.3327,
       "models": {
         "data": [
           {
@@ -249,7 +249,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360868,
+            "created": 1797361833,
             "status": {
               "value": "unloaded",
               "args": [
@@ -269,7 +269,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "54901",
+                "51613",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -317,7 +317,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360868,
+            "created": 1797361833,
             "status": {
               "value": "unloaded",
               "args": [
@@ -337,7 +337,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "54209",
+                "40325",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -385,7 +385,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360868,
+            "created": 1797361833,
             "status": {
               "value": "loaded",
               "args": [
@@ -405,7 +405,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "46077",
+                "37961",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -474,8 +474,8 @@
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 5566.418099999999,
-      "totalMs": 5758.4401,
+      "firstTextMs": 6152.231899999999,
+      "totalMs": 6343.318599999999,
       "models": {
         "data": [
           {
@@ -484,7 +484,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360874,
+            "created": 1797361839,
             "status": {
               "value": "unloaded",
               "args": [
@@ -504,7 +504,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "54901",
+                "51613",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -552,7 +552,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360874,
+            "created": 1797361839,
             "status": {
               "value": "loaded",
               "args": [
@@ -572,7 +572,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "39549",
+                "51619",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -630,7 +630,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797360874,
+            "created": 1797361839,
             "status": {
               "value": "unloaded",
               "args": [
@@ -650,7 +650,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "46077",
+                "37961",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -702,12 +702,12 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 35884,
+        "bytes": 36396,
         "wav": true
       }
     }
   ],
-  "build": "0d52aab243b3a031",
+  "build": "4a68f8eab3baa360",
   "network": "1\r\n0\r\n0",
   "health": {
     "8080": {
@@ -740,7 +740,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797360855,
+        "created": 1797361810,
         "status": {
           "value": "unloaded",
           "args": [
@@ -760,7 +760,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "54901",
+            "51613",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -808,7 +808,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797360855,
+        "created": 1797361810,
         "status": {
           "value": "loaded",
           "args": [
@@ -828,7 +828,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "54209",
+            "40325",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -886,7 +886,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797360855,
+        "created": 1797361810,
         "status": {
           "value": "unloaded",
           "args": [
@@ -906,7 +906,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "50279",
+            "50213",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -953,6 +953,6 @@
   },
   "searchNoKey": 401,
   "searchForeignOrigin": 403,
-  "servicePids": "Build 0d52aab243b3a031; TTS mask=f0 threads=4\r\nvoice PID 28878 running\r\nvision PID 28880 running\r\ntts PID 28881 running\r\nasr PID 28882 running\r\nlookup PID 28879 running",
+  "servicePids": "Build 4a68f8eab3baa360; TTS mask=f0 threads=4\r\nvoice PID 10504 running\r\nvision PID 10506 running\r\ntts PID 10507 running\r\nasr PID 10508 running\r\nlookup PID 10505 running",
   "ok": true
 }

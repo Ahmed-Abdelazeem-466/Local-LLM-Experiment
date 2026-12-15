@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-15T18:50:59.864Z",
-  "passed": 41,
-  "total": 41,
+  "at": "2026-12-15T19:06:15.744Z",
+  "passed": 42,
+  "total": 42,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -45,7 +45,7 @@
       "passed": true
     },
     {
-      "name": "explicit image selection survives follow-up",
+      "name": "a selected photo is sent once; follow-up speech or text goes to the text model",
       "passed": true
     },
     {
@@ -97,7 +97,7 @@
       "passed": true
     },
     {
-      "name": "voice photo selection shows preview and clear guidance without auto-routing",
+      "name": "voice photo selection arms the next spoken question and shows guidance",
       "passed": true
     },
     {
@@ -133,7 +133,7 @@
       "passed": true
     },
     {
-      "name": "local picker requires explicit image input and never silently uses text instead",
+      "name": "picker lists only text models; photos route to Qwen3-VL-4B automatically",
       "passed": true
     },
     {
@@ -161,7 +161,11 @@
       "passed": true
     },
     {
-      "name": "Vision router sends SmolVLM2 model ID to the vision router",
+      "name": "Vision router receives only the Qwen3-VL-4B model ID",
+      "passed": true
+    },
+    {
+      "name": "video file: middle frame becomes the selected photo (no video upload to a model)",
       "passed": true
     },
     {
