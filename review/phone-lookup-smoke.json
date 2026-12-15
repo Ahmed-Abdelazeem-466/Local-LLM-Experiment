@@ -1,40 +1,40 @@
 {
-  "at": "2026-12-15T19:42:57.158Z",
+  "at": "2026-12-15T23:02:02.212Z",
   "scope": "Android Chrome isolated JS world; public Apollo 11 query only; no active chat state or user messages used.",
   "network": "1\r\n0",
   "result": {
     "ok": true,
     "sources": [
       {
-        "title": "Apollo 11 mission was livestreamed, media had images before crew returned | Fact check",
-        "url": "https://www.yahoo.com/news/apollo-11-mission-livestreamed-media-201000380.html",
-        "snippet": "A Jan. 25 Facebook post (direct link, archive link) shows an image of the front page of The Washington Post announcing that the Apollo 11 mission had successfully landed on the moon. The Post's story, ...",
-        "source": "Web News",
-        "domain": "yahoo.com"
+        "title": "Apollo 11 Presentation | Prezi",
+        "url": "https://prezi.com/p/orx8q3orcakd/apollo-11-presentation",
+        "snippet": "The primary objective of Apollo 11 was to conduct a crewed lunar landing and return safely to Earth. Additional goals included scientific exploration of the Moon's surface and collection of lunar samples for analysis. Ap",
+        "source": "Web",
+        "domain": "prezi.com"
       },
       {
-        "title": "Today in History July 20 | 1969, Apollo 11, Moon, & Neil Armstrong - Britannica",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ2g5a0FmU093WTYtMHdGV0RNSGJKcExvLUZFWkp5OXBoUTJMLU9FeEI2ZFNaYXpENVdBWlZiQ1QtRGlMSW4zOG1FMUl4bzU2dHgtY014YllPSWg2aHRYS0dYR3JMZFdNY2JxYkhDdThGRXpJdUU4NVlFb3hzLUFoY2JCeGl3YTZFT3B2SXFldXpaVThW?oc=5",
-        "snippet": "Today in History July 20 | 1969, Apollo 11, Moon, & Neil Armstrong - Britannica â€” Britannica (Sun, 13 Dec 2026 08:00:00 GMT)",
-        "source": "Britannica",
-        "domain": "Britannica"
+        "title": "Apollo 11 | The Planetary Society",
+        "url": "https://www.planetary.org/space-missions/apollo-11",
+        "snippet": "# Apollo 11 The first crewed Moon landing Apollo 11 was the first mission to land humans on the Moon. It fulfilled a 1961 goal set by President John F. Kennedy to send American astronauts to the surface and return them s",
+        "source": "Web",
+        "domain": "planetary.org"
       },
       {
-        "title": "Apollo 11",
-        "url": "https://en.wikipedia.org/wiki/Apollo_11",
-        "snippet": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pi",
-        "source": "Reference",
-        "domain": "en.wikipedia.org"
+        "title": "Apollo 11 Mission Overview - NASA",
+        "url": "https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview",
+        "snippet": "# Mission Highlights Apollo 11 launched from Cape Kennedy on July 16, 1969, carrying Commander Neil Armstrong, Command Module Pilot Michael Collins and Lunar Module Pilot Edwin “Buzz” Aldrin into an initial Earth-orbit o",
+        "source": "Web",
+        "domain": "nasa.gov"
       },
       {
-        "title": "Michael Collins, Apollo 11 astronaut, has died",
-        "url": "https://www.npr.org/2021/04/28/509599284/forgotten-astronaut-michael-collins-dies",
-        "snippet": "Michael Collins, Apollo 11 astronaut, has died (Hacker News discussion: 1252 points, 180 comments)",
-        "source": "Community",
-        "domain": "npr.org"
+        "title": "Apollo 11 — Google Arts & Culture",
+        "url": "https://artsandculture.google.com/entity/apollo-11/m0hsp?categoryId=topic",
+        "snippet": "Apollo 11 was the spaceflight that first landed humans on the Moon. Commander Neil Armstrong and lunar module pilot Buzz Aldrin formed the American crew that landed the Apollo Lunar Module Eagle on July 20, 1969, at 20:1",
+        "source": "Web",
+        "domain": "artsandculture.google.com"
       }
     ],
-    "contextChars": 1545,
+    "contextChars": 2774,
     "reply": "Apollo 11 landed on the Moon on July 20, 1969.",
     "status": 200
   },

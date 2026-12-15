@@ -480,6 +480,18 @@ Deployed build **`f4f5a44ccd110f44`** (`qwen-local-v8`):
 - **Multi-source key-free web search (`SearchBridge.java` + `webui/web-lookup.js`):** replaced the Ollama-key-locked bridge with parallel key-free queries across Bing News/Web RSS, Hacker News Algolia Search, and Wikipedia Reference extracts (up to 4 deduplicated HTTPS sources).
 - Verification: **43/43** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, **16/16** deployed SHA-256 hashes, live multi-source lookup, and live delivery verifier passing.
 
+## Video root-cause fixes: Zero-OOV 300k Kokoro/Piper lexicons, 2-ahead TTS prefetch, Codex 5-level reasoning slider, Tavily search, and reply timer — 16 December 2026
+
+Analyzed both screen recordings (`video_20261215_231516.mp4` and `video_20261215_231553.mp4`) plus `tts.log` and `voice_llm.log`, then deployed build **`cb8321739b137333`** (`qwen-local-v9`):
+- **Fixed Kokoro & Piper word skipping (`ZERO_OOV_SKIPPED`):**
+  1. Installed official Kokoro Misaki US (`297,431` entries) and GB (`325,091` entries) lexicons and cross-enriched `piper/lexicon.txt` to `294,667` entries (`tools/enrich_lexicons.py`), adding missing English words (`or`, `her`, `recursively`, `unsalted`, `penne`, `dente`, `ml`) and custom names (`abdelazeem`, `devfest`, `qwen`, `kokoro`, `tavily`, `vivo`).
+  2. Added `prepareTextForLexicon()` in `multimodel/TtsServer.java` to strip stray outer quotation marks (`'I'm`, `2026'`) that previously caused `six'` and `'I'm` to drop, split CamelCase (`DevFest` → `Dev Fest`), select `lexicon-gb-en.txt` for British speakers (`sid >= 7`), and decompose any unknown proper nouns into known subwords.
+  3. Upgraded `webui/core.js` to expand common fractions (`1/2` → `one half`), culinary/tech units (`400g` → `four hundred grams`, `150ml` → `one hundred fifty milliliters`), comparisons (`>` → `greater than`), and prevent numbered list markers (`1.`, `2.`) from splitting sentences abruptly.
+- **Fixed long Kokoro pauses (`processTtsQueue` & `splitForFastPlayback`):** added 2-sentence concurrent TTS prefetching so Sentence `N+1` synthesizes on the 4 big cores while Sentence `N` is playing on the speaker, plus clause-level splitting on long opening sentences.
+- **Fixed Thinking `"Interrupted"` & added Codex-style Reasoning Effort Slider (`Off`, `Low`, `Medium`, `High`, `Extra High`):** wired native `llama-router` sampler-enforced `reasoning_budget_tokens` (`0 / 96 / 224 / 448 / 896`) with a Codex-styled slider card inside `#modelSheet`, raised chat `max_tokens` (`512–1408`), and replaced the blind 60-second wall-clock cutoff with a per-token activity watchdog (`45s` between tokens, `95s` initial load).
+- **Tavily Search API + Per-Message Total Duration Timer:** configured `SearchBridge.java` to read `/data/local/tmp/v70ai/tavily.key` (gitignored locally, never committed) for Tavily web/Reddit/GitHub search with automatic multi-source fallback, and added the total response duration (`X.X s` until last token) right beside the `⋯` options button on every assistant reply.
+- Verification: **44/44** frontend regressions, **4/4** TTS + **7/7** downloader tests, **42/42** Chrome layout cases, **14/14** modal checks, `ZERO_OOV_SKIPPED` in `tts.log`, and **16/16** phone SHA-256 hashes verified.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

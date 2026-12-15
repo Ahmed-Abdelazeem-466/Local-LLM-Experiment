@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T19:43:06.680Z",
-  "build": "f4f5a44ccd110f44",
+  "at": "2026-12-15T23:02:10.567Z",
+  "build": "cb8321739b137333",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,11 +9,11 @@
     "8086": 200
   },
   "pids": {
-    "voice": 22863,
-    "vision": 22865,
-    "tts": 22866,
-    "asr": 22867,
-    "lookup": 22864
+    "voice": 7126,
+    "vision": 7128,
+    "tts": 7131,
+    "asr": 7133,
+    "lookup": 7127
   },
   "files": [
     {
@@ -23,12 +23,12 @@
     },
     {
       "target": "webui/index.html",
-      "hash": "723dc195156ab3379412fc88263b91c60a9dc13daaad6f49596047ec986dbe0e",
+      "hash": "692876516158de3185a73d8b39fcf467041d51031029889894d6b7c044828a40",
       "match": true
     },
     {
       "target": "webui/theme.css",
-      "hash": "4239c624dbbe809b32259d9bb71cc22974ef36eee79f0c7d83e072a554a64149",
+      "hash": "a3bc440d1d3c79fe8ec68b640a23897b54b9a1ba0a8d5cf5a7a75f224750a01f",
       "match": true
     },
     {
@@ -38,17 +38,17 @@
     },
     {
       "target": "webui/core.js",
-      "hash": "638997938462511d1ee2fca153d7167145a848f5862745d9b14fb371f18d45be",
+      "hash": "ae4675efbe7bcb1f58a17e41c2e39e2a703413ead611840839d62fdb3c57c04a",
       "match": true
     },
     {
       "target": "webui/app.js",
-      "hash": "514edcb2dce2abff4a6293b242661d2b899138a4128221a7728aecc595b5602d",
+      "hash": "33c20e8d1720730fa42944b506a6970578ecd16a93dc927fe2b3b472b2c37131",
       "match": true
     },
     {
       "target": "tts/tts_server.jar",
-      "hash": "dd2f7c164f88cd5c149f7b618819b2ce5dd1a10ab06932259026b97c6941b1a6",
+      "hash": "9e24589bccf249a39aac2843226219f3d2b867f7af33d5843ba73ac57191aec2",
       "match": true
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "target": "lookup.jar",
-      "hash": "5d032f973cc869bf91c65215c1d5ed11d45140b99e1176b6743f4574eea9f5f5",
+      "hash": "1b7f1faa11dd6f7138674a8e8438bf4639077c6457ccfe2483d9db54920551b8",
       "match": true
     },
     {
@@ -118,7 +118,7 @@
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build f4f5a44ccd110f44; TTS mask=f0 threads=4\r\nvoice PID 22863 running\r\nvision PID 22865 running\r\ntts PID 22866 running\r\nasr PID 22867 running\r\nlookup PID 22864 running",
+  "launcherStatus": "Build cb8321739b137333; TTS mask=f0 threads=4\r\nvoice PID 7126 running\r\nvision PID 7128 running\r\ntts PID 7131 running\r\nasr PID 7133 running\r\nlookup PID 7127 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

@@ -22,6 +22,8 @@ __pycache__/
 *.part
 *.part.json
 # Keep personal media/logs and machine-specific captures out of Git
+.tavily.key
+*.key
 review/phone/
 review/phone-before/
 review/recordings/

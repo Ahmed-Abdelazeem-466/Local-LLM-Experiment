@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "f4f5a44ccd110f44",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/f4f5a44ccd110f44",
+    "BuildId":  "cb8321739b137333",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/cb8321739b137333",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -10,12 +10,12 @@
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "723dc195156ab3379412fc88263b91c60a9dc13daaad6f49596047ec986dbe0e"
+                      "Hash":  "692876516158de3185a73d8b39fcf467041d51031029889894d6b7c044828a40"
                   },
                   {
                       "Local":  "webui/theme.css",
                       "Target":  "webui/theme.css",
-                      "Hash":  "4239c624dbbe809b32259d9bb71cc22974ef36eee79f0c7d83e072a554a64149"
+                      "Hash":  "a3bc440d1d3c79fe8ec68b640a23897b54b9a1ba0a8d5cf5a7a75f224750a01f"
                   },
                   {
                       "Local":  "webui/glass-art.webp",
@@ -25,17 +25,17 @@
                   {
                       "Local":  "webui/core.js",
                       "Target":  "webui/core.js",
-                      "Hash":  "638997938462511d1ee2fca153d7167145a848f5862745d9b14fb371f18d45be"
+                      "Hash":  "ae4675efbe7bcb1f58a17e41c2e39e2a703413ead611840839d62fdb3c57c04a"
                   },
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "514edcb2dce2abff4a6293b242661d2b899138a4128221a7728aecc595b5602d"
+                      "Hash":  "33c20e8d1720730fa42944b506a6970578ecd16a93dc927fe2b3b472b2c37131"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
                       "Target":  "tts/tts_server.jar",
-                      "Hash":  "dd2f7c164f88cd5c149f7b618819b2ce5dd1a10ab06932259026b97c6941b1a6"
+                      "Hash":  "9e24589bccf249a39aac2843226219f3d2b867f7af33d5843ba73ac57191aec2"
                   },
                   {
                       "Local":  "screen-companion/LocalScreenTutor.apk",
@@ -50,7 +50,7 @@
                   {
                       "Local":  "search-bridge/lookup.jar",
                       "Target":  "lookup.jar",
-                      "Hash":  "5d032f973cc869bf91c65215c1d5ed11d45140b99e1176b6743f4574eea9f5f5"
+                      "Hash":  "1b7f1faa11dd6f7138674a8e8438bf4639077c6457ccfe2483d9db54920551b8"
                   },
                   {
                       "Local":  "text-models.ini",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-15T21:42:25.9395968+02:00"
+    "DeployedAt":  "2026-12-16T01:01:23.0545703+02:00"
 }

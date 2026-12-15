@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-15T19:42:10.823Z",
-  "passed": 43,
-  "total": 43,
+  "at": "2026-12-15T22:52:12.395Z",
+  "passed": 44,
+  "total": 44,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -173,7 +173,11 @@
       "passed": true
     },
     {
-      "name": "Gemini-style message actions expose Share, Copy, More options (Thinking, Sources, Model) and Listen",
+      "name": "Gemini-style message actions expose Share, Copy, More options (Thinking, Sources, Model), total duration, and Listen",
+      "passed": true
+    },
+    {
+      "name": "Codex Extra High budget, numbered lists, culinary units, and 2-ahead TTS prefetch work cleanly",
       "passed": true
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T19:39:39.534Z",
+  "at": "2026-12-15T23:01:54.877Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -1148,7 +1148,7 @@
     "width": 387,
     "height": 711,
     "dpr": 3.25,
-    "build": "qwen-local-v8",
+    "build": "qwen-local-v9",
     "state": {
       "requestId": 0,
       "ttsPlaying": false,
@@ -1156,6 +1156,7 @@
       "visualArmed": false,
       "model": "qwen35",
       "voice": "piper:0",
+      "reasoningLevel": "off",
       "thinkingEnabled": false,
       "lookupMode": "off"
     },
@@ -1166,7 +1167,7 @@
     "secureContext": true,
     "screenHelper": "function"
   },
-  "inferenceRecordsBefore": 39,
+  "inferenceRecordsBefore": 43,
   "dialogChecks": [
     {
       "viewport": "actual",
@@ -1328,7 +1329,7 @@
     "bytes": 20890,
     "sha256": "89d7ace7c9eac474d6c1e881fff596530186d265d2827a4630c2517b1bfde30b"
   },
-  "inferenceRecordsAfter": 39,
+  "inferenceRecordsAfter": 43,
   "noInferenceAdded": true,
   "passed": 42,
   "total": 42,

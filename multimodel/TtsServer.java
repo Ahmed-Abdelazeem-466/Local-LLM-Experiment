@@ -1,8 +1,11 @@
 package com.k2fsa.sherpa.onnx;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.InetAddress;
 import java.net.ServerSocket;
@@ -16,8 +19,10 @@ import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -56,6 +61,7 @@ public class TtsServer {
     private static String kokoroDir = "/data/local/tmp/v70ai/tts/kokoro";
     private static int configuredThreads = DEFAULT_TTS_THREADS;
     private static volatile String activeEngine = "piper-vits";
+    private static Set<String> activeVocab = new HashSet<String>();
     private static boolean mockMode;
     private static long mockDelayMs;
     private static int synthQueueCapacity = DEFAULT_SYNTHESIS_QUEUE_CAPACITY;
@@ -229,11 +235,121 @@ public class TtsServer {
         throw new IllegalArgumentException(label + " must be between 0 and 300000 ms");
     }
 
+    private static Set<String> loadLexiconVocab(String lexPath) {
+        Set<String> set = new HashSet<String>(320000);
+        try (BufferedReader br = new BufferedReader(
+                new InputStreamReader(new FileInputStream(lexPath), StandardCharsets.UTF_8), 65536)) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.isEmpty() || line.charAt(0) == '#') continue;
+                int sp = line.indexOf(' ');
+                if (sp > 0) {
+                    set.add(line.substring(0, sp).toLowerCase(Locale.US));
+                }
+            }
+        } catch (IOException ignored) {
+            // If unreadable, resolver falls back to passing text directly.
+        }
+        return set;
+    }
+
+    private static String resolveWord(String raw, Set<String> vocab) {
+        if (raw == null || raw.isEmpty()) return "";
+        String low = raw.toLowerCase(Locale.US);
+        if (vocab.isEmpty() || vocab.contains(low)) return raw;
+        // 1. CamelCase split (e.g. DevFest -> Dev Fest)
+        String camel = raw.replaceAll("([a-z])([A-Z])", "$1 $2");
+        if (!camel.equals(raw)) {
+            StringBuilder sb = new StringBuilder();
+            for (String part : camel.split("\\s+")) {
+                if (sb.length() > 0) sb.append(' ');
+                sb.append(resolveWord(part, vocab));
+            }
+            return sb.toString();
+        }
+        // 2. Short uppercase acronym -> spell letters (e.g. UFS -> U F S)
+        if (raw.length() <= 4 && raw.equals(raw.toUpperCase(Locale.US)) && raw.matches("[A-Z]+")) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < raw.length(); i++) {
+                if (i > 0) sb.append(' ');
+                sb.append(raw.charAt(i));
+            }
+            return sb.toString();
+        }
+        // 3. Common prefixes / suffixes
+        for (String pre : new String[]{"un", "re", "pre", "non", "mis", "over", "under", "sub", "multi", "auto"}) {
+            if (low.startsWith(pre) && low.length() > pre.length() + 2) {
+                String rest = low.substring(pre.length());
+                if (vocab.contains(rest)) return pre + " " + rest;
+            }
+        }
+        if (low.endsWith("ly") && low.length() > 4) {
+            String stem = low.substring(0, low.length() - 2);
+            if (vocab.contains(stem)) return stem + " lee";
+            if (vocab.contains(stem + "e")) return stem + "e lee";
+        }
+        // 4. Greedy known-subword syllable decomposition for proper names / loanwords
+        String letters = low.replace("'", "");
+        if (letters.length() >= 4) {
+            StringBuilder out = new StringBuilder();
+            int idx = 0;
+            while (idx < letters.length()) {
+                int best = -1;
+                for (int end = Math.min(letters.length(), idx + 7); end >= idx + 2; end--) {
+                    String sub = letters.substring(idx, end);
+                    if (vocab.contains(sub) && (sub.length() >= 3 || sub.matches(".*[aeiouy].*"))) {
+                        best = end;
+                        break;
+                    }
+                }
+                if (best > idx) {
+                    if (out.length() > 0) out.append(' ');
+                    out.append(letters.substring(idx, best));
+                    idx = best;
+                } else {
+                    if (out.length() > 0) out.append(' ');
+                    out.append(letters.charAt(idx));
+                    idx++;
+                }
+            }
+            if (out.length() > 0) return out.toString();
+        }
+        return raw;
+    }
+
+    private static String prepareTextForLexicon(String input, Set<String> vocab) {
+        if (input == null || input.isEmpty()) return "";
+        // Normalize curly apostrophes and strip outer single quotes around words ('DevFest / 2026' / 'I'm)
+        String s = input.replace('\u2019', '\'').replace('\u2018', '\'')
+                .replace('\u201C', '"').replace('\u201D', '"');
+        s = s.replaceAll("(^|[^A-Za-z])'+", "$1").replaceAll("'+([^A-Za-z]|$)", "$1");
+        if (vocab == null || vocab.isEmpty()) return s;
+        StringBuilder out = new StringBuilder(s.length() + 16);
+        int i = 0, n = s.length();
+        while (i < n) {
+            char ch = s.charAt(i);
+            if (Character.isLetter(ch)) {
+                int start = i;
+                i++;
+                while (i < n && (Character.isLetter(s.charAt(i))
+                        || (s.charAt(i) == '\'' && i + 1 < n && Character.isLetter(s.charAt(i + 1))))) {
+                    i++;
+                }
+                out.append(resolveWord(s.substring(start, i), vocab));
+            } else {
+                out.append(ch);
+                i++;
+            }
+        }
+        return out.toString();
+    }
+
     private static OfflineTts createPiperEngine(String dir, int threads) {
+        String lex = dir + "/lexicon.txt";
         OfflineTtsVitsModelConfig vits = OfflineTtsVitsModelConfig.builder()
                 .setModel(dir + "/model.onnx")
                 .setTokens(dir + "/tokens.txt")
-                .setLexicon(dir + "/lexicon.txt")
+                .setLexicon(lex)
                 .setLengthScale(0.96f)
                 .build();
         OfflineTtsModelConfig modelCfg = OfflineTtsModelConfig.builder()
@@ -246,17 +362,24 @@ public class TtsServer {
                 .setModel(modelCfg)
                 .setMaxNumSentences(2)
                 .build();
+        activeVocab = loadLexiconVocab(lex);
         return new OfflineTts(cfg);
     }
 
-    private static OfflineTts createKokoroEngine(String kDir, String pDir, int threads) {
+    private static OfflineTts createKokoroEngine(String kDir, String pDir, int threads, boolean british) {
         java.io.File modelFile = new java.io.File(kDir, "model.onnx");
         if (!modelFile.isFile()) {
             throw new IllegalStateException("Kokoro FP32 voice is not installed at " + modelFile.getPath());
         }
-        String lex = new java.io.File(kDir, "lexicon-us-en.txt").isFile()
-                ? (kDir + "/lexicon-us-en.txt")
-                : (pDir + "/lexicon.txt");
+        String preferred = british ? "lexicon-gb-en.txt" : "lexicon-us-en.txt";
+        String lex;
+        if (new java.io.File(kDir, preferred).isFile()) {
+            lex = kDir + "/" + preferred;
+        } else if (new java.io.File(kDir, "lexicon-us-en.txt").isFile()) {
+            lex = kDir + "/lexicon-us-en.txt";
+        } else {
+            lex = pDir + "/lexicon.txt";
+        }
         OfflineTtsKokoroModelConfig kokoro = OfflineTtsKokoroModelConfig.builder()
                 .setModel(kDir + "/model.onnx")
                 .setVoices(kDir + "/voices.bin")
@@ -272,8 +395,9 @@ public class TtsServer {
                 .build();
         OfflineTtsConfig cfg = OfflineTtsConfig.builder()
                 .setModel(modelCfg)
-                .setMaxNumSentences(2)
+                .setMaxNumSentences(1)
                 .build();
+        activeVocab = loadLexiconVocab(lex);
         return new OfflineTts(cfg);
     }
 
@@ -484,16 +608,19 @@ public class TtsServer {
         }
         synchronized (TtsServer.class) {
             if (wantKokoro) {
-                if (!"kokoro-fp32".equals(activeEngine) || tts == null) {
+                boolean british = sid >= 7;
+                String targetEngine = british ? "kokoro-fp32-gb" : "kokoro-fp32";
+                if (!targetEngine.equals(activeEngine) || tts == null) {
                     if (tts != null) {
                         tts.release();
                         tts = null;
                     }
-                    System.out.println("Switching TTS engine to Kokoro-82M FP32...");
-                    tts = createKokoroEngine(kokoroDir, piperDir, configuredThreads);
-                    activeEngine = "kokoro-fp32";
+                    System.out.println("Switching TTS engine to " + targetEngine + "...");
+                    tts = createKokoroEngine(kokoroDir, piperDir, configuredThreads, british);
+                    activeEngine = targetEngine;
                 }
-                GeneratedAudio audio = tts.generate(text, sid, 1.0f);
+                String clean = prepareTextForLexicon(text, activeVocab);
+                GeneratedAudio audio = tts.generate(clean, sid, 1.0f);
                 return new AudioData(audio.getSamples(), audio.getSampleRate());
             } else {
                 if (!"piper-vits".equals(activeEngine) || tts == null) {
@@ -505,7 +632,8 @@ public class TtsServer {
                     tts = createPiperEngine(piperDir, configuredThreads);
                     activeEngine = "piper-vits";
                 }
-                GeneratedAudio audio = tts.generate(text, 0, 1.04f);
+                String clean = prepareTextForLexicon(text, activeVocab);
+                GeneratedAudio audio = tts.generate(clean, 0, 1.04f);
                 return new AudioData(audio.getSamples(), audio.getSampleRate());
             }
         }
