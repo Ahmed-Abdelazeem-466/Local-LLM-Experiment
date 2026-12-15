@@ -211,10 +211,9 @@ try {
   report.visionRouterCheck = {
     models: visStates,
     smolvlm2Loaded: visStates.some(m => m.id === 'smolvlm2' && m.status === 'loaded'),
-    qwen3vl4bAvailable: visStates.some(m => m.id === 'qwen3vl4b' && m.status === 'unloaded'),
     singleModelCapRespected: visStates.filter(m => m.status === 'loaded').length === 1
   };
-  if (!report.visionRouterCheck.smolvlm2Loaded || !report.visionRouterCheck.qwen3vl4bAvailable) {
+  if (!report.visionRouterCheck.smolvlm2Loaded) {
     throw Error(`Vision router preset unexpected: ${JSON.stringify(visStates)}`);
   }
 

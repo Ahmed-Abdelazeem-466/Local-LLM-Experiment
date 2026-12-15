@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-13T23:13:18.612Z",
-  "build": "a82b0d183b95d511",
+  "at": "2026-12-15T18:55:07.015Z",
+  "build": "0d52aab243b3a031",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,11 +9,11 @@
     "8086": 200
   },
   "pids": {
-    "voice": 30120,
-    "vision": 30122,
-    "tts": 30123,
-    "asr": 30124,
-    "lookup": 30121
+    "voice": 28878,
+    "vision": 28880,
+    "tts": 28881,
+    "asr": 28882,
+    "lookup": 28879
   },
   "files": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "target": "webui/index.html",
-      "hash": "926379614c86ab318723bb4e68900c5e8879247aa3af46d3f696586400bbab42",
+      "hash": "eec4eea1be424963590d906cd5a781c2c811091df774c9fc5acbeedff103003d",
       "match": true
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "target": "webui/app.js",
-      "hash": "cc1e79323e971c77896df4c747f16b8e75dbab68e9afe67bdbb2b4f516f826ab",
+      "hash": "e1e5b329b9468d22da75df8638327446dbcfc23804cbdd3e2096a1962f94279c",
       "match": true
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "target": "webui/LocalScreenTutor.apk",
-      "hash": "c47614f166f956445fc3080ca50bd1807dabc4c17ba544be17bc81d399b1804f",
+      "hash": "0c63471e384516f10122b13f6d451a2501cc06dd402ad441df17ea975f39d02d",
       "match": true
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "target": "vision-models.ini",
-      "hash": "0824e29dbb62ca9ec057f1f6139d5c770d5886a3d582a1b7ebbb3a984170587b",
+      "hash": "f8a236feefd665d0490860a40360241e825ecb39327022a1c917cfcee09f95c1",
       "match": true
     },
     {
@@ -113,16 +113,12 @@
   ],
   "visionModels": [
     {
-      "id": "qwen3vl4b",
-      "status": "unloaded"
-    },
-    {
       "id": "smolvlm2",
       "status": "loaded"
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build a82b0d183b95d511; TTS mask=f0 threads=4\r\nvoice PID 30120 running\r\nvision PID 30122 running\r\ntts PID 30123 running\r\nasr PID 30124 running\r\nlookup PID 30121 running",
+  "launcherStatus": "Build 0d52aab243b3a031; TTS mask=f0 threads=4\r\nvoice PID 28878 running\r\nvision PID 28880 running\r\ntts PID 28881 running\r\nasr PID 28882 running\r\nlookup PID 28879 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

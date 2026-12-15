@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "a82b0d183b95d511",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/a82b0d183b95d511",
+    "BuildId":  "0d52aab243b3a031",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/0d52aab243b3a031",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -10,7 +10,7 @@
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "926379614c86ab318723bb4e68900c5e8879247aa3af46d3f696586400bbab42"
+                      "Hash":  "eec4eea1be424963590d906cd5a781c2c811091df774c9fc5acbeedff103003d"
                   },
                   {
                       "Local":  "webui/theme.css",
@@ -30,7 +30,7 @@
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "cc1e79323e971c77896df4c747f16b8e75dbab68e9afe67bdbb2b4f516f826ab"
+                      "Hash":  "e1e5b329b9468d22da75df8638327446dbcfc23804cbdd3e2096a1962f94279c"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
@@ -40,7 +40,7 @@
                   {
                       "Local":  "screen-companion/LocalScreenTutor.apk",
                       "Target":  "webui/LocalScreenTutor.apk",
-                      "Hash":  "c47614f166f956445fc3080ca50bd1807dabc4c17ba544be17bc81d399b1804f"
+                      "Hash":  "0c63471e384516f10122b13f6d451a2501cc06dd402ad441df17ea975f39d02d"
                   },
                   {
                       "Local":  "runtime/llama-router",
@@ -60,7 +60,7 @@
                   {
                       "Local":  "vision-models.ini",
                       "Target":  "vision-models.ini",
-                      "Hash":  "0824e29dbb62ca9ec057f1f6139d5c770d5886a3d582a1b7ebbb3a984170587b"
+                      "Hash":  "f8a236feefd665d0490860a40360241e825ecb39327022a1c917cfcee09f95c1"
                   },
                   {
                       "Local":  "webui/screen-tools.js",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-14T01:06:06.6918663+02:00"
+    "DeployedAt":  "2026-12-15T20:51:57.4907202+02:00"
 }

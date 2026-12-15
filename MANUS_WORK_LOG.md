@@ -458,6 +458,12 @@ Following Manus's credit cutoff after `66505661f52d0a10`, all five phone service
    - Restored Wi-Fi ON / mobile data OFF / airplane OFF (`wifi=1, mobileData=0, airplane=0`).
    - Final regression & audit counts: **41/41** frontend regressions, **4/4** TTS server tests, **7/7** downloader tests, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** deployed SHA-256 hashes verified.
 
+## Removal of Qwen3-VL-4B — 15 December 2026
+
+At Ahmed's request, Qwen3-VL-4B was removed: `chooseVision4B` button in `webui/index.html`, `qwen3vl4b` in `webui/app.js`, the `[qwen3vl4b]` preset in `vision-models.ini`, and the model checkbox in `screen-companion/Main.java` (APK rebuilt, v3-signed, reinstalled). `/data/local/tmp/v70ai/models/qwen3vl-4b.gguf` and `mmproj.gguf` were deleted from the phone; the host copies and the earlier benchmark JSON remain. The vision router now serves only SmolVLM2. Tests and verifiers were updated (`tools/remove-qwen3vl.mjs` applied the source edits). New deployed build: **`0d52aab243b3a031`** (see `review/deployment.json`). Frontend regressions: **41/41**.
+
+Note: after a long idle period the phone's old service PIDs had been reused by an unrelated app; the launcher refused to kill them (correct). Only the stale PID files were removed before restarting.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

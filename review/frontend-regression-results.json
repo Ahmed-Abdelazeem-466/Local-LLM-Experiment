@@ -1,6 +1,6 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-13T23:06:11.554Z",
+  "at": "2026-12-15T18:50:59.864Z",
   "passed": 41,
   "total": 41,
   "results": [
@@ -161,7 +161,7 @@
       "passed": true
     },
     {
-      "name": "Vision router switches cleanly between SmolVLM2 and Qwen3-VL-4B",
+      "name": "Vision router sends SmolVLM2 model ID to the vision router",
       "passed": true
     },
     {

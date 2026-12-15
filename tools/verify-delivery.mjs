@@ -17,7 +17,7 @@ const same=(a,b)=>Object.keys(a).every(k=>a[k]===b[k]);
 const medianFirst=median(g.records.map(r=>r.firstTextMs))/1000,medianTotal=median(g.records.map(r=>r.totalMs))/1000,rate=median(g.records.map(r=>r.serverTimings.predicted_per_second));
 const ids=['spoken-math','numeric-math','fact','extraction','grounded','logic','writing','arabic'];
 const checks={
- phone:post.ok&&post.build===d.BuildId&&[8080,8081,8082,8083,8086].every(p=>post.health[p]===200)&&post.models.filter(x=>x.status==='loaded').map(x=>x.id).join()==='qwen35'&&post.models.some(x=>x.id==='granite')&&post.visionModels?.filter(x=>x.status==='loaded').map(x=>x.id).join()==='smolvlm2'&&post.visionModels?.some(x=>x.id==='qwen3vl4b')&&post.kokoroAvailable&&post.companionInstalled,
+ phone:post.ok&&post.build===d.BuildId&&[8080,8081,8082,8083,8086].every(p=>post.health[p]===200)&&post.models.filter(x=>x.status==='loaded').map(x=>x.id).join()==='qwen35'&&post.models.some(x=>x.id==='granite')&&post.visionModels?.filter(x=>x.status==='loaded').map(x=>x.id).join()==='smolvlm2'&&post.visionModels?.length===1&&post.kokoroAvailable&&post.companionInstalled,
  deployment:files.length===16&&new Set(files.map(x=>x.target)).size===16&&files.every(x=>x.local&&x.phone),
  ui:ui.success&&ui.passed===42&&ui.total===42&&ui.dialogsPassed===14&&ui.pickerSwitches&&ui.storageUnchanged&&ui.noInferenceAdded&&ui.pageRestored&&ui.networkUnchanged&&ui.screenshots.startsWith('Skipped'),
  frontend:f.passed===f.total&&f.total>=38&&f.results.length===f.total&&f.results.every(x=>x.passed),
