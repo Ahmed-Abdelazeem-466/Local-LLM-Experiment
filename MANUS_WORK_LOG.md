@@ -470,6 +470,16 @@ Ahmed reversed the previous removal: **SmolVLM2 removed, Qwen3-VL-4B is the only
 
 Bug fixed: after a photo was sent, the image stayed armed, so every later typed or spoken message was re-sent with the same photo (the DevFest answer repeated for "You are stupid"). The photo is now sent once; later messages go to the text model, and "Ask about image" re-asks about it.
 
+## Gemini-style message actions, Voice Call voice picker, auto-hide photo bar, and key-free multi-source web search — 15 December 2026
+
+Deployed build **`f4f5a44ccd110f44`** (`qwen-local-v8`):
+- **Auto-hide photo bar:** sending a photo immediately clears and hides `#attachBar` (`clearAttachment()`).
+- **Cleaned Tools modal (`#toolSheet`):** removed the Audio toggle (chat is quiet by default; tap any message's Listen button on demand), Tutor mode, old Voice engine dropdown, and Wikipedia/Ollama provider configuration. Kept 6 clean tiles: `Speak`, `Photo / Video`, `Camera`, `Screen`, `Web search: Off/Auto/On`, and `Thinking: Off/On`.
+- **Voice engine picker inside Voice Call:** added `#voiceTrigger` and `#voiceSheet` inside `#callView` (matching the text tab's model picker) for instant switching between Piper Lessac and all 6 FP32 Kokoro-82M US/UK speakers, persisted in `localStorage`.
+- **Gemini-style per-message action bar:** every assistant reply includes **Share**, **Copy**, **More options (`⋯`)** (`See thinking steps`, `View sources`, `Used <Model> model`), and a right-aligned **Listen (`🔊`)** speaker button. Removed `reasoning = off` from `text-models.ini` so `Qwen3.5-2B` streams real `reasoning_content` when Thinking is toggled On.
+- **Multi-source key-free web search (`SearchBridge.java` + `webui/web-lookup.js`):** replaced the Ollama-key-locked bridge with parallel key-free queries across Bing News/Web RSS, Hacker News Algolia Search, and Wikipedia Reference extracts (up to 4 deduplicated HTTPS sources).
+- Verification: **43/43** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, **16/16** deployed SHA-256 hashes, live multi-source lookup, and live delivery verifier passing.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-15T19:06:15.744Z",
-  "passed": 42,
-  "total": 42,
+  "at": "2026-12-15T19:42:10.823Z",
+  "passed": 43,
+  "total": 43,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -45,7 +45,7 @@
       "passed": true
     },
     {
-      "name": "a selected photo is sent once; follow-up speech or text goes to the text model",
+      "name": "a selected photo auto-hides after sending; follow-up speech or text goes to the text model",
       "passed": true
     },
     {
@@ -109,7 +109,7 @@
       "passed": true
     },
     {
-      "name": "mute state and Audio toggle have truthful visible labels",
+      "name": "mute state and Voice Call voice engine picker have truthful visible labels",
       "passed": true
     },
     {
@@ -129,7 +129,7 @@
       "passed": true
     },
     {
-      "name": "chat removes old branding/status strip and puts all four tools in a modal",
+      "name": "tools modal removes Audio, Tutor, Wikipedia/Ollama config and keeps clean tools",
       "passed": true
     },
     {
@@ -170,6 +170,10 @@
     },
     {
       "name": "ordinals, model tags, and Kokoro FP32 voice query route cleanly",
+      "passed": true
+    },
+    {
+      "name": "Gemini-style message actions expose Share, Copy, More options (Thinking, Sources, Model) and Listen",
       "passed": true
     }
   ]

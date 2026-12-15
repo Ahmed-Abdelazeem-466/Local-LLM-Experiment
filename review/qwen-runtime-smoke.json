@@ -1,11 +1,11 @@
 {
-  "at": "2026-12-15T19:10:16.734Z",
+  "at": "2026-12-15T19:39:19.708Z",
   "cases": [
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 3198.1076000000003,
-      "totalMs": 3454.1416,
+      "firstTextMs": 476.70449999999994,
+      "totalMs": 659.6693999999999,
       "models": {
         "data": [
           {
@@ -14,7 +14,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361813,
+            "created": 1797363554,
             "status": {
               "value": "unloaded",
               "args": [
@@ -34,7 +34,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "51613",
+                "0",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -55,14 +55,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -82,7 +80,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361813,
+            "created": 1797363554,
             "status": {
               "value": "loaded",
               "args": [
@@ -102,7 +100,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "40325",
+                "52365",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -123,14 +121,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
+              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -160,7 +156,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361813,
+            "created": 1797363554,
             "status": {
               "value": "unloaded",
               "args": [
@@ -180,7 +176,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "50213",
+                "0",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -201,14 +197,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -232,15 +226,15 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 36908,
+        "bytes": 39468,
         "wav": true
       }
     },
     {
       "model": "qwen4",
       "reply": "42",
-      "firstTextMs": 18752.0846,
-      "totalMs": 19089.3327,
+      "firstTextMs": 11639.0734,
+      "totalMs": 11959.5944,
       "models": {
         "data": [
           {
@@ -249,7 +243,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361833,
+            "created": 1797363566,
             "status": {
               "value": "unloaded",
               "args": [
@@ -269,7 +263,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "51613",
+                "0",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -290,14 +284,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -317,7 +309,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361833,
+            "created": 1797363566,
             "status": {
               "value": "unloaded",
               "args": [
@@ -337,7 +329,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "40325",
+                "52365",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -358,14 +350,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
+              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -385,7 +375,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361833,
+            "created": 1797363566,
             "status": {
               "value": "loaded",
               "args": [
@@ -405,7 +395,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "37961",
+                "49197",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -426,14 +416,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -467,15 +455,15 @@
       "piper": {
         "text": "forty two",
         "status": 200,
-        "bytes": 28204,
+        "bytes": 27692,
         "wav": true
       }
     },
     {
       "model": "qwen35",
       "reply": "46",
-      "firstTextMs": 6152.231899999999,
-      "totalMs": 6343.318599999999,
+      "firstTextMs": 5637.503500000001,
+      "totalMs": 5823.533399999998,
       "models": {
         "data": [
           {
@@ -484,7 +472,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361839,
+            "created": 1797363572,
             "status": {
               "value": "unloaded",
               "args": [
@@ -504,7 +492,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "51613",
+                "0",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -525,14 +513,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -552,7 +538,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361839,
+            "created": 1797363572,
             "status": {
               "value": "loaded",
               "args": [
@@ -572,7 +558,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "51619",
+                "48545",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -593,14 +579,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
+              "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -630,7 +614,7 @@
             "tags": [],
             "object": "model",
             "owned_by": "llamacpp",
-            "created": 1797361839,
+            "created": 1797363572,
             "status": {
               "value": "unloaded",
               "args": [
@@ -650,7 +634,7 @@
                 "--path",
                 "/data/local/tmp/v70ai/webui",
                 "--port",
-                "37961",
+                "49197",
                 "--repeat-penalty",
                 "1.05",
                 "--temperature",
@@ -671,14 +655,12 @@
                 "0",
                 "--parallel",
                 "1",
-                "--reasoning",
-                "off",
                 "--threads",
                 "4",
                 "--threads-batch",
                 "4"
               ],
-              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+              "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
             },
             "architecture": {
               "input_modalities": [
@@ -702,12 +684,12 @@
       "piper": {
         "text": "forty six",
         "status": 200,
-        "bytes": 36396,
+        "bytes": 38956,
         "wav": true
       }
     }
   ],
-  "build": "4a68f8eab3baa360",
+  "build": "c1ed40a714632746",
   "network": "1\r\n0\r\n0",
   "health": {
     "8080": {
@@ -728,7 +710,7 @@
     },
     "8086": {
       "status": 200,
-      "body": "{\"ok\":true}"
+      "body": "{\"ok\":true,\"mode\":\"multi-source-open-web\"}"
     }
   },
   "customUi": true,
@@ -740,7 +722,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797361810,
+        "created": 1797363553,
         "status": {
           "value": "unloaded",
           "args": [
@@ -760,7 +742,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "51613",
+            "0",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -781,14 +763,12 @@
             "0",
             "--parallel",
             "1",
-            "--reasoning",
-            "off",
             "--threads",
             "4",
             "--threads-batch",
             "4"
           ],
-          "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+          "preset": "[granite]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/granite-3.1-3b-a800m/granite-3.1-3b-a800m-instruct-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
         },
         "architecture": {
           "input_modalities": [
@@ -808,7 +788,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797361810,
+        "created": 1797363553,
         "status": {
           "value": "loaded",
           "args": [
@@ -828,7 +808,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "40325",
+            "52365",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -849,14 +829,12 @@
             "0",
             "--parallel",
             "1",
-            "--reasoning",
-            "off",
             "--threads",
             "4",
             "--threads-batch",
             "4"
           ],
-          "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
+          "preset": "[qwen35]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen35-2b/Qwen3.5-2B-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\nload-on-startup = true\n\n"
         },
         "architecture": {
           "input_modalities": [
@@ -886,7 +864,7 @@
         "tags": [],
         "object": "model",
         "owned_by": "llamacpp",
-        "created": 1797361810,
+        "created": 1797363553,
         "status": {
           "value": "unloaded",
           "args": [
@@ -906,7 +884,7 @@
             "--path",
             "/data/local/tmp/v70ai/webui",
             "--port",
-            "50213",
+            "0",
             "--repeat-penalty",
             "1.05",
             "--temperature",
@@ -927,14 +905,12 @@
             "0",
             "--parallel",
             "1",
-            "--reasoning",
-            "off",
             "--threads",
             "4",
             "--threads-batch",
             "4"
           ],
-          "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nreasoning = off\nthreads = 4\nthreads-batch = 4\n\n"
+          "preset": "[qwen4]\ncpu-strict = 1\ncpu-strict-batch = 1\nlog-colors = off\nmin-p = 0.15\nmmproj-auto = false\noffline = 1\npath = /data/local/tmp/v70ai/webui\nrepeat-penalty = 1.05\ntemperature = 0.3\ncpu-range = 4-7\ncpu-range-batch = 4-7\nctx-size = 2048\nflash-attn = on\nmodel = /data/local/tmp/v70ai/experiments/qwen3-4b/Qwen3-4B-Instruct-2507-Q4_K_M.gguf\nn-gpu-layers = 0\nparallel = 1\nthreads = 4\nthreads-batch = 4\n\n"
         },
         "architecture": {
           "input_modalities": [
@@ -951,8 +927,8 @@
     ],
     "object": "list"
   },
-  "searchNoKey": 401,
+  "searchEmptyQuery": 400,
   "searchForeignOrigin": 403,
-  "servicePids": "Build 4a68f8eab3baa360; TTS mask=f0 threads=4\r\nvoice PID 10504 running\r\nvision PID 10506 running\r\ntts PID 10507 running\r\nasr PID 10508 running\r\nlookup PID 10505 running",
+  "servicePids": "Build c1ed40a714632746; TTS mask=f0 threads=4\r\nvoice PID 21510 running\r\nvision PID 21513 running\r\ntts PID 21514 running\r\nasr PID 21515 running\r\nlookup PID 21511 running",
   "ok": true
 }

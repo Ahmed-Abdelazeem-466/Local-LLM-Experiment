@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T19:11:39.148Z",
-  "build": "4a68f8eab3baa360",
+  "at": "2026-12-15T19:43:06.680Z",
+  "build": "f4f5a44ccd110f44",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,11 +9,11 @@
     "8086": 200
   },
   "pids": {
-    "voice": 10504,
-    "vision": 10506,
-    "tts": 10507,
-    "asr": 10508,
-    "lookup": 10505
+    "voice": 22863,
+    "vision": 22865,
+    "tts": 22866,
+    "asr": 22867,
+    "lookup": 22864
   },
   "files": [
     {
@@ -23,12 +23,12 @@
     },
     {
       "target": "webui/index.html",
-      "hash": "02702c9ade4162a5d03324644c0f9aab46087a9aa5fd8fd5db16c7d74baae3e0",
+      "hash": "723dc195156ab3379412fc88263b91c60a9dc13daaad6f49596047ec986dbe0e",
       "match": true
     },
     {
       "target": "webui/theme.css",
-      "hash": "fbedaaebed0adcc904319fd8f887306eb491aa037939ba94666110e85864a03f",
+      "hash": "4239c624dbbe809b32259d9bb71cc22974ef36eee79f0c7d83e072a554a64149",
       "match": true
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "target": "webui/app.js",
-      "hash": "e5b6145102a7fedd5a3eedd0bf13e29fff7bbaf36d283bce613a7d40ba4df5e6",
+      "hash": "514edcb2dce2abff4a6293b242661d2b899138a4128221a7728aecc595b5602d",
       "match": true
     },
     {
@@ -63,12 +63,12 @@
     },
     {
       "target": "lookup.jar",
-      "hash": "51808701d6e6d9aeeaa6e1854c06ac1ed4d26d562a3b1c2b694416b1ea1e21bd",
+      "hash": "5d032f973cc869bf91c65215c1d5ed11d45140b99e1176b6743f4574eea9f5f5",
       "match": true
     },
     {
       "target": "text-models.ini",
-      "hash": "da883fa0231bb88f9c69fd2cb8821e13b9f6fef235b536dd8d1cf9052159ea81",
+      "hash": "1a42ff280eb20b8fb76dfd85ce96362e27e05099d2b6d667c980e06b54f23da8",
       "match": true
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "target": "webui/web-lookup.js",
-      "hash": "c9f684cbe552f8ed668ed0fb90dba58a21b28d4fea25bef0d826e20f8879f1cc",
+      "hash": "15c4c5e3861379a8e100ed1c489a2caadf7ecbd091c3b552014d0f75f845ca1e",
       "match": true
     },
     {
@@ -114,11 +114,11 @@
   "visionModels": [
     {
       "id": "qwen3vl4b",
-      "status": "loaded"
+      "status": "unloaded"
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build 4a68f8eab3baa360; TTS mask=f0 threads=4\r\nvoice PID 10504 running\r\nvision PID 10506 running\r\ntts PID 10507 running\r\nasr PID 10508 running\r\nlookup PID 10505 running",
+  "launcherStatus": "Build f4f5a44ccd110f44; TTS mask=f0 threads=4\r\nvoice PID 22863 running\r\nvision PID 22865 running\r\ntts PID 22866 running\r\nasr PID 22867 running\r\nlookup PID 22864 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

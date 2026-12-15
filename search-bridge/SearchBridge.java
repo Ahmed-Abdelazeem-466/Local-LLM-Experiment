@@ -1,11 +1,338 @@
 package local.ahmed.lookup;
-import java.io.*;import java.net.*;import java.nio.charset.StandardCharsets;import java.util.*;import java.util.concurrent.*;import org.json.*;
-/** Does not log keys, queries or responses. No arbitrary upstream URLs or redirects. */
+
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.regex.*;
+import org.json.*;
+
+/**
+ * Local loopback multi-source open web search bridge (127.0.0.1:8086).
+ * Queries unblocked, key-free public web sources (Bing News/Web RSS, Hacker News Algolia, Wikipedia)
+ * without requiring Ollama or third-party accounts. No arbitrary URLs, no credential storage.
+ */
 public final class SearchBridge {
- static final String ORIGIN="http://127.0.0.1:8080";static final int PORT=8086;
- static String line(InputStream in)throws IOException{ByteArrayOutputStream o=new ByteArrayOutputStream();for(int i=0;i<4096;i++){int b=in.read();if(b<0)throw new EOFException();if(b==10)return o.toString("US-ASCII").trim();if(b!=13)o.write(b);}throw new IOException("header too long");}
- static byte[] body(InputStream in,int max)throws IOException{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] b=new byte[4096];for(int n;(n=in.read(b))>=0;){if(out.size()+n>max)throw new IOException("response too large");out.write(b,0,n);}return out.toByteArray();}
- static void send(OutputStream o,int code,String data)throws IOException{byte[] b=data.getBytes(StandardCharsets.UTF_8);o.write(("HTTP/1.1 "+code+" Result\r\nConnection: close\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: "+ORIGIN+"\r\nVary: Origin\r\nAccess-Control-Allow-Headers: Content-Type\r\nAccess-Control-Allow-Methods: POST, OPTIONS\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: "+b.length+"\r\n\r\n").getBytes(StandardCharsets.US_ASCII));o.write(b);o.flush();}
- static void serve(Socket socket){try(Socket s=socket){s.setSoTimeout(5000);InputStream in=new BufferedInputStream(s.getInputStream());OutputStream o=s.getOutputStream();String[] request=line(in).split(" ");if(request.length!=3)return;Map<String,String> h=new HashMap<>();for(int i=0;i<40;i++){String v=line(in);if(v.isEmpty())break;int k=v.indexOf(':');if(k<=0||i==39)return;h.put(v.substring(0,k).toLowerCase(Locale.ROOT),v.substring(k+1).trim());}if(request[0].equals("GET")&&request[1].equals("/health")){send(o,200,"{\"ok\":true}");return;}if(!ORIGIN.equals(h.get("origin"))||!request[1].equals("/search")){send(o,403,"{}");return;}if(request[0].equals("OPTIONS")){send(o,204,"");return;}if(!request[0].equals("POST")||!h.getOrDefault("content-type","").startsWith("application/json")){send(o,415,"{}");return;}int length=Integer.parseInt(h.getOrDefault("content-length","0"));if(length<2||length>4096){send(o,413,"{}");return;}byte[] buf=new byte[length];new DataInputStream(in).readFully(buf);JSONObject j=new JSONObject(new String(buf,StandardCharsets.UTF_8));String key=j.optString("key",""),q=j.optString("query","").trim();if(key.length()<8||key.length()>512||!key.matches("[!-~]+")){send(o,401,"{\"error\":\"An Ollama API key is required.\"}");return;}if(q.isEmpty()||q.length()>240){send(o,400,"{}");return;}HttpURLConnection c=(HttpURLConnection)new URL("https://ollama.com/api/web_search").openConnection();try{c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(4500);c.setReadTimeout(8500);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Authorization","Bearer "+key);c.setRequestProperty("Content-Type","application/json");try(OutputStream w=c.getOutputStream()){w.write(new JSONObject().put("query",q).put("max_results",3).toString().getBytes(StandardCharsets.UTF_8));}int code=c.getResponseCode();if(code!=200){send(o,code>=400&&code<=599?code:502,"{\"error\":\"Search provider did not return results.\"}");return;}try(InputStream rr=c.getInputStream()){JSONObject res=new JSONObject(new String(body(rr,220000),StandardCharsets.UTF_8));JSONArray rows=res.optJSONArray("results"),safe=new JSONArray();if(rows!=null)for(int k=0;k<Math.min(3,rows.length());k++){JSONObject x=rows.optJSONObject(k);if(x==null||!x.optString("url").startsWith("https://"))continue;safe.put(new JSONObject().put("url",clip(x.optString("url"),1500)).put("title",clip(x.optString("title"),160)).put("content",clip(x.optString("content"),850)));}send(o,200,new JSONObject().put("results",safe).toString());}}catch(Exception e){send(o,502,"{\"error\":\"Search network unavailable.\"}");}finally{c.disconnect();}}catch(Exception ignored){}}
- static String clip(String s,int n){return s.substring(0,Math.min(n,s.length()));}public static void main(String[] args)throws Exception{ThreadPoolExecutor ex=new ThreadPoolExecutor(2,2,0,TimeUnit.SECONDS,new ArrayBlockingQueue<Runnable>(3));try(ServerSocket server=new ServerSocket(PORT,8,InetAddress.getByName("127.0.0.1"))){while(true){Socket client=server.accept();try{ex.execute(()->serve(client));}catch(RejectedExecutionException busy){client.close();}}}}
+  static final String ORIGIN = "http://127.0.0.1:8080";
+  static final int PORT = 8086;
+  static final Pattern ITEM_RE = Pattern.compile("<item>([\\s\\S]*?)</item>", Pattern.CASE_INSENSITIVE);
+  static final Pattern TAG_RE = Pattern.compile("<[^>]+>");
+
+  static String line(InputStream in) throws IOException {
+    ByteArrayOutputStream o = new ByteArrayOutputStream();
+    for (int i = 0; i < 4096; i++) {
+      int b = in.read();
+      if (b < 0) throw new EOFException();
+      if (b == 10) return o.toString("US-ASCII").trim();
+      if (b != 13) o.write(b);
+    }
+    throw new IOException("header too long");
+  }
+
+  static byte[] body(InputStream in, int max) throws IOException {
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    byte[] b = new byte[4096];
+    for (int n; (n = in.read(b)) >= 0; ) {
+      if (out.size() + n > max) break;
+      out.write(b, 0, n);
+    }
+    return out.toByteArray();
+  }
+
+  static void send(OutputStream o, int code, String data) throws IOException {
+    byte[] b = data.getBytes(StandardCharsets.UTF_8);
+    String hdr = "HTTP/1.1 " + code + " Result\r\nConnection: close\r\nCache-Control: no-store\r\n"
+        + "Access-Control-Allow-Origin: " + ORIGIN + "\r\nVary: Origin\r\n"
+        + "Access-Control-Allow-Headers: Content-Type\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
+        + "Content-Type: application/json; charset=utf-8\r\nContent-Length: " + b.length + "\r\n\r\n";
+    o.write(hdr.getBytes(StandardCharsets.US_ASCII));
+    o.write(b);
+    o.flush();
+  }
+
+  static String clip(String s, int n) {
+    if (s == null) return "";
+    return s.length() <= n ? s : s.substring(0, n);
+  }
+
+  static String cleanText(String raw, int max) {
+    if (raw == null) return "";
+    String s = raw.replace("<![CDATA[", "").replace("]]>", "");
+    s = TAG_RE.matcher(s).replaceAll(" ");
+    s = s.replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'")
+         .replace("&apos;", "'").replace("&lt;", "<").replace("&gt;", ">")
+         .replace("&nbsp;", " ");
+    s = s.replaceAll("[\\x00-\\x1F\\x7F]+", " ").replaceAll("\\s+", " ").trim();
+    return clip(s, max);
+  }
+
+  static String xmlTag(String block, String tag) {
+    Matcher m = Pattern.compile("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">", Pattern.CASE_INSENSITIVE).matcher(block);
+    return m.find() ? m.group(1) : "";
+  }
+
+  static String unwrapBingUrl(String link) {
+    if (link == null) return "";
+    String s = link.replace("&amp;", "&").trim();
+    int idx = s.indexOf("url=");
+    if (idx >= 0) {
+      String rest = s.substring(idx + 4);
+      int amp = rest.indexOf('&');
+      if (amp >= 0) rest = rest.substring(0, amp);
+      try {
+        String decoded = URLDecoder.decode(rest, "UTF-8");
+        if (decoded.startsWith("https://")) return decoded;
+        if (decoded.startsWith("http://")) return "https://" + decoded.substring(7);
+      } catch (Exception ignored) {}
+    }
+    return s.startsWith("https://") ? s : "";
+  }
+
+  static String domainOf(String url) {
+    try {
+      String host = new URL(url).getHost();
+      return host.startsWith("www.") ? host.substring(4) : host;
+    } catch (Exception e) {
+      return "web";
+    }
+  }
+
+  static String fetchUrl(String urlStr, int maxBytes) throws IOException {
+    HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
+    try {
+      c.setInstanceFollowRedirects(true);
+      c.setUseCaches(false);
+      c.setConnectTimeout(4500);
+      c.setReadTimeout(6500);
+      c.setRequestMethod("GET");
+      c.setRequestProperty("User-Agent", "LocalAssistant/1.0");
+      c.setRequestProperty("Accept", "*/*");
+      if (c.getResponseCode() != 200) return null;
+      try (InputStream in = c.getInputStream()) {
+        return new String(body(in, maxBytes), StandardCharsets.UTF_8);
+      }
+    } finally {
+      c.disconnect();
+    }
+  }
+
+  static List<JSONObject> searchBingNews(String q) {
+    List<JSONObject> out = new ArrayList<>();
+    try {
+      String enc = URLEncoder.encode(q, "UTF-8");
+      String xml = fetchUrl("https://www.bing.com/news/search?format=rss&mkt=en-US&q=" + enc, 180000);
+      if (xml == null) return out;
+      Matcher m = ITEM_RE.matcher(xml);
+      while (m.find() && out.size() < 3) {
+        String item = m.group(1);
+        String title = cleanText(xmlTag(item, "title"), 150);
+        String url = unwrapBingUrl(xmlTag(item, "link"));
+        String desc = cleanText(xmlTag(item, "description"), 500);
+        if (title.isEmpty() || url.isEmpty() || desc.isEmpty()) continue;
+        out.add(new JSONObject()
+            .put("title", title)
+            .put("url", clip(url, 1500))
+            .put("content", desc)
+            .put("source", "Web News")
+            .put("domain", domainOf(url)));
+      }
+    } catch (Exception ignored) {}
+    return out;
+  }
+
+  static List<JSONObject> searchWikipedia(String q) {
+    List<JSONObject> out = new ArrayList<>();
+    try {
+      String enc = URLEncoder.encode(q, "UTF-8");
+      String raw = fetchUrl(
+          "https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=" + enc
+              + "&gsrnamespace=0&gsrlimit=2&prop=extracts%7Cinfo&exintro=1&explaintext=1&inprop=url&format=json&formatversion=2",
+          140000);
+      if (raw == null) return out;
+      JSONObject data = new JSONObject(raw);
+      JSONObject query = data.optJSONObject("query");
+      if (query == null) return out;
+      JSONArray pages = query.optJSONArray("pages");
+      if (pages == null) return out;
+      for (int i = 0; i < pages.length() && out.size() < 2; i++) {
+        JSONObject p = pages.optJSONObject(i);
+        if (p == null) continue;
+        String title = cleanText(p.optString("title", ""), 150);
+        String extract = cleanText(p.optString("extract", ""), 650);
+        String url = p.optString("fullurl", "");
+        if (title.isEmpty() || extract.isEmpty() || !url.startsWith("https://")) continue;
+        out.add(new JSONObject()
+            .put("title", title)
+            .put("url", clip(url, 1500))
+            .put("content", extract)
+            .put("source", "Reference")
+            .put("domain", domainOf(url)));
+      }
+    } catch (Exception ignored) {}
+    return out;
+  }
+
+  static List<JSONObject> searchHackerNews(String q) {
+    List<JSONObject> out = new ArrayList<>();
+    try {
+      String enc = URLEncoder.encode(q, "UTF-8");
+      String raw = fetchUrl("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=3&query=" + enc, 90000);
+      if (raw == null) return out;
+      JSONArray hits = new JSONObject(raw).optJSONArray("hits");
+      if (hits == null) return out;
+      for (int i = 0; i < hits.length() && out.size() < 2; i++) {
+        JSONObject h = hits.optJSONObject(i);
+        if (h == null) continue;
+        String title = cleanText(h.optString("title", ""), 150);
+        String url = h.optString("url", "");
+        if (!url.startsWith("https://")) {
+          String id = h.optString("objectID", "");
+          if (!id.isEmpty()) url = "https://news.ycombinator.com/item?id=" + id;
+        }
+        String text = cleanText(h.optString("story_text", ""), 400);
+        int pts = h.optInt("points", 0);
+        int comments = h.optInt("num_comments", 0);
+        String content = text.isEmpty()
+            ? (title + " (Hacker News discussion: " + pts + " points, " + comments + " comments)")
+            : text;
+        if (title.isEmpty() || !url.startsWith("https://")) continue;
+        out.add(new JSONObject()
+            .put("title", title)
+            .put("url", clip(url, 1500))
+            .put("content", content)
+            .put("source", "Community")
+            .put("domain", domainOf(url)));
+      }
+    } catch (Exception ignored) {}
+    return out;
+  }
+
+  static List<JSONObject> searchGoogleNews(String q) {
+    List<JSONObject> out = new ArrayList<>();
+    try {
+      String enc = URLEncoder.encode(q, "UTF-8");
+      String xml = fetchUrl("https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=" + enc, 180000);
+      if (xml == null) return out;
+      Matcher m = ITEM_RE.matcher(xml);
+      while (m.find() && out.size() < 3) {
+        String item = m.group(1);
+        String title = cleanText(xmlTag(item, "title"), 150);
+        String url = cleanText(xmlTag(item, "link"), 1500);
+        String pub = cleanText(xmlTag(item, "source"), 60);
+        String date = cleanText(xmlTag(item, "pubDate"), 40);
+        if (title.isEmpty() || !url.startsWith("https://")) continue;
+        String content = title + (pub.isEmpty() ? "" : " — " + pub) + (date.isEmpty() ? "" : " (" + date + ")");
+        out.add(new JSONObject()
+            .put("title", title)
+            .put("url", url)
+            .put("content", clip(content, 400))
+            .put("source", pub.isEmpty() ? "Google News" : pub)
+            .put("domain", pub.isEmpty() ? "news.google.com" : pub));
+      }
+    } catch (Exception ignored) {}
+    return out;
+  }
+
+  static final ExecutorService FETCH_POOL = Executors.newFixedThreadPool(4);
+
+  static JSONArray multiSourceSearch(String q) {
+    Future<List<JSONObject>> fNews = FETCH_POOL.submit(() -> searchBingNews(q));
+    Future<List<JSONObject>> fGNews = FETCH_POOL.submit(() -> searchGoogleNews(q));
+    Future<List<JSONObject>> fWiki = FETCH_POOL.submit(() -> searchWikipedia(q));
+    Future<List<JSONObject>> fHn = FETCH_POOL.submit(() -> searchHackerNews(q));
+    List<JSONObject> merged = new ArrayList<>();
+    List<JSONObject> news = getQuiet(fNews);
+    List<JSONObject> gnews = getQuiet(fGNews);
+    List<JSONObject> wiki = getQuiet(fWiki);
+    List<JSONObject> hn = getQuiet(fHn);
+    // Interleave sources so Bing Web News, Google News, Reference, and Community appear together
+    for (int i = 0; i < 3; i++) {
+      if (i < news.size()) merged.add(news.get(i));
+      if (i < gnews.size()) merged.add(gnews.get(i));
+      if (i < wiki.size()) merged.add(wiki.get(i));
+      if (i < hn.size()) merged.add(hn.get(i));
+    }
+    JSONArray safe = new JSONArray();
+    Set<String> seenUrls = new HashSet<>();
+    for (JSONObject item : merged) {
+      String u = item.optString("url", "");
+      if (!u.startsWith("https://") || !seenUrls.add(u)) continue;
+      safe.put(item);
+      if (safe.length() >= 4) break;
+    }
+    return safe;
+  }
+
+  static List<JSONObject> getQuiet(Future<List<JSONObject>> f) {
+    try {
+      return f.get(7500, TimeUnit.MILLISECONDS);
+    } catch (Exception e) {
+      f.cancel(true);
+      return Collections.emptyList();
+    }
+  }
+
+  static void serve(Socket socket) {
+    try (Socket s = socket) {
+      s.setSoTimeout(10000);
+      InputStream in = new BufferedInputStream(s.getInputStream());
+      OutputStream o = s.getOutputStream();
+      String[] request = line(in).split(" ");
+      if (request.length != 3) return;
+      Map<String, String> h = new HashMap<>();
+      for (int i = 0; i < 40; i++) {
+        String v = line(in);
+        if (v.isEmpty()) break;
+        int k = v.indexOf(':');
+        if (k <= 0 || i == 39) return;
+        h.put(v.substring(0, k).toLowerCase(Locale.ROOT), v.substring(k + 1).trim());
+      }
+      if (request[0].equals("GET") && request[1].equals("/health")) {
+        send(o, 200, "{\"ok\":true,\"mode\":\"multi-source-open-web\"}");
+        return;
+      }
+      if (!ORIGIN.equals(h.get("origin")) || !request[1].equals("/search")) {
+        send(o, 403, "{}");
+        return;
+      }
+      if (request[0].equals("OPTIONS")) {
+        send(o, 204, "");
+        return;
+      }
+      if (!request[0].equals("POST") || !h.getOrDefault("content-type", "").startsWith("application/json")) {
+        send(o, 415, "{}");
+        return;
+      }
+      int length = Integer.parseInt(h.getOrDefault("content-length", "0"));
+      if (length < 2 || length > 4096) {
+        send(o, 413, "{}");
+        return;
+      }
+      byte[] buf = new byte[length];
+      new DataInputStream(in).readFully(buf);
+      JSONObject j = new JSONObject(new String(buf, StandardCharsets.UTF_8));
+      String q = j.optString("query", "").trim();
+      if (q.isEmpty() || q.length() > 240) {
+        send(o, 400, "{\"error\":\"Query must be 1 to 240 characters.\"}");
+        return;
+      }
+      JSONArray results = multiSourceSearch(q);
+      send(o, 200, new JSONObject().put("results", results).toString());
+    } catch (Exception ignored) {}
+  }
+
+  public static void main(String[] args) throws Exception {
+    ThreadPoolExecutor ex = new ThreadPoolExecutor(2, 4, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(6));
+    try (ServerSocket server = new ServerSocket(PORT, 8, InetAddress.getByName("127.0.0.1"))) {
+      while (true) {
+        Socket client = server.accept();
+        try {
+          ex.execute(() -> serve(client));
+        } catch (RejectedExecutionException busy) {
+          client.close();
+        }
+      }
+    }
+  }
 }
