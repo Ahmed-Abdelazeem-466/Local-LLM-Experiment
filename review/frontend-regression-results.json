@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-16T15:33:58.122Z",
-  "passed": 45,
-  "total": 45,
+  "at": "2026-12-17T23:47:35.009Z",
+  "passed": 47,
+  "total": 47,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -182,6 +182,14 @@
     },
     {
       "name": "Reasoning slider hides on Qwen3-4B & Granite, Voice Call skips thinking, greetings skip search, and KV prefix stays immutable",
+      "passed": true
+    },
+    {
+      "name": "Voice Call web search resolves follow-ups, catches internet refusals, and syncs callLookupLabel",
+      "passed": true
+    },
+    {
+      "name": "Hold-to-Edit on user message populates composer and truncates subsequent turns on resend",
       "passed": true
     }
   ]

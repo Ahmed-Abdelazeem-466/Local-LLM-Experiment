@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "781c43208361fff8",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/781c43208361fff8",
+    "BuildId":  "b9df0c30b25f74fa",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/b9df0c30b25f74fa",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -10,12 +10,12 @@
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "a69b08c5b3f309f28428278d8762bcf1d9a04a213107194bcd0d096de2a25485"
+                      "Hash":  "c76885ff46d8513cfb5296d50810423da67fe4ee61d722f2f54f0490e915387d"
                   },
                   {
                       "Local":  "webui/theme.css",
                       "Target":  "webui/theme.css",
-                      "Hash":  "a3bc440d1d3c79fe8ec68b640a23897b54b9a1ba0a8d5cf5a7a75f224750a01f"
+                      "Hash":  "cff4b194f2881e059417000c3c545bcfab51d47239ce46fd6755a79af3c98130"
                   },
                   {
                       "Local":  "webui/glass-art.webp",
@@ -30,7 +30,7 @@
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "0a41de20e3c8aae07f2d76db9d2c063d5ca0045f1f1bdcf745922b8e6d00560c"
+                      "Hash":  "a32ac4aeab199c5aa6a85548f3862df97476d6229872dc26a95fc9ee02c8614e"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
@@ -70,7 +70,7 @@
                   {
                       "Local":  "webui/web-lookup.js",
                       "Target":  "webui/web-lookup.js",
-                      "Hash":  "55974600f5283a74a2a2454a34f042765be29906f23deb22d57e22ac62f97ea3"
+                      "Hash":  "4b5928011b1eead771323b2879ea960ec59f06c2195baa38cfbb45b9e01030b4"
                   },
                   {
                       "Local":  "whisper.cpp/build-android/bin/whisper-server-stripped",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-16T17:34:13.1725221+02:00"
+    "DeployedAt":  "2026-12-18T01:48:07.6056733+02:00"
 }

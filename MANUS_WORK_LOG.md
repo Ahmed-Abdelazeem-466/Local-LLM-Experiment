@@ -507,6 +507,18 @@ Diagnosed the `22.0 s` Granite and `60+ s` Qwen voice turn delays plus the `"Doo
   2. Enabled `"include_answer": true` on Tavily (`0` extra credits, still `1` credit/query on `basic` depth) with crisp `320`-char snippets so all 4 sources fit inside the prompt budget without truncation, and injected `Today's date: YYYY-MM-DD` + recency disambiguation into the retrieved evidence block. Verified live on phone: `"Could you tell me the release date of Doomsday movie?"` now accurately reports both *Doomsday (2008)* (March 14, 2008) and Marvel's *Avengers: Doomsday* (December 18, 2026 US / December 16, 2026 UK) in `29.5 s`.
 - Verification: **45/45** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, live runtime/lookup smoke tests, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
 
+## Voice Call internet search follow-ups & Hold-to-Edit user messages — 18 December 2026
+
+Deployed build **`b9df0c30b25f74fa`** (`qwen-local-v11`):
+- **Voice Call Web Search (`webui/web-lookup.js`, `webui/app.js`, `webui/index.html`):**
+  1. Added a `Web search: Off/Auto/On` toggle (`#callLookupBtn`) inside the Voice Session `…` menu and persisted the selected search mode in `localStorage` (`local-assistant-lookup-v1`).
+  2. Expanded `WebLookup.shouldSearch()` (`Auto` mode) to recognize internet/online/web requests plus ratings/reviews/weather/yesterday queries, added `WebLookup.isFollowUpSearchRequest()` so spoken follow-ups like *"search my question on the internet"* automatically resolve and search the user's previous question, and expanded the `Auto`-mode retry regex to catch real-time/internet refusal replies (*"I don't browse the internet in real-time"*, *"not a widely recognized"*) and immediately re-run with Tavily results.
+  3. Removed `"untrusted"` wording from the prompt wrapper so models reply naturally, updated `#callSubState` to display `'Searching the web…'` during live lookups, and stopped Voice Call ASR transcripts from sticking in the chat text composer (`if (!fromCall) inputEl.value = text`).
+- **Hold-to-Edit & Copy on User Messages (`webui/index.html`, `webui/theme.css`, `webui/app.js`):**
+  1. Added touch long-press (`420 ms` with movement cancellation + haptic feedback) and right-click context menu on every `.msg.user` bubble, opening a floating dark glass popover (`#userMsgMenu`) with **Copy** and **Edit**.
+  2. Selecting **Edit** loads the message into `#promptInput`, shows `#editBanner` (`Editing message` + Cancel button), and on resend truncates `messages` and chat DOM from that message forward before sending the edited prompt cleanly (persisted across reloads via `restoreHistory()`).
+- Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |
