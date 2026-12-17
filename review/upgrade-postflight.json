@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-15T23:02:10.567Z",
-  "build": "cb8321739b137333",
+  "at": "2026-12-17T23:06:19.612Z",
+  "build": "781c43208361fff8",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,11 +9,11 @@
     "8086": 200
   },
   "pids": {
-    "voice": 7126,
-    "vision": 7128,
-    "tts": 7131,
-    "asr": 7133,
-    "lookup": 7127
+    "voice": 7567,
+    "vision": 7569,
+    "tts": 7570,
+    "asr": 7571,
+    "lookup": 7568
   },
   "files": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "target": "webui/index.html",
-      "hash": "692876516158de3185a73d8b39fcf467041d51031029889894d6b7c044828a40",
+      "hash": "a69b08c5b3f309f28428278d8762bcf1d9a04a213107194bcd0d096de2a25485",
       "match": true
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "target": "webui/app.js",
-      "hash": "33c20e8d1720730fa42944b506a6970578ecd16a93dc927fe2b3b472b2c37131",
+      "hash": "0a41de20e3c8aae07f2d76db9d2c063d5ca0045f1f1bdcf745922b8e6d00560c",
       "match": true
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "target": "lookup.jar",
-      "hash": "1b7f1faa11dd6f7138674a8e8438bf4639077c6457ccfe2483d9db54920551b8",
+      "hash": "46d73d758f6a17ce2b10325ca899d3e7859843af347dc1c17f268a09c2786917",
       "match": true
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "target": "webui/web-lookup.js",
-      "hash": "15c4c5e3861379a8e100ed1c489a2caadf7ecbd091c3b552014d0f75f845ca1e",
+      "hash": "55974600f5283a74a2a2454a34f042765be29906f23deb22d57e22ac62f97ea3",
       "match": true
     },
     {
@@ -118,7 +118,7 @@
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build cb8321739b137333; TTS mask=f0 threads=4\r\nvoice PID 7126 running\r\nvision PID 7128 running\r\ntts PID 7131 running\r\nasr PID 7133 running\r\nlookup PID 7127 running",
+  "launcherStatus": "Build 781c43208361fff8; TTS mask=f0 threads=4\r\nvoice PID 7567 running\r\nvision PID 7569 running\r\ntts PID 7570 running\r\nasr PID 7571 running\r\nlookup PID 7568 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

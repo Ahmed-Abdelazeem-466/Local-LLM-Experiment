@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-15T23:02:02.212Z",
+  "at": "2026-12-16T15:34:46.328Z",
   "scope": "Android Chrome isolated JS world; public Apollo 11 query only; no active chat state or user messages used.",
   "network": "1\r\n0",
   "result": {
@@ -13,28 +13,28 @@
         "domain": "prezi.com"
       },
       {
-        "title": "Apollo 11 | The Planetary Society",
-        "url": "https://www.planetary.org/space-missions/apollo-11",
-        "snippet": "# Apollo 11 The first crewed Moon landing Apollo 11 was the first mission to land humans on the Moon. It fulfilled a 1961 goal set by President John F. Kennedy to send American astronauts to the surface and return them s",
-        "source": "Web",
-        "domain": "planetary.org"
-      },
-      {
-        "title": "Apollo 11 Mission Overview - NASA",
-        "url": "https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview",
-        "snippet": "# Mission Highlights Apollo 11 launched from Cape Kennedy on July 16, 1969, carrying Commander Neil Armstrong, Command Module Pilot Michael Collins and Lunar Module Pilot Edwin “Buzz” Aldrin into an initial Earth-orbit o",
-        "source": "Web",
-        "domain": "nasa.gov"
-      },
-      {
         "title": "Apollo 11 — Google Arts & Culture",
         "url": "https://artsandculture.google.com/entity/apollo-11/m0hsp?categoryId=topic",
         "snippet": "Apollo 11 was the spaceflight that first landed humans on the Moon. Commander Neil Armstrong and lunar module pilot Buzz Aldrin formed the American crew that landed the Apollo Lunar Module Eagle on July 20, 1969, at 20:1",
         "source": "Web",
         "domain": "artsandculture.google.com"
+      },
+      {
+        "title": "Apollo 11 | History | Research Starters | EBSCOhost",
+        "url": "https://www.ebsco.com/research-starters/history/apollo-11#:~:text=The%20Apollo%2011%20mission%20launched,the%20lunar%20module%20named%20Eagle.",
+        "snippet": "# Apollo 11 Upon landing in the Sea of Tranquility, Armstrong became the first human to step onto the moon, famously declaring, \"That's one small step for a man, one giant leap for mankind.\" The two astronauts spent abou",
+        "source": "Web",
+        "domain": "ebsco.com"
+      },
+      {
+        "title": "Apollo 11 Timeline | Preceden",
+        "url": "https://www.preceden.com/timeline/apollo-11",
+        "snippet": "1. Apollo 11 launched from Kennedy Space Center on July 16, 1969. 2. Neil Armstrong became the first person to walk on the Moon on July 20, 1969. 3. Buzz Aldrin joined Armstrong on the lunar surface 19 minutes later. 4. ",
+        "source": "Web",
+        "domain": "preceden.com"
       }
     ],
-    "contextChars": 2774,
+    "contextChars": 1766,
     "reply": "Apollo 11 landed on the Moon on July 20, 1969.",
     "status": 200
   },

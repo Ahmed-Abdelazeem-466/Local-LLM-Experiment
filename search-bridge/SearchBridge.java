@@ -122,9 +122,19 @@ public final class SearchBridge {
     return "Web";
   }
 
-  static List<JSONObject> searchTavily(String q, String apiKey, boolean redditOnly) {
+  static class TavilyResponse {
+    final String answer;
+    final List<JSONObject> items;
+    TavilyResponse(String answer, List<JSONObject> items) {
+      this.answer = answer;
+      this.items = items;
+    }
+  }
+
+  static TavilyResponse searchTavily(String q, String apiKey, boolean redditOnly) {
     List<JSONObject> out = new ArrayList<>();
-    if (apiKey == null || apiKey.length() < 12) return out;
+    String synthAnswer = "";
+    if (apiKey == null || apiKey.length() < 12) return new TavilyResponse("", out);
     HttpURLConnection c = null;
     try {
       c = (HttpURLConnection) new URL("https://api.tavily.com/search").openConnection();
@@ -143,26 +153,27 @@ public final class SearchBridge {
           .put("query", cleanQ)
           .put("search_depth", "basic")
           .put("max_results", 5)
-          .put("include_answer", false);
+          .put("include_answer", true);
       if (redditOnly) {
         payload.put("include_domains", new JSONArray().put("reddit.com"));
       }
       try (OutputStream w = c.getOutputStream()) {
         w.write(payload.toString().getBytes(StandardCharsets.UTF_8));
       }
-      if (c.getResponseCode() != 200) return out;
+      if (c.getResponseCode() != 200) return new TavilyResponse("", out);
       try (InputStream in = c.getInputStream()) {
         JSONObject res = new JSONObject(new String(body(in, 240000), StandardCharsets.UTF_8));
+        synthAnswer = cleanText(res.optString("answer", ""), 420);
         JSONArray rows = res.optJSONArray("results");
-        if (rows == null) return out;
+        if (rows == null) return new TavilyResponse(synthAnswer, out);
         for (int i = 0; i < rows.length() && out.size() < 4; i++) {
           JSONObject r = rows.optJSONObject(i);
           if (r == null) continue;
           String url = r.optString("url", "").trim();
           if (url.startsWith("http://")) url = "https://" + url.substring(7);
           if (!url.startsWith("https://")) continue;
-          String title = cleanText(r.optString("title", ""), 150);
-          String content = cleanText(r.optString("content", ""), 650);
+          String title = cleanText(r.optString("title", ""), 140);
+          String content = cleanText(r.optString("content", ""), 320);
           if (title.isEmpty() || content.isEmpty()) continue;
           String dom = domainOf(url);
           out.add(new JSONObject()
@@ -177,7 +188,7 @@ public final class SearchBridge {
     } finally {
       if (c != null) c.disconnect();
     }
-    return out;
+    return new TavilyResponse(synthAnswer, out);
   }
 
   static String fetchUrl(String urlStr, int maxBytes) throws IOException {
@@ -317,16 +328,21 @@ public final class SearchBridge {
 
   static final ExecutorService FETCH_POOL = Executors.newFixedThreadPool(4);
 
-  static JSONArray multiSourceSearch(String q) {
+  static JSONObject multiSourceSearch(String q) throws JSONException {
     String tavilyKey = readTavilyKey();
     if (!tavilyKey.isEmpty()) {
       boolean wantsReddit = q.toLowerCase(Locale.ROOT).matches(".*(\\breddit\\b|\\br/[a-z0-9_]+).*");
       List<JSONObject> tavily = new ArrayList<>();
+      String answer = "";
       if (wantsReddit) {
-        tavily.addAll(searchTavily(q, tavilyKey, true));
+        TavilyResponse tr = searchTavily(q, tavilyKey, true);
+        answer = tr.answer;
+        tavily.addAll(tr.items);
       }
       if (tavily.size() < 4) {
-        tavily.addAll(searchTavily(q, tavilyKey, false));
+        TavilyResponse tr = searchTavily(q, tavilyKey, false);
+        if (answer.isEmpty()) answer = tr.answer;
+        tavily.addAll(tr.items);
       }
       if (!tavily.isEmpty()) {
         JSONArray arr = new JSONArray();
@@ -336,7 +352,9 @@ public final class SearchBridge {
           if (u.startsWith("https://") && seen.add(u)) arr.put(item);
           if (arr.length() >= 4) break;
         }
-        if (arr.length() > 0) return arr;
+        if (arr.length() > 0) {
+          return new JSONObject().put("answer", answer).put("results", arr);
+        }
       }
     }
     Future<List<JSONObject>> fNews = FETCH_POOL.submit(() -> searchBingNews(q));
@@ -362,7 +380,7 @@ public final class SearchBridge {
       safe.put(item);
       if (safe.length() >= 4) break;
     }
-    return safe;
+    return new JSONObject().put("answer", "").put("results", safe);
   }
 
   static List<JSONObject> getQuiet(Future<List<JSONObject>> f) {
@@ -419,8 +437,8 @@ public final class SearchBridge {
         send(o, 400, "{\"error\":\"Query must be 1 to 240 characters.\"}");
         return;
       }
-      JSONArray results = multiSourceSearch(q);
-      send(o, 200, new JSONObject().put("results", results).toString());
+      JSONObject searchOut = multiSourceSearch(q);
+      send(o, 200, searchOut.toString());
     } catch (Exception ignored) {}
   }
 

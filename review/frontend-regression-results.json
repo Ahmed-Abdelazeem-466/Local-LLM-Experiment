@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-15T22:52:12.395Z",
-  "passed": 44,
-  "total": 44,
+  "at": "2026-12-16T15:33:58.122Z",
+  "passed": 45,
+  "total": 45,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -129,7 +129,7 @@
       "passed": true
     },
     {
-      "name": "tools modal removes Audio, Tutor, Wikipedia/Ollama config and keeps clean tools",
+      "name": "tools modal removes Audio, Tutor, Reasoning, Wikipedia/Ollama config and keeps 5 clean tools",
       "passed": true
     },
     {
@@ -178,6 +178,10 @@
     },
     {
       "name": "Codex Extra High budget, numbered lists, culinary units, and 2-ahead TTS prefetch work cleanly",
+      "passed": true
+    },
+    {
+      "name": "Reasoning slider hides on Qwen3-4B & Granite, Voice Call skips thinking, greetings skip search, and KV prefix stays immutable",
       "passed": true
     }
   ]

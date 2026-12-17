@@ -492,6 +492,21 @@ Analyzed both screen recordings (`video_20261215_231516.mp4` and `video_20261215
 - **Tavily Search API + Per-Message Total Duration Timer:** configured `SearchBridge.java` to read `/data/local/tmp/v70ai/tavily.key` (gitignored locally, never committed) for Tavily web/Reddit/GitHub search with automatic multi-source fallback, and added the total response duration (`X.X s` until last token) right beside the `⋯` options button on every assistant reply.
 - Verification: **44/44** frontend regressions, **4/4** TTS + **7/7** downloader tests, **42/42** Chrome layout cases, **14/14** modal checks, `ZERO_OOV_SKIPPED` in `tts.log`, and **16/16** phone SHA-256 hashes verified.
 
+## Sub-second Voice Call pre-warming & KV-cache fix, conditional Codex reasoning UI, and Tavily synthesized search — 16 December 2026
+
+Diagnosed the `22.0 s` Granite and `60+ s` Qwen voice turn delays plus the `"Doomsday movie"` search discrepancy from `/data/local/tmp/v70ai/voice_llm.log`, then deployed build **`781c43208361fff8`** (`qwen-local-v10`):
+- **Sub-second / low-latency Voice Call (`22.0 s → 0.84 s` on Granite, `60+ s → 2.53 s` on Qwen3.5-2B):**
+  1. Added debounced background model pre-warming (`warmSelectedModel` in `webui/app.js`) when picking a model so `llama-router` swaps GGUF weights and caches the system prompt in RAM *before* the user speaks, eliminating the `5–8 s` cold-swap delay on Turn 1.
+  2. Separated Voice Call history into a compact rolling `voiceMessages` buffer (`260`-token budget, `SYSTEM_VOICE`, `max_tokens: 96`, direct non-thinking mode `useThink = false`) so voice turns never prefill `~975` tokens of prior long chat essays (`12.7 s` prefill eliminated).
+  3. Made `payload[0]` (system prompt) 100% byte-immutable across `appendLookupToMessages()` so `llama.cpp` LCP KV-cache reuse stays active across turns, and always passed `reasoning_format: 'deepseek'` so empty `<think></think>` template tags are stripped in C++ and never spoken by TTS.
+- **Conditional Codex Reasoning UI (`webui/index.html`, `webui/app.js`):**
+  1. Removed `#thinkBtn` (`Reasoning: ...`) from `#toolSheet`, leaving 5 clean tool buttons (`Speak`, `Photo / Video`, `Camera`, `Screen`, `Web search`).
+  2. Hid `#reasoningCard` inside `#modelSheet` whenever a direct-only model (`Qwen3-4B` or `Granite-3.1-3B`) is selected; the 5-level Codex Reasoning slider now renders exclusively for `Qwen3.5-2B`.
+- **Tavily Search Accuracy & Greeting Filter (`search-bridge/SearchBridge.java`, `webui/web-lookup.js`):**
+  1. Added `isCasualGreeting()` in `WebLookup.shouldSearch()` so greetings and small talk (`"Hey, how are you?"`, `"hi"`, `"thanks"`) never trigger external Tavily calls or burn API credits even when `Web search: On`.
+  2. Enabled `"include_answer": true` on Tavily (`0` extra credits, still `1` credit/query on `basic` depth) with crisp `320`-char snippets so all 4 sources fit inside the prompt budget without truncation, and injected `Today's date: YYYY-MM-DD` + recency disambiguation into the retrieved evidence block. Verified live on phone: `"Could you tell me the release date of Doomsday movie?"` now accurately reports both *Doomsday (2008)* (March 14, 2008) and Marvel's *Avengers: Doomsday* (December 18, 2026 US / December 16, 2026 UK) in `29.5 s`.
+- Verification: **45/45** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, live runtime/lookup smoke tests, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

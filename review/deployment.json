@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "cb8321739b137333",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/cb8321739b137333",
+    "BuildId":  "781c43208361fff8",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/781c43208361fff8",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -10,7 +10,7 @@
                   {
                       "Local":  "webui/index.html",
                       "Target":  "webui/index.html",
-                      "Hash":  "692876516158de3185a73d8b39fcf467041d51031029889894d6b7c044828a40"
+                      "Hash":  "a69b08c5b3f309f28428278d8762bcf1d9a04a213107194bcd0d096de2a25485"
                   },
                   {
                       "Local":  "webui/theme.css",
@@ -30,7 +30,7 @@
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "33c20e8d1720730fa42944b506a6970578ecd16a93dc927fe2b3b472b2c37131"
+                      "Hash":  "0a41de20e3c8aae07f2d76db9d2c063d5ca0045f1f1bdcf745922b8e6d00560c"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
@@ -50,7 +50,7 @@
                   {
                       "Local":  "search-bridge/lookup.jar",
                       "Target":  "lookup.jar",
-                      "Hash":  "1b7f1faa11dd6f7138674a8e8438bf4639077c6457ccfe2483d9db54920551b8"
+                      "Hash":  "46d73d758f6a17ce2b10325ca899d3e7859843af347dc1c17f268a09c2786917"
                   },
                   {
                       "Local":  "text-models.ini",
@@ -70,7 +70,7 @@
                   {
                       "Local":  "webui/web-lookup.js",
                       "Target":  "webui/web-lookup.js",
-                      "Hash":  "15c4c5e3861379a8e100ed1c489a2caadf7ecbd091c3b552014d0f75f845ca1e"
+                      "Hash":  "55974600f5283a74a2a2454a34f042765be29906f23deb22d57e22ac62f97ea3"
                   },
                   {
                       "Local":  "whisper.cpp/build-android/bin/whisper-server-stripped",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-16T01:01:23.0545703+02:00"
+    "DeployedAt":  "2026-12-16T17:34:13.1725221+02:00"
 }
