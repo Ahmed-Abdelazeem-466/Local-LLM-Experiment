@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-18T00:55:35.739Z",
-  "build": "0a70e4bf4416fc15",
+  "at": "2026-12-18T14:50:04.075Z",
+  "build": "86d1e06c860e254c",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,16 +9,16 @@
     "8086": 200
   },
   "pids": {
-    "voice": 7567,
-    "vision": 7569,
-    "tts": 7570,
-    "asr": 7571,
-    "lookup": 7568
+    "voice": 16046,
+    "vision": 16048,
+    "tts": 16049,
+    "asr": 16050,
+    "lookup": 16047
   },
   "files": [
     {
       "target": "start.sh",
-      "hash": "7e16b8fe3a9d7ce2c3428a3ffd841e91c2f46b9a552fb0063ca953be8d25b0b6",
+      "hash": "6a7fdfd4218e273e51cbbe160c750ad5856c6712b919480163b71f549b5d0e57",
       "match": true
     },
     {
@@ -118,7 +118,7 @@
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build 0a70e4bf4416fc15; TTS mask=f0 threads=4\r\nvoice PID 7567 running\r\nvision PID 7569 running\r\ntts PID 7570 running\r\nasr PID 7571 running\r\nlookup PID 7568 running",
+  "launcherStatus": "Build 86d1e06c860e254c; TTS mask=f0 threads=4\r\nvoice PID 16046 running\r\nvision PID 16048 running\r\ntts PID 16049 running\r\nasr PID 16050 running\r\nlookup PID 16047 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

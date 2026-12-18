@@ -47,8 +47,10 @@ setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/vision-m
 echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
 echo $! > "$RUN/tts.pid"
-if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
-  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+ASR_MODEL=${ASR_MODEL:-$BASE/asr/ggml-base.en-q5_1.bin}
+[ -f "$ASR_MODEL" ] || ASR_MODEL="$BASE/asr/ggml-tiny.en.bin"
+if [ -x "$BASE/whisper-server" ] && [ -f "$ASR_MODEL" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$ASR_MODEL" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
   echo $! > "$RUN/asr.pid"
 else
   echo 'Local ASR assets absent; voice input disabled, no remote fallback.'

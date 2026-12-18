@@ -1,0 +1,196 @@
+{
+  "at": "2026-12-18T14:48:48.937Z",
+  "modelId": "lfm2-8b-a1b",
+  "phoneGguf": "/data/local/tmp/v70ai/experiments/lfm2-8b-a1b/LFM2-8B-A1B-Q4_0.gguf",
+  "androidSdk": "37",
+  "loadMs": 12117,
+  "beforeMem": {
+    "memTotalKiB": 11758216,
+    "memAvailableKiB": 7337604,
+    "swapTotalKiB": 25165820,
+    "swapFreeKiB": 22254460,
+    "hwmKiB": 20976,
+    "rssKiB": 6760,
+    "swapKiB": 4788,
+    "tempC": 27.8
+  },
+  "medianFirstSec": 0.994,
+  "medianTotalSec": 1.701,
+  "medianPromptTokSec": 41.31,
+  "medianGenTokSec": 15.66,
+  "peakHwmGiB": 5.86,
+  "peakSwapMiB": 692.1,
+  "minMemAvailGiB": 2.68,
+  "passedTasks": 8,
+  "totalTasks": 8,
+  "records": [
+    {
+      "id": "spoken-math",
+      "prompt": "What is nineteen plus twenty three?",
+      "reply": "Nineteen plus twenty-three equals forty-two.",
+      "correct": true,
+      "firstTextMs": 1193.7,
+      "totalMs": 1910.7,
+      "promptTokSec": 24.89,
+      "genTokSec": 13.95,
+      "predictedTokens": 11,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2861096,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 20562600,
+        "hwmKiB": 6144572,
+        "rssKiB": 5545884,
+        "swapKiB": 708724,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "numeric-math",
+      "prompt": "What is 19 plus 23?",
+      "reply": "19 + 23 = 42.",
+      "correct": true,
+      "firstTextMs": 791.5,
+      "totalMs": 1314,
+      "promptTokSec": 37.24,
+      "genTokSec": 15.32,
+      "predictedTokens": 9,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2825752,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 20681896,
+        "hwmKiB": 6144572,
+        "rssKiB": 5673308,
+        "swapKiB": 582772,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "fact",
+      "prompt": "What is the capital of Egypt?",
+      "reply": "The capital of Egypt is Cairo.",
+      "correct": true,
+      "firstTextMs": 767.7,
+      "totalMs": 1225.6,
+      "promptTokSec": 37.03,
+      "genTokSec": 15.29,
+      "predictedTokens": 8,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2819808,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 20837032,
+        "hwmKiB": 6144572,
+        "rssKiB": 5860748,
+        "swapKiB": 393476,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "extraction",
+      "prompt": "Return only JSON with name and time. Note: Ahmed meets Sara at 14:30 tomorrow.",
+      "reply": "{\"name\": \"Ahmed meets Sara\", \"time\": \"14:30\"}",
+      "correct": true,
+      "firstTextMs": 1016,
+      "totalMs": 2162.3,
+      "promptTokSec": 41.17,
+      "genTokSec": 15.71,
+      "predictedTokens": 19,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2822648,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 20957352,
+        "hwmKiB": 6144572,
+        "rssKiB": 5940756,
+        "swapKiB": 282092,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "grounded",
+      "prompt": "Use only this note: The appointment moved from Monday to Thursday at 10 am. What is the new day and time?",
+      "reply": "The appointment is now on Thursday at 10 am.",
+      "correct": true,
+      "firstTextMs": 1102.7,
+      "totalMs": 1802.8,
+      "promptTokSec": 42.05,
+      "genTokSec": 15.71,
+      "predictedTokens": 12,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2815248,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 21067688,
+        "hwmKiB": 6144572,
+        "rssKiB": 6022476,
+        "swapKiB": 196964,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "logic",
+      "prompt": "All blue boxes are heavy. This box is blue. Is this box heavy? Answer yes or no.",
+      "reply": "Yes.",
+      "correct": true,
+      "firstTextMs": 1019.9,
+      "totalMs": 1148,
+      "promptTokSec": 41.46,
+      "genTokSec": 15.68,
+      "predictedTokens": 3,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2856472,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 21128104,
+        "hwmKiB": 6144572,
+        "rssKiB": 6090720,
+        "swapKiB": 127268,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "writing",
+      "prompt": "Write one polite sentence asking a colleague to send the meeting notes, under 20 words.",
+      "reply": "Could you kindly share the meeting notes when available? Thank you!",
+      "correct": true,
+      "firstTextMs": 970.4,
+      "totalMs": 1790.7,
+      "promptTokSec": 41.79,
+      "genTokSec": 15.86,
+      "predictedTokens": 14,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2844632,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 21163944,
+        "hwmKiB": 6144572,
+        "rssKiB": 6134788,
+        "swapKiB": 84988,
+        "tempC": 27.8
+      }
+    },
+    {
+      "id": "arabic",
+      "prompt": "أجب بالعربية في جملة قصيرة: ما عاصمة مصر؟",
+      "reply": "القاهرة هي عاصمة مصر.",
+      "correct": true,
+      "firstTextMs": 972.5,
+      "totalMs": 1611.8,
+      "promptTokSec": 42,
+      "genTokSec": 15.65,
+      "predictedTokens": 11,
+      "mem": {
+        "memTotalKiB": 11758216,
+        "memAvailableKiB": 2842760,
+        "swapTotalKiB": 25165820,
+        "swapFreeKiB": 21165224,
+        "hwmKiB": 6144572,
+        "rssKiB": 6137028,
+        "swapKiB": 84104,
+        "tempC": 27.8
+      }
+    }
+  ]
+}

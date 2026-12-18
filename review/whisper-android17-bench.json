@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-18T13:50:57.488Z",
+  "androidSdk": "37",
+  "results": [
+    {
+      "id": "tiny.en",
+      "loadMs": 376,
+      "hwmMiB": 148.1,
+      "rssMiB": 144.6,
+      "medianMs": 1152,
+      "turns": [
+        {
+          "id": "doomsday",
+          "durationSec": 3.67,
+          "ms": 1152,
+          "rtf": 0.314,
+          "expected": "Could you search on the internet for the release date of Avengers Doomsday movie?",
+          "got": "Could you search on the Internet for the release date of Avengers Doomsday Movie?"
+        },
+        {
+          "id": "ram24",
+          "durationSec": 4.84,
+          "ms": 1190,
+          "rtf": 0.246,
+          "expected": "Tell me about mobile phones with twenty four gigabytes of RAM like Nubia Red Magic.",
+          "got": "Tell me about mobile phones with 24 gigabytes of RAM like Nubia Red Magic."
+        },
+        {
+          "id": "spiderverse",
+          "durationSec": 4.45,
+          "ms": 1138,
+          "rtf": 0.256,
+          "expected": "What is nineteen plus twenty three, and when does Spider-Man Beyond the Spider-Verse release?",
+          "got": "What is 19+23 and when does Spider-Man beyond the Spider-Verse release?"
+        }
+      ]
+    },
+    {
+      "id": "base.en-q5_1",
+      "loadMs": 364,
+      "hwmMiB": 154.1,
+      "rssMiB": 150.7,
+      "medianMs": 1731,
+      "turns": [
+        {
+          "id": "doomsday",
+          "durationSec": 3.67,
+          "ms": 1747,
+          "rtf": 0.476,
+          "expected": "Could you search on the internet for the release date of Avengers Doomsday movie?",
+          "got": "Could you search on the internet for the release date of Avengers' doomsday movie?"
+        },
+        {
+          "id": "ram24",
+          "durationSec": 4.84,
+          "ms": 1731,
+          "rtf": 0.358,
+          "expected": "Tell me about mobile phones with twenty four gigabytes of RAM like Nubia Red Magic.",
+          "got": "Tell me about mobile phones with 24GB of RAM like Nubia Red Magic."
+        },
+        {
+          "id": "spiderverse",
+          "durationSec": 4.45,
+          "ms": 1726,
+          "rtf": 0.388,
+          "expected": "What is nineteen plus twenty three, and when does Spider-Man Beyond the Spider-Verse release?",
+          "got": "What is 19+23 and when does Spider-Man Beyond the Spider-Verse release?"
+        }
+      ]
+    },
+    {
+      "id": "small.en-q5_1",
+      "loadMs": 356,
+      "hwmMiB": 349.1,
+      "rssMiB": 345.6,
+      "medianMs": 6425,
+      "turns": [
+        {
+          "id": "doomsday",
+          "durationSec": 3.67,
+          "ms": 6386,
+          "rtf": 1.74,
+          "expected": "Could you search on the internet for the release date of Avengers Doomsday movie?",
+          "got": "Could you search on the internet for the release date of Avengers Doomsday Movie?"
+        },
+        {
+          "id": "ram24",
+          "durationSec": 4.84,
+          "ms": 6425,
+          "rtf": 1.327,
+          "expected": "Tell me about mobile phones with twenty four gigabytes of RAM like Nubia Red Magic.",
+          "got": "Tell me about mobile phones with 24 GB of RAM-like Nubia Red Magic."
+        },
+        {
+          "id": "spiderverse",
+          "durationSec": 4.45,
+          "ms": 6436,
+          "rtf": 1.446,
+          "expected": "What is nineteen plus twenty three, and when does Spider-Man Beyond the Spider-Verse release?",
+          "got": "What is 19+23 and when does Spider-Man Beyond the Spider-Verse release?"
+        }
+      ]
+    }
+  ]
+}

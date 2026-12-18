@@ -1,11 +1,11 @@
 ﻿{
-    "BuildId":  "0a70e4bf4416fc15",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/0a70e4bf4416fc15",
+    "BuildId":  "86d1e06c860e254c",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/86d1e06c860e254c",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
                       "Target":  "start.sh",
-                      "Hash":  "7e16b8fe3a9d7ce2c3428a3ffd841e91c2f46b9a552fb0063ca953be8d25b0b6"
+                      "Hash":  "6a7fdfd4218e273e51cbbe160c750ad5856c6712b919480163b71f549b5d0e57"
                   },
                   {
                       "Local":  "webui/index.html",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-18T02:54:33.0910591+02:00"
+    "DeployedAt":  "2026-12-18T15:54:35.2758405+02:00"
 }

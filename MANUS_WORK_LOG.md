@@ -275,8 +275,10 @@ setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/smolvlm2-500m.gguf" --mm
 echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
 echo $! > "$RUN/tts.pid"
-if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
-  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+ASR_MODEL=${ASR_MODEL:-$BASE/asr/ggml-base.en-q5_1.bin}
+[ -f "$ASR_MODEL" ] || ASR_MODEL="$BASE/asr/ggml-tiny.en.bin"
+if [ -x "$BASE/whisper-server" ] && [ -f "$ASR_MODEL" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$ASR_MODEL" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
   echo $! > "$RUN/asr.pid"
 else
   echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
@@ -428,8 +430,10 @@ setsid taskset f0 "$BASE/llama-server" -m "$BASE/models/smolvlm2-500m.gguf" --mm
 echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
 echo $! > "$RUN/tts.pid"
-if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
-  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+ASR_MODEL=${ASR_MODEL:-$BASE/asr/ggml-base.en-q5_1.bin}
+[ -f "$ASR_MODEL" ] || ASR_MODEL="$BASE/asr/ggml-tiny.en.bin"
+if [ -x "$BASE/whisper-server" ] && [ -f "$ASR_MODEL" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$ASR_MODEL" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
   echo $! > "$RUN/asr.pid"
 else
   echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
@@ -541,6 +545,17 @@ Deployed build **`0a70e4bf4416fc15`** (`qwen-local-v14`):
 - **Liquid Glass Model & Voice Picker Sheets (`webui/theme.css`):** restyled `.sheet-body`, `.model-choice`, and `.codex-reasoning-card` in `#modelSheet` (shared across Text & Voice tabs) and `#voiceSheet` to translucent frosted liquid glass cards with soft blue glass selection highlights.
 - Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
 
+## Android 17 Whisper upgrade (`base.en-q5_1`) & 7B–8.3B MoE phone trials (`Granite-4.0-H-Tiny` & `LFM2-8B-A1B`) — 18 December 2026
+
+Deployed build **`86d1e06c860e254c`** on Ahmed's vivo V70 FE after his upgrade to **Android 17 (SDK 37)**:
+- **Whisper ASR Benchmark & Upgrade (`tools/whisper-phone-bench.mjs`, `review/whisper-android17-bench.json`, `start_on_phone.sh`):**
+  - Benchmarked `ggml-tiny.en.bin` (`1.15 s`, `148.1 MiB`), `ggml-base.en-q5_1.bin` (`1.73 s`, `154.1 MiB`, `59.7 MB`), and `ggml-small.en-q5_1.bin` (`6.43 s`, `349.1 MiB`, `190.1 MB`).
+  - Upgraded `start_on_phone.sh` to default `ASR_MODEL` to `/data/local/tmp/v70ai/asr/ggml-base.en-q5_1.bin` (with automatic fallback to `ggml-tiny.en.bin`) — nearly 2× parameter capacity for only `+0.58 s` and `+6 MiB` RAM.
+- **Live Android 17 MoE Trials (`tools/moe-phone-bench.mjs`, same 8-task suite, 4 big cores, 2K ctx, CPU `-ngl 0`):**
+  - **`Granite-4.0-H-Tiny` (`7B` total / `~1B` active, `Q4_K_M`, `4.23 GB`, `review/granite4-tiny-phone-results.json`):** **`8/8` (`100%`)**, `1.119 s` median first text, `2.327 s` median full reply, **`12.13 tok/s`** gen, `5.26 GiB` peak RSS (`894 MiB` swap, `2.03 GiB` min available RAM).
+  - **`LFM2-8B-A1B` (`8.3B` total / `1.5B` active, `Q4_0`, `4.73 GB`, `review/lfm2-8b-a1b-phone-results.json`):** **`8/8` (`100%`)**, **`0.994 s`** median first text, **`1.701 s`** median full reply, **`15.66 tok/s`** gen, `5.86 GiB` peak RSS (`692 MiB` swap, `2.68 GiB` min available RAM).
+- Both GGUF weights remain staged on phone under `/data/local/tmp/v70ai/experiments/` awaiting Ahmed's picker preference; active services restored cleanly on build `86d1e06c860e254c`.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |
@@ -613,8 +628,10 @@ setsid taskset f0 "$BASE/llama-router" --offline --models-preset "$BASE/vision-m
 echo $! > "$RUN/vision.pid"
 setsid env CLASSPATH="$BASE/tts/tts_server.jar" LD_LIBRARY_PATH="$BASE/tts" TTS_THREADS="$TTS_THREADS" taskset "$TTS_MASK" /system/bin/app_process64 -Djava.library.path="$BASE/tts" "$BASE/tts" com.k2fsa.sherpa.onnx.TtsServer "$BASE/tts/piper" 8082 > "$BASE/tts.log" 2>&1 < /dev/null &
 echo $! > "$RUN/tts.pid"
-if [ -x "$BASE/whisper-server" ] && [ -f "$BASE/asr/ggml-tiny.en.bin" ]; then
-  setsid taskset f0 "$BASE/whisper-server" -m "$BASE/asr/ggml-tiny.en.bin" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
+ASR_MODEL=${ASR_MODEL:-$BASE/asr/ggml-base.en-q5_1.bin}
+[ -f "$ASR_MODEL" ] || ASR_MODEL="$BASE/asr/ggml-tiny.en.bin"
+if [ -x "$BASE/whisper-server" ] && [ -f "$ASR_MODEL" ]; then
+  setsid taskset f0 "$BASE/whisper-server" -m "$ASR_MODEL" --host 127.0.0.1 --port 8083 -t 4 -l en -ng -nt -bo 1 -bs 1 > "$BASE/asr.log" 2>&1 < /dev/null &
   echo $! > "$RUN/asr.pid"
 else
   echo 'Local ASR assets absent; voice input disabled, no remote fallback.'
