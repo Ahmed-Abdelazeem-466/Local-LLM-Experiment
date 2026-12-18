@@ -52,7 +52,8 @@
       </div>
       <div class="voice-status"><span id="callSubState" role="status">Tap Speak to begin</span><button id="voiceTrigger" class="voice-pill-trigger" aria-label="Choose voice engine: Piper Lessac" aria-haspopup="dialog" aria-controls="voiceSheet" onclick="showSheet('voiceSheet')"><span id="voiceTriggerLabel">Piper Lessac</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
     </header>
-    <main class="call-center" aria-label="Voice conversation">
+    <main id="callCenter" class="call-center" aria-label="Voice conversation">
+      <div id="callTranscript" class="call-transcript" aria-live="polite"></div>
       <section class="answer-card"><div id="centerSpark" class="voice-lens" aria-hidden="true"></div><div id="callMainText">Push to talk</div></section>
       <section class="caption-card"><span class="eyebrow">YOU</span><div id="callUserCaption">Your words will appear here.</div></section>
     </main>

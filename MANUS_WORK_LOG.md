@@ -519,6 +519,14 @@ Deployed build **`b9df0c30b25f74fa`** (`qwen-local-v11`):
   2. Selecting **Edit** loads the message into `#promptInput`, shows `#editBanner` (`Editing message` + Cancel button), and on resend truncates `messages` and chat DOM from that message forward before sending the edited prompt cleanly (persisted across reloads via `restoreHistory()`).
 - Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
 
+## Light-glass Copy/Edit popover, Gemini-style scrolling Voice Call feed, and complete Voice replies — 18 December 2026
+
+Deployed build **`f0b8cf63ed907f8a`** (`qwen-local-v12`):
+- **Light-glass Copy/Edit Popover (`webui/theme.css`):** restyled `#userMsgMenu` to frosted white glass matching the app theme (`#fafbfdf5`, `var(--ink)`, `var(--rim)`).
+- **Smooth Gemini Live-Style Scrolling Voice Transcript (`webui/index.html`, `webui/theme.css`, `webui/app.js`):** added `#callTranscript` inside `#callCenter` so each spoken turn appends smoothly below the previous turn with per-reply action buttons while keeping every existing button shape and dock control unchanged.
+- **No Mid-Sentence Voice Cutoffs & Stronger Live Web-Search Prompting (`webui/app.js`):** raised Voice Call `max_tokens` from `96` to `256` (`320` when Tavily results are attached) so replies never stop mid-sentence, instructed models never to claim they lack internet access when live web results are attached, and stopped models from announcing today's date unless asked.
+- Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |
