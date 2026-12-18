@@ -534,6 +534,13 @@ Deployed build **`1ca80f8d3b9dd6f1`** (`qwen-local-v13`):
 - **In-Call Model Switcher (`webui/index.html`, `webui/theme.css`, `webui/app.js`):** added a matching glassy `#callModelTrigger` pill right beside `#voiceTrigger` in the Voice Call header so you can switch between `Qwen3.5-2B`, `Qwen3-4B`, and `Granite-3.1-3B` directly inside a live Voice Call without leaving the session.
 - Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
 
+## Instagram-style floating glass overlay & full Liquid Glass model/voice sheets — 18 December 2026
+
+Deployed build **`0a70e4bf4416fc15`** (`qwen-local-v14`):
+- **Floating Edge-to-Edge Glass Overlays (`webui/theme.css`):** floated `.chat-header`, `.composer`, `.voice-header`, and `.voice-footer` directly over full-height scrollable `#chat` and `.call-center` with `pointer-events: none` passthrough on wrapper bars and `backdrop-filter: blur(20–22px)` on the glass pills—so scrolling text glides smoothly behind and around the 3 top glass buttons and the bottom floating composer pill (matching Instagram's floating glass dock).
+- **Liquid Glass Model & Voice Picker Sheets (`webui/theme.css`):** restyled `.sheet-body`, `.model-choice`, and `.codex-reasoning-card` in `#modelSheet` (shared across Text & Voice tabs) and `#voiceSheet` to translucent frosted liquid glass cards with soft blue glass selection highlights.
+- Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

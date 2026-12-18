@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "1ca80f8d3b9dd6f1",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/1ca80f8d3b9dd6f1",
+    "BuildId":  "0a70e4bf4416fc15",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/0a70e4bf4416fc15",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -15,7 +15,7 @@
                   {
                       "Local":  "webui/theme.css",
                       "Target":  "webui/theme.css",
-                      "Hash":  "d1639f1788611815a7bd9d6f31918f485471f6caa97e28e440a9a076487661db"
+                      "Hash":  "0aa3c9b8aa556a28afb0c0f5678be18ae847ff312d62e5372ea77245db856cfb"
                   },
                   {
                       "Local":  "webui/glass-art.webp",
@@ -30,7 +30,7 @@
                   {
                       "Local":  "webui/app.js",
                       "Target":  "webui/app.js",
-                      "Hash":  "2342f5875c0184ae20b21d25d99cf418d7fce0290b7683cf026090ba609987ac"
+                      "Hash":  "3203b198e0ad027ac3d0e0b7bf7a74efbbe3cddb3b44171cbe08ad331ae94a5f"
                   },
                   {
                       "Local":  "multimodel/tts_server.jar",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-18T02:36:50.8731855+02:00"
+    "DeployedAt":  "2026-12-18T02:54:33.0910591+02:00"
 }

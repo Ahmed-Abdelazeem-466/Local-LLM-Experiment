@@ -26,7 +26,7 @@ try{
   ws.onmessage=e=>{const x=JSON.parse(e.data);if(x.id){const p=pending.get(x.id);pending.delete(x.id);if(p){if(x.error)p.reject(Error(JSON.stringify(x.error)));else p.resolve(x.result);}}else if(x.method==='Runtime.exceptionThrown')report.events.push(x);};
   await rpc('Runtime.enable');await rpc('Page.enable');const active=await evaluate("typeof assistantAudit==='undefined'?null:assistantAudit.getState()");if(active&&(active.activeId||active.ttsPlaying||active.isRecording))throw Error('Active user turn; not reloading');mayReload=true;await rpc('Page.reload',{ignoreCache:true});await sleep(700);
   report.original=await evaluate(`({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,build:assistantAudit.build,state:assistantAudit.getState(),css:getComputedStyle(document.body).backgroundColor})`);
-  if(report.original.build!=='qwen-local-v13')throw Error('Unexpected UI build');
+  if(report.original.build!=='qwen-local-v14')throw Error('Unexpected UI build');
   if(report.original.state.isRecording||report.original.state.activeId||report.original.state.ttsPlaying)throw Error('User activity in progress; UI audit will not interrupt it');
   const refPath=path.join(root,'llama.cpp','ui','apps','chat','tests','stories','fixtures','assets','1.jpg');
   reference='data:image/jpeg;base64,'+fs.readFileSync(refPath).toString('base64');
@@ -47,9 +47,11 @@ try{
         const visible=[...view.querySelectorAll('button,summary')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
         for(const e of visible){const r=rect(e);if(r.width<43.5||r.height<43.5)failures.push('Small touch target: '+label(e)+' '+r.width.toFixed(1)+'x'+r.height.toFixed(1));if(e.scrollWidth>e.clientWidth+2)failures.push('Control text overflow: '+label(e));}
         const controls=visible.map(e=>({e,r:clipped(e)})).filter(x=>x.r.right>x.r.left+1&&x.r.bottom>x.r.top+1);
-        for(let i=0;i<controls.length;i++)for(let j=i+1;j<controls.length;j++){const a=controls[i],b=controls[j];if(a.e.contains(b.e)||b.e.contains(a.e))continue;if(Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left)>1&&Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top)>1)failures.push('Control intersection: '+label(a.e)+' / '+label(b.e));}
+        const scrollArea=view.querySelector(${JSON.stringify(state.startsWith('voice')?'.call-center':'#chat')});
+        for(let i=0;i<controls.length;i++)for(let j=i+1;j<controls.length;j++){const a=controls[i],b=controls[j];if(a.e.contains(b.e)||b.e.contains(a.e))continue;if(scrollArea&&(scrollArea.contains(a.e)!==scrollArea.contains(b.e)))continue;if(Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left)>1&&Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top)>1)failures.push('Control intersection: '+label(a.e)+' / '+label(b.e));}
         const sections=${JSON.stringify(state.startsWith('voice')?['.voice-header','.call-center','.voice-footer']:['.chat-header','#chat','.composer'])}.map(s=>view.querySelector(s));
-        for(let i=0;i<sections.length;i++){const r=rect(sections[i]);if(r.left<-.5||r.right>W+.5||r.top<-.5||r.bottom>H+.5)failures.push('Main region outside viewport: '+sections[i].className);if(i&&r.top<rect(sections[i-1]).bottom-.5)failures.push('Main regions overlap');}
+        for(let i=0;i<sections.length;i++){const r=rect(sections[i]);if(r.left<-.5||r.right>W+.5||r.top<-.5||r.bottom>H+.5)failures.push('Main region outside viewport: '+sections[i].className);}
+        if(rect(sections[2]).top<rect(sections[0]).bottom-.5)failures.push('Header and footer overlap');
         const pinned=[...view.querySelectorAll('.header-actions > button,.header-actions summary,#toolsTrigger,#modelTrigger,#sendBtn,.call-dock button,.voice-heading > button,.voice-heading > .menu > summary')];
         for(const e of pinned){const r=rect(e);if(r.left<-.5||r.right>W+.5||r.top<-.5||r.bottom>H+.5)failures.push('Pinned control outside viewport: '+label(e));}
         for(const e of view.querySelectorAll('.msg,#callMainText,#callUserCaption,#callPerfLine,#callImageStatus,#asrStatus,#attachInfo,#callSubState,.model-pill')){if(e.getClientRects().length&&e.scrollWidth>e.clientWidth+2)failures.push('Text overflows horizontally: '+label(e));}

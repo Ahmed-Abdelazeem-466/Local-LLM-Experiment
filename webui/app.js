@@ -4,7 +4,7 @@ const TEXT_ROUTER_URL='http://127.0.0.1:8080/v1/chat/completions';
 const VISION_LLM_URL='http://127.0.0.1:8081/v1/chat/completions';
 const NEURAL_TTS_URL='http://127.0.0.1:8082/tts';
 const ASR_URL='http://127.0.0.1:8083/inference';
-const BUILD_ID='qwen-local-v13';
+const BUILD_ID='qwen-local-v14';
 const MODELS={
   qwen35:{id:'qwen35',name:'Qwen3.5-2B',supportsThinking:true},
   qwen4:{id:'qwen4',name:'Qwen3-4B',supportsThinking:false},

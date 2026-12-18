@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-18T00:36:58.721Z",
-  "build": "1ca80f8d3b9dd6f1",
+  "at": "2026-12-18T00:55:35.739Z",
+  "build": "0a70e4bf4416fc15",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -28,7 +28,7 @@
     },
     {
       "target": "webui/theme.css",
-      "hash": "d1639f1788611815a7bd9d6f31918f485471f6caa97e28e440a9a076487661db",
+      "hash": "0aa3c9b8aa556a28afb0c0f5678be18ae847ff312d62e5372ea77245db856cfb",
       "match": true
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "target": "webui/app.js",
-      "hash": "2342f5875c0184ae20b21d25d99cf418d7fce0290b7683cf026090ba609987ac",
+      "hash": "3203b198e0ad027ac3d0e0b7bf7a74efbbe3cddb3b44171cbe08ad331ae94a5f",
       "match": true
     },
     {
@@ -118,7 +118,7 @@
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build 1ca80f8d3b9dd6f1; TTS mask=f0 threads=4\r\nvoice PID 7567 running\r\nvision PID 7569 running\r\ntts PID 7570 running\r\nasr PID 7571 running\r\nlookup PID 7568 running",
+  "launcherStatus": "Build 0a70e4bf4416fc15; TTS mask=f0 threads=4\r\nvoice PID 7567 running\r\nvision PID 7569 running\r\ntts PID 7570 running\r\nasr PID 7571 running\r\nlookup PID 7568 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,

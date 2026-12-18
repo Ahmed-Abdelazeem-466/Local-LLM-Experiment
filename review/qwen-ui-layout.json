@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T00:36:51.099Z",
+  "at": "2026-12-18T00:55:27.631Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -22,8 +22,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 574,
-        "scrollHeight": 574,
+        "clientHeight": 711,
+        "scrollHeight": 711,
         "scrollable": false
       },
       "footer": {
@@ -49,8 +49,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 574,
-        "scrollHeight": 2847,
+        "clientHeight": 711,
+        "scrollHeight": 2981,
         "scrollable": true
       },
       "footer": {
@@ -76,8 +76,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 488,
-        "scrollHeight": 488,
+        "clientHeight": 711,
+        "scrollHeight": 711,
         "scrollable": false
       },
       "footer": {
@@ -103,8 +103,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 474,
-        "scrollHeight": 474,
+        "clientHeight": 711,
+        "scrollHeight": 711,
         "scrollable": false
       },
       "footer": {
@@ -130,8 +130,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 456,
-        "scrollHeight": 4104,
+        "clientHeight": 711,
+        "scrollHeight": 4318,
         "scrollable": true
       },
       "footer": {
@@ -157,8 +157,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 474,
-        "scrollHeight": 474,
+        "clientHeight": 711,
+        "scrollHeight": 711,
         "scrollable": false
       },
       "footer": {
@@ -184,8 +184,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 502,
-        "scrollHeight": 502,
+        "clientHeight": 640,
+        "scrollHeight": 640,
         "scrollable": false
       },
       "footer": {
@@ -211,8 +211,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 502,
-        "scrollHeight": 3389,
+        "clientHeight": 640,
+        "scrollHeight": 3523,
         "scrollable": true
       },
       "footer": {
@@ -238,8 +238,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 416,
-        "scrollHeight": 416,
+        "clientHeight": 640,
+        "scrollHeight": 640,
         "scrollable": false
       },
       "footer": {
@@ -265,9 +265,9 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 384,
-        "scrollHeight": 402,
-        "scrollable": true
+        "clientHeight": 640,
+        "scrollHeight": 640,
+        "scrollable": false
       },
       "footer": {
         "left": 0,
@@ -292,8 +292,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 348,
-        "scrollHeight": 4748,
+        "clientHeight": 640,
+        "scrollHeight": 4962,
         "scrollable": true
       },
       "footer": {
@@ -319,9 +319,9 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 332,
-        "scrollHeight": 421,
-        "scrollable": true
+        "clientHeight": 640,
+        "scrollHeight": 640,
+        "scrollable": false
       },
       "footer": {
         "left": 0,
@@ -346,8 +346,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 602,
-        "scrollHeight": 602,
+        "clientHeight": 740,
+        "scrollHeight": 740,
         "scrollable": false
       },
       "footer": {
@@ -373,8 +373,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 602,
-        "scrollHeight": 2890,
+        "clientHeight": 740,
+        "scrollHeight": 3024,
         "scrollable": true
       },
       "footer": {
@@ -400,8 +400,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 516,
-        "scrollHeight": 516,
+        "clientHeight": 740,
+        "scrollHeight": 740,
         "scrollable": false
       },
       "footer": {
@@ -427,8 +427,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 502,
-        "scrollHeight": 502,
+        "clientHeight": 740,
+        "scrollHeight": 740,
         "scrollable": false
       },
       "footer": {
@@ -454,8 +454,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 484,
-        "scrollHeight": 4123,
+        "clientHeight": 740,
+        "scrollHeight": 4337,
         "scrollable": true
       },
       "footer": {
@@ -481,8 +481,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 502,
-        "scrollHeight": 502,
+        "clientHeight": 740,
+        "scrollHeight": 740,
         "scrollable": false
       },
       "footer": {
@@ -508,8 +508,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 754,
-        "scrollHeight": 754,
+        "clientHeight": 892,
+        "scrollHeight": 892,
         "scrollable": false
       },
       "footer": {
@@ -535,8 +535,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 754,
-        "scrollHeight": 2847,
+        "clientHeight": 892,
+        "scrollHeight": 2981,
         "scrollable": true
       },
       "footer": {
@@ -562,8 +562,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 690,
-        "scrollHeight": 690,
+        "clientHeight": 892,
+        "scrollHeight": 892,
         "scrollable": false
       },
       "footer": {
@@ -589,8 +589,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 654,
-        "scrollHeight": 654,
+        "clientHeight": 892,
+        "scrollHeight": 892,
         "scrollable": false
       },
       "footer": {
@@ -616,8 +616,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 636,
-        "scrollHeight": 3529,
+        "clientHeight": 892,
+        "scrollHeight": 3743,
         "scrollable": true
       },
       "footer": {
@@ -643,8 +643,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 654,
-        "scrollHeight": 654,
+        "clientHeight": 892,
+        "scrollHeight": 892,
         "scrollable": false
       },
       "footer": {
@@ -670,8 +670,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 243,
-        "scrollHeight": 276,
+        "clientHeight": 360,
+        "scrollHeight": 370,
         "scrollable": true
       },
       "footer": {
@@ -697,8 +697,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 243,
-        "scrollHeight": 3389,
+        "clientHeight": 360,
+        "scrollHeight": 3483,
         "scrollable": true
       },
       "footer": {
@@ -724,8 +724,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 157,
-        "scrollHeight": 276,
+        "clientHeight": 360,
+        "scrollHeight": 370,
         "scrollable": true
       },
       "footer": {
@@ -751,8 +751,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 160,
-        "scrollHeight": 343,
+        "clientHeight": 360,
+        "scrollHeight": 503,
         "scrollable": true
       },
       "footer": {
@@ -778,8 +778,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 124,
-        "scrollHeight": 4689,
+        "clientHeight": 360,
+        "scrollHeight": 4849,
         "scrollable": true
       },
       "footer": {
@@ -805,8 +805,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 108,
-        "scrollHeight": 362,
+        "clientHeight": 360,
+        "scrollHeight": 522,
         "scrollable": true
       },
       "footer": {
@@ -832,9 +832,9 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 225,
-        "scrollHeight": 226,
-        "scrollable": true
+        "clientHeight": 360,
+        "scrollHeight": 360,
+        "scrollable": false
       },
       "footer": {
         "left": 0,
@@ -859,8 +859,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 225,
-        "scrollHeight": 1789,
+        "clientHeight": 360,
+        "scrollHeight": 1883,
         "scrollable": true
       },
       "footer": {
@@ -886,9 +886,9 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 161,
-        "scrollHeight": 226,
-        "scrollable": true
+        "clientHeight": 360,
+        "scrollHeight": 360,
+        "scrollable": false
       },
       "footer": {
         "left": 0,
@@ -913,8 +913,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 160,
-        "scrollHeight": 321,
+        "clientHeight": 360,
+        "scrollHeight": 481,
         "scrollable": true
       },
       "footer": {
@@ -940,8 +940,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 160,
-        "scrollHeight": 4671,
+        "clientHeight": 360,
+        "scrollHeight": 4831,
         "scrollable": true
       },
       "footer": {
@@ -967,8 +967,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 160,
-        "scrollHeight": 321,
+        "clientHeight": 360,
+        "scrollHeight": 481,
         "scrollable": true
       },
       "footer": {
@@ -994,8 +994,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 878,
-        "scrollHeight": 878,
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
         "scrollable": false
       },
       "footer": {
@@ -1021,8 +1021,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 878,
-        "scrollHeight": 1764,
+        "clientHeight": 1024,
+        "scrollHeight": 1898,
         "scrollable": true
       },
       "footer": {
@@ -1048,8 +1048,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 814,
-        "scrollHeight": 814,
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
         "scrollable": false
       },
       "footer": {
@@ -1075,8 +1075,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 786,
-        "scrollHeight": 786,
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
         "scrollable": false
       },
       "footer": {
@@ -1102,8 +1102,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 786,
-        "scrollHeight": 3866,
+        "clientHeight": 1024,
+        "scrollHeight": 4080,
         "scrollable": true
       },
       "footer": {
@@ -1129,8 +1129,8 @@
         "height": 44
       },
       "conversation": {
-        "clientHeight": 786,
-        "scrollHeight": 786,
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
         "scrollable": false
       },
       "footer": {
@@ -1148,7 +1148,7 @@
     "width": 387,
     "height": 711,
     "dpr": 3.25,
-    "build": "qwen-local-v13",
+    "build": "qwen-local-v14",
     "state": {
       "requestId": 0,
       "ttsPlaying": false,
