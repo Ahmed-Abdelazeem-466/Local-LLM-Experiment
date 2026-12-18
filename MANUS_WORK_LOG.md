@@ -556,6 +556,10 @@ Deployed build **`86d1e06c860e254c`** on Ahmed's vivo V70 FE after his upgrade t
   - **`LFM2-8B-A1B` (`8.3B` total / `1.5B` active, `Q4_0`, `4.73 GB`, `review/lfm2-8b-a1b-phone-results.json`):** **`8/8` (`100%`)**, **`0.994 s`** median first text, **`1.701 s`** median full reply, **`15.66 tok/s`** gen, `5.86 GiB` peak RSS (`692 MiB` swap, `2.68 GiB` min available RAM).
 - Both GGUF weights remain staged on phone under `/data/local/tmp/v70ai/experiments/` awaiting Ahmed's picker preference; active services restored cleanly on build `86d1e06c860e254c`.
 
+## Option 2 deployed: 5-model exclusive text router (`qwen-local-v15`) & GitHub release — 18 December 2026
+
+Deployed build **`7b50e5fb6b62b16f`** (`qwen-local-v15`) adding both `[granite4tiny]` (`Granite-4.0-H-Tiny`, `7B/1B` MoE) and `[lfm8b]` (`LFM2-8B-A1B`, `8.3B/1.5B` MoE) into `text-models.ini` and the Liquid Glass model picker (`--models-max 1`, 0 MB idle bloat). Verified **48/48** frontend regressions, **42/42** Chrome layout checks, **14/14** dialog checks, **16/16** phone SHA-256 hashes, and published the weight-free repository to `https://github.com/Ahmed-Abdelazeem-466/Local-LLM-Experiment`.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

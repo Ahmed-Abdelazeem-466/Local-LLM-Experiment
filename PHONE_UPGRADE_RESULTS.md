@@ -2,7 +2,7 @@
 
 **Use Qwen3.5-2B for everyday conversation and switch to Qwen3-4B when an answer is worth a second opinion.** Both are deployed locally. Granite was faster than either on eight short prompts, but failed a deduction both Qwens got right. For photos, Qwen3-VL-4B was the best candidate tested: it read the headline exactly and was fastest on both new images. Even it took about 22 seconds, so treat it as a still-image specialist, not live camera narration.
 
-*Manus AI & Antigravity completion · vivo V2550, Android 16/17 · December 2026 · deployed build `86d1e06c860e254c` (superseding `0a70e4bf4416fc15`)*
+*Manus AI & Antigravity completion · vivo V2550, Android 16/17 · December 2026 · deployed build `7b50e5fb6b62b16f` (superseding `86d1e06c860e254c`)*
 
 ## Text: what the phone actually did
 
