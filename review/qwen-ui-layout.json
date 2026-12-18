@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T00:15:30.748Z",
+  "at": "2026-12-18T00:36:51.099Z",
   "scope": "UI-only DOM geometry fixtures in actual Android Chrome via ADB/CDP. Emulated CSS viewport sizes are stress tests, not additional physical devices. No model requests, microphone capture, or timing measurements are performed.",
   "screenshots": "Skipped at the user's request; no screen capture or foreground-app switching.",
   "initialNetwork": {
@@ -97,14 +97,14 @@
         "height": 711.3846435546875
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 496,
-        "scrollHeight": 496,
+        "clientHeight": 474,
+        "scrollHeight": 474,
         "scrollable": false
       },
       "footer": {
@@ -124,13 +124,13 @@
         "height": 711.3846435546875
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 486,
+        "clientHeight": 456,
         "scrollHeight": 4104,
         "scrollable": true
       },
@@ -151,14 +151,14 @@
         "height": 711.3846435546875
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 496,
-        "scrollHeight": 496,
+        "clientHeight": 474,
+        "scrollHeight": 474,
         "scrollable": false
       },
       "footer": {
@@ -259,15 +259,15 @@
         "height": 640
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 406,
-        "scrollHeight": 406,
-        "scrollable": false
+        "clientHeight": 384,
+        "scrollHeight": 402,
+        "scrollable": true
       },
       "footer": {
         "left": 0,
@@ -286,13 +286,13 @@
         "height": 640
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 378,
+        "clientHeight": 348,
         "scrollHeight": 4748,
         "scrollable": true
       },
@@ -313,13 +313,13 @@
         "height": 640
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 406,
+        "clientHeight": 332,
         "scrollHeight": 421,
         "scrollable": true
       },
@@ -421,14 +421,14 @@
         "height": 740
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 524,
-        "scrollHeight": 524,
+        "clientHeight": 502,
+        "scrollHeight": 502,
         "scrollable": false
       },
       "footer": {
@@ -448,13 +448,13 @@
         "height": 740
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 514,
+        "clientHeight": 484,
         "scrollHeight": 4123,
         "scrollable": true
       },
@@ -475,14 +475,14 @@
         "height": 740
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 524,
-        "scrollHeight": 524,
+        "clientHeight": 502,
+        "scrollHeight": 502,
         "scrollable": false
       },
       "footer": {
@@ -583,14 +583,14 @@
         "height": 892
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 676,
-        "scrollHeight": 676,
+        "clientHeight": 654,
+        "scrollHeight": 654,
         "scrollable": false
       },
       "footer": {
@@ -610,13 +610,13 @@
         "height": 892
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 666,
+        "clientHeight": 636,
         "scrollHeight": 3529,
         "scrollable": true
       },
@@ -637,14 +637,14 @@
         "height": 892
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 676,
-        "scrollHeight": 676,
+        "clientHeight": 654,
+        "scrollHeight": 654,
         "scrollable": false
       },
       "footer": {
@@ -745,13 +745,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 186,
+        "clientHeight": 160,
         "scrollHeight": 343,
         "scrollable": true
       },
@@ -772,13 +772,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 158,
+        "clientHeight": 124,
         "scrollHeight": 4689,
         "scrollable": true
       },
@@ -799,13 +799,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 186,
+        "clientHeight": 108,
         "scrollHeight": 362,
         "scrollable": true
       },
@@ -907,13 +907,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 186,
+        "clientHeight": 160,
         "scrollHeight": 321,
         "scrollable": true
       },
@@ -934,13 +934,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 186,
+        "clientHeight": 160,
         "scrollHeight": 4671,
         "scrollable": true
       },
@@ -961,13 +961,13 @@
         "height": 360
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 186,
+        "clientHeight": 160,
         "scrollHeight": 321,
         "scrollable": true
       },
@@ -1069,14 +1069,14 @@
         "height": 1024
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 808,
-        "scrollHeight": 808,
+        "clientHeight": 786,
+        "scrollHeight": 786,
         "scrollable": false
       },
       "footer": {
@@ -1096,13 +1096,13 @@
         "height": 1024
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 808,
+        "clientHeight": 786,
         "scrollHeight": 3866,
         "scrollable": true
       },
@@ -1123,14 +1123,14 @@
         "height": 1024
       },
       "failures": [],
-      "visibleControls": 7,
+      "visibleControls": 8,
       "minTarget": {
         "width": 44,
         "height": 44
       },
       "conversation": {
-        "clientHeight": 808,
-        "scrollHeight": 808,
+        "clientHeight": 786,
+        "scrollHeight": 786,
         "scrollable": false
       },
       "footer": {
@@ -1148,7 +1148,7 @@
     "width": 387,
     "height": 711,
     "dpr": 3.25,
-    "build": "qwen-local-v12",
+    "build": "qwen-local-v13",
     "state": {
       "requestId": 0,
       "ttsPlaying": false,
@@ -1167,7 +1167,7 @@
     "secureContext": true,
     "screenHelper": "function"
   },
-  "inferenceRecordsBefore": 58,
+  "inferenceRecordsBefore": 59,
   "dialogChecks": [
     {
       "viewport": "actual",
@@ -1329,7 +1329,7 @@
     "bytes": 20890,
     "sha256": "89d7ace7c9eac474d6c1e881fff596530186d265d2827a4630c2517b1bfde30b"
   },
-  "inferenceRecordsAfter": 58,
+  "inferenceRecordsAfter": 59,
   "noInferenceAdded": true,
   "passed": 42,
   "total": 42,

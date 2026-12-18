@@ -4,7 +4,7 @@ const TEXT_ROUTER_URL='http://127.0.0.1:8080/v1/chat/completions';
 const VISION_LLM_URL='http://127.0.0.1:8081/v1/chat/completions';
 const NEURAL_TTS_URL='http://127.0.0.1:8082/tts';
 const ASR_URL='http://127.0.0.1:8083/inference';
-const BUILD_ID='qwen-local-v12';
+const BUILD_ID='qwen-local-v13';
 const MODELS={
   qwen35:{id:'qwen35',name:'Qwen3.5-2B',supportsThinking:true},
   qwen4:{id:'qwen4',name:'Qwen3-4B',supportsThinking:false},
@@ -301,7 +301,7 @@ function askAboutImage(){void ensureAudioContext().catch(()=>{});return sendMess
 function askAboutCamera(){void ensureAudioContext().catch(()=>{});return sendMessage(inputEl.value||'Describe this camera frame briefly.',inCallMode,{visual:true,cameraFrame:true});}
 function showSheet(id){const d=$(id);if(d&&!d.open)d.showModal();}
 function closeSheet(id){const d=$(id);if(d?.open)d.close();}
-function chooseLocalModel(mode,prewarm=true){if(!MODELS[mode])return;const changed=selectedTextModel!==mode;cancelCurrent();visionSelected=false;selectedTextModel=mode;const info=modelInfo();$('modelName').textContent=info.name;$('modelTrigger').setAttribute('aria-label','Choose local model: '+info.name);$('chooseQwen35').setAttribute('aria-pressed',String(mode==='qwen35'));$('chooseQwen4').setAttribute('aria-pressed',String(mode==='qwen4'));$('chooseGranite').setAttribute('aria-pressed',String(mode==='granite'));$('activeBrainBadge').textContent=info.name;updateReasoningUi();setModelStatus(`Ready. ${info.name} selected.`,'ready');if(prewarm&&changed){warmTimer=setTimeout(()=>{warmTimer=null;void warmSelectedModel(mode);},350);}}
+function chooseLocalModel(mode,prewarm=true){if(!MODELS[mode])return;const changed=selectedTextModel!==mode;cancelCurrent();visionSelected=false;selectedTextModel=mode;const info=modelInfo();$('modelName').textContent=info.name;$('modelTrigger').setAttribute('aria-label','Choose local model: '+info.name);if($('callModelTrigger'))$('callModelTrigger').setAttribute('aria-label','Choose local model: '+info.name);$('chooseQwen35').setAttribute('aria-pressed',String(mode==='qwen35'));$('chooseQwen4').setAttribute('aria-pressed',String(mode==='qwen4'));$('chooseGranite').setAttribute('aria-pressed',String(mode==='granite'));$('activeBrainBadge').textContent=info.name;updateReasoningUi();setModelStatus(`Ready. ${info.name} selected.`,'ready');if(prewarm&&changed){warmTimer=setTimeout(()=>{warmTimer=null;void warmSelectedModel(mode);},350);}}
 function useTextMode(){chooseLocalModel(selectedTextModel);syncImageSelection();}
 function clearChat(){cancelCurrent();messages=[];voiceMessages=[];saveHistory();for(const e of chatEl.querySelectorAll('.msg'))e.remove();}
 function updateBrainBadge(){$('activeBrainBadge').textContent=selectedImage&&visualArmed?`Vision · ${visionInfo().name}`:modelInfo().name;$('modelName').textContent=visionSelected?visionInfo().name:modelInfo().name;syncControls();}

@@ -36,7 +36,7 @@
     <header class="voice-header">
       <div class="voice-heading">
         <button class="icon-button" onclick="endLiveCall()" aria-label="Back to chat, ending voice session"><svg class="icon"><use href="#i-back"/></svg></button>
-        <div class="voice-title"><h1>Voice session</h1><p><span id="activeBrainBadge">Qwen3.5-2B</span> · <span id="callTimer">00:00</span></p></div>
+        <div class="voice-title"><h1>Voice session</h1><p id="callTimer">00:00</p></div>
         <details class="menu">
           <summary aria-label="Voice session options"><svg class="icon"><use href="#i-more"/></svg></summary>
           <div class="menu-panel">
@@ -50,7 +50,8 @@
           </div>
         </details>
       </div>
-      <div class="voice-status"><span id="callSubState" role="status">Tap Speak to begin</span><button id="voiceTrigger" class="voice-pill-trigger" aria-label="Choose voice engine: Piper Lessac" aria-haspopup="dialog" aria-controls="voiceSheet" onclick="showSheet('voiceSheet')"><span id="voiceTriggerLabel">Piper Lessac</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+      <div class="voice-pills"><button id="callModelTrigger" class="voice-pill-trigger" aria-label="Choose local model: Qwen3.5-2B" aria-haspopup="dialog" aria-controls="modelSheet" onclick="showSheet('modelSheet')"><span id="activeBrainBadge">Qwen3.5-2B</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button><button id="voiceTrigger" class="voice-pill-trigger" aria-label="Choose voice engine: Piper Lessac" aria-haspopup="dialog" aria-controls="voiceSheet" onclick="showSheet('voiceSheet')"><span id="voiceTriggerLabel">Piper Lessac</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+      <div class="voice-status"><span id="callSubState" role="status">Tap Speak to begin</span></div>
     </header>
     <main id="callCenter" class="call-center" aria-label="Voice conversation">
       <div id="callTranscript" class="call-transcript" aria-live="polite"></div>

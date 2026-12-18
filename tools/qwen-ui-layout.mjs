@@ -26,7 +26,7 @@ try{
   ws.onmessage=e=>{const x=JSON.parse(e.data);if(x.id){const p=pending.get(x.id);pending.delete(x.id);if(p){if(x.error)p.reject(Error(JSON.stringify(x.error)));else p.resolve(x.result);}}else if(x.method==='Runtime.exceptionThrown')report.events.push(x);};
   await rpc('Runtime.enable');await rpc('Page.enable');const active=await evaluate("typeof assistantAudit==='undefined'?null:assistantAudit.getState()");if(active&&(active.activeId||active.ttsPlaying||active.isRecording))throw Error('Active user turn; not reloading');mayReload=true;await rpc('Page.reload',{ignoreCache:true});await sleep(700);
   report.original=await evaluate(`({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,build:assistantAudit.build,state:assistantAudit.getState(),css:getComputedStyle(document.body).backgroundColor})`);
-  if(report.original.build!=='qwen-local-v12')throw Error('Unexpected UI build');
+  if(report.original.build!=='qwen-local-v13')throw Error('Unexpected UI build');
   if(report.original.state.isRecording||report.original.state.activeId||report.original.state.ttsPlaying)throw Error('User activity in progress; UI audit will not interrupt it');
   const refPath=path.join(root,'llama.cpp','ui','apps','chat','tests','stories','fixtures','assets','1.jpg');
   reference='data:image/jpeg;base64,'+fs.readFileSync(refPath).toString('base64');

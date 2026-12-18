@@ -527,6 +527,13 @@ Deployed build **`f0b8cf63ed907f8a`** (`qwen-local-v12`):
 - **No Mid-Sentence Voice Cutoffs & Stronger Live Web-Search Prompting (`webui/app.js`):** raised Voice Call `max_tokens` from `96` to `256` (`320` when Tavily results are attached) so replies never stop mid-sentence, instructed models never to claim they lack internet access when live web results are attached, and stopped models from announcing today's date unless asked.
 - Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
 
+## Glassy Tools/model buttons & in-call model switcher — 18 December 2026
+
+Deployed build **`1ca80f8d3b9dd6f1`** (`qwen-local-v13`):
+- **Liquid-glass Model Trigger & Tools Buttons (`webui/theme.css`):** restyled `#modelTrigger` in the chat header as a frosted liquid-glass pill matching `Voice` and `⋯`, and upgraded all `#toolSheet` tool tiles to frosted glass cards (`var(--glass)`, `var(--rim)`) with full-width balancing for the 5th tile (`Web search`).
+- **In-Call Model Switcher (`webui/index.html`, `webui/theme.css`, `webui/app.js`):** added a matching glassy `#callModelTrigger` pill right beside `#voiceTrigger` in the Voice Call header so you can switch between `Qwen3.5-2B`, `Qwen3-4B`, and `Granite-3.1-3B` directly inside a live Voice Call without leaving the session.
+- Verification: **47/47** frontend regressions, **42/42** Android Chrome layout cases, **14/14** modal checks, and **16/16** phone SHA-256 hashes verified (`review/upgrade-postflight.json`).
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |
