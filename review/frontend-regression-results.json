@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-18T00:54:17.366Z",
-  "passed": 47,
-  "total": 47,
+  "at": "2026-12-18T15:12:49.987Z",
+  "passed": 48,
+  "total": 48,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -190,6 +190,10 @@
     },
     {
       "name": "Hold-to-Edit on user message populates composer and truncates subsequent turns on resend",
+      "passed": true
+    },
+    {
+      "name": "Granite-4.0-H-Tiny and LFM2-8B-A1B MoE IDs are selectable, route to text router, and hide reasoning slider",
       "passed": true
     }
   ]
