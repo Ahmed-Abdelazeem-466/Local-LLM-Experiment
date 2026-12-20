@@ -503,7 +503,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (webView != null && pageLoaded) {
             webView.evaluateJavascript(
-                    "(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return 'closed';}var cv=document.getElementById('callView');if(cv&&cv.classList.contains('open')&&typeof endLiveCall==='function'){endLiveCall();return 'ended';}return 'pass';})()",
+                    "(function(){var d=document.querySelector('dialog[open]');if(d){if(typeof closeSheet==='function'&&d.id)closeSheet(d.id);else d.close();return 'closed';}var cv=document.getElementById('callView');if(cv&&cv.classList.contains('open')&&typeof endLiveCall==='function'){endLiveCall();return 'ended';}return 'pass';})()",
                     value -> {
                         if ("\"pass\"".equals(value) || value == null) {
                             moveTaskToBack(true);
@@ -741,6 +741,17 @@ public class MainActivity extends Activity {
                 try (OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(f), StandardCharsets.UTF_8)) {
                     w.write(trimmed + "\n");
                 }
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean setAsrTier(String tier) {
+            try {
+                PocketAiApp.setPreferredAsrTier(MainActivity.this, tier);
+                runOnUiThread(() -> restartLocalEngines());
                 return true;
             } catch (Exception e) {
                 return false;

@@ -265,13 +265,17 @@ public class LocalAiService extends Service {
             }
 
             if (asrModel != null && whisperBin.isFile()) {
+                boolean isSmall = asrModel.getName().contains("small");
+                // base.en benefits strongly from beam=2 best_of=2 (stops greedy splits like "Domis Day");
+                // small.en stays beam=1 best_of=1 for lower latency.
+                String beam = isSmall ? "1" : "2";
                 asrProc = spawnNative(
                         Arrays.asList(
                                 whisperBin.getAbsolutePath(),
                                 "-m", asrModel.getAbsolutePath(),
                                 "--host", "127.0.0.1",
                                 "--port", String.valueOf(PocketAiApp.PORT_ASR),
-                                "-t", "4", "-l", "en", "-ng", "-nt", "-bo", "1", "-bs", "1"
+                                "-t", "4", "-l", "en", "-ng", "-nt", "-bo", beam, "-bs", beam
                         ),
                         new File(PocketAiApp.logsDir(this), "asr.log")
                 );

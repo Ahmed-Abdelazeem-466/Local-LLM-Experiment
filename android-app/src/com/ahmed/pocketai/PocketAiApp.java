@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
  * All files live inside context.getFilesDir() (direct fast UFS 3.1 partition, zero FUSE overhead).
  */
 public final class PocketAiApp {
-    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r4";
+    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r5";
     public static final int PORT_TEXT = 8080;
     public static final int PORT_VISION = 8081;
     public static final int PORT_TTS = 8082;
@@ -54,8 +54,10 @@ public final class PocketAiApp {
 
     public static final String VISION_MODEL_REL = "models/vision/qwen3vl-4b.gguf";
     public static final String VISION_MMPROJ_REL = "models/vision/mmproj.gguf";
+    public static final String ASR_SMALL_REL = "asr/ggml-small.en-q5_1.bin";
     public static final String ASR_BASE_REL = "asr/ggml-base.en-q5_1.bin";
     public static final String ASR_TINY_REL = "asr/ggml-tiny.en.bin";
+    public static final String ASR_PREF_REL = "asr_model.pref";
     public static final String TTS_PIPER_REL = "tts/piper";
     public static final String TAVILY_KEY_REL = "tavily.key";
 
@@ -87,9 +89,40 @@ public final class PocketAiApp {
         return new File(rootDir(ctx), TAVILY_KEY_REL);
     }
 
+    public static String getPreferredAsrTier(Context ctx) {
+        File pref = new File(rootDir(ctx), ASR_PREF_REL);
+        if (pref.isFile()) {
+            try (InputStream in = new java.io.FileInputStream(pref)) {
+                byte[] buf = new byte[32];
+                int n = in.read(buf);
+                if (n > 0) {
+                    String s = new String(buf, 0, n, StandardCharsets.UTF_8).trim().toLowerCase();
+                    if ("small".equals(s) || "base".equals(s)) return s;
+                }
+            } catch (IOException ignored) {}
+        }
+        return "base";
+    }
+
+    public static void setPreferredAsrTier(Context ctx, String tier) throws IOException {
+        String val = "small".equalsIgnoreCase(tier) ? "small" : "base";
+        try (OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(new File(rootDir(ctx), ASR_PREF_REL)), StandardCharsets.UTF_8)) {
+            w.write(val + "\n");
+        }
+    }
+
+    public static boolean isSmallAsrInstalled(Context ctx) {
+        File f = new File(rootDir(ctx), ASR_SMALL_REL);
+        return f.isFile() && f.length() > 10_000_000L;
+    }
+
     public static File findAsrModel(Context ctx) {
+        String pref = getPreferredAsrTier(ctx);
+        File small = new File(rootDir(ctx), ASR_SMALL_REL);
         File base = new File(rootDir(ctx), ASR_BASE_REL);
+        if ("small".equals(pref) && small.isFile() && small.length() > 10_000_000L) return small;
         if (base.isFile() && base.length() > 1_000_000L) return base;
+        if (small.isFile() && small.length() > 10_000_000L) return small;
         File tiny = new File(rootDir(ctx), ASR_TINY_REL);
         if (tiny.isFile() && tiny.length() > 1_000_000L) return tiny;
         return null;
@@ -173,8 +206,8 @@ public final class PocketAiApp {
         sb.append("threads-batch = 4\n");
         sb.append("cpu-range = 4-7\n");
         sb.append("cpu-range-batch = 4-7\n");
-        sb.append("cpu-strict = 1\n");
-        sb.append("cpu-strict-batch = 1\n");
+        sb.append("cpu-strict = 0\n");
+        sb.append("cpu-strict-batch = 0\n");
         sb.append("poll = 0\n");
         sb.append("batch-size = 512\n");
         sb.append("ubatch-size = 256\n");
@@ -229,8 +262,8 @@ public final class PocketAiApp {
         sb.append("threads-batch = 4\n");
         sb.append("cpu-range = 4-7\n");
         sb.append("cpu-range-batch = 4-7\n");
-        sb.append("cpu-strict = 1\n");
-        sb.append("cpu-strict-batch = 1\n");
+        sb.append("cpu-strict = 0\n");
+        sb.append("cpu-strict-batch = 0\n");
         sb.append("poll = 0\n");
         sb.append("batch-size = 512\n");
         sb.append("ubatch-size = 256\n");
@@ -301,6 +334,8 @@ public final class PocketAiApp {
 
             File asr = findAsrModel(ctx);
             out.put("asrModel", asr != null ? asr.getName() : "missing");
+            out.put("asrTier", getPreferredAsrTier(ctx));
+            out.put("asrSmallInstalled", isSmallAsrInstalled(ctx));
             out.put("piperInstalled", isPiperInstalled(ctx));
             File kf = tavilyKeyFile(ctx);
             out.put("tavilyConfigured", kf.isFile() && kf.length() >= 12);
