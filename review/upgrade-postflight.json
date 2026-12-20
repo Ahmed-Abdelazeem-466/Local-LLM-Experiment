@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-20T00:07:59.515Z",
-  "build": "b48877bc49fc05d9",
+  "at": "2026-12-20T01:02:32.345Z",
+  "build": "3ff9c6e711739393",
   "health": {
     "8080": 200,
     "8081": 200,
@@ -9,11 +9,11 @@
     "8086": 200
   },
   "pids": {
-    "voice": 21652,
-    "vision": 21654,
-    "tts": 21655,
-    "asr": 21656,
-    "lookup": 21653
+    "voice": 32360,
+    "vision": 32362,
+    "tts": 32363,
+    "asr": 32364,
+    "lookup": 32361
   },
   "files": [
     {
@@ -68,12 +68,12 @@
     },
     {
       "target": "text-models.ini",
-      "hash": "e340e9d00f3dc28af2a4262e57a094626ed6ad45efbb15b67d1805f64c42440f",
+      "hash": "b02613ccc6ba9a8ce1edbf35324c63e911c578e6dd6601c0fbed2e0f4935685c",
       "match": true
     },
     {
       "target": "vision-models.ini",
-      "hash": "d8ca82b24bb7b86c4ef21c96d533621ca3b7f836d9cf46b0e5b31ad420bca7a1",
+      "hash": "f20c3879a025306c219b29e674f2f24c07813ccc88611786ba0c3fcc67cd4324",
       "match": true
     },
     {
@@ -126,7 +126,7 @@
     }
   ],
   "kokoroAvailable": true,
-  "launcherStatus": "Build b48877bc49fc05d9; TTS mask=f0 threads=4\r\nvoice PID 21652 running\r\nvision PID 21654 running\r\ntts PID 21655 running\r\nasr PID 21656 running\r\nlookup PID 21653 running",
+  "launcherStatus": "Build 3ff9c6e711739393; TTS mask=f0 threads=4\r\nvoice PID 32360 running\r\nvision PID 32362 running\r\ntts PID 32363 running\r\nasr PID 32364 running\r\nlookup PID 32361 running",
   "lfmAbsent": true,
   "granitePidfileAbsent": true,
   "graniteListenerAbsent": true,
