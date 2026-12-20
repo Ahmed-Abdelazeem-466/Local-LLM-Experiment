@@ -1,8 +1,8 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-18T15:12:49.987Z",
-  "passed": 48,
-  "total": 48,
+  "at": "2026-12-20T18:37:34.846Z",
+  "passed": 49,
+  "total": 49,
   "results": [
     {
       "name": "short first sentence does not block a later sentence",
@@ -145,7 +145,7 @@
       "passed": true
     },
     {
-      "name": "both Qwen model IDs are sent to the real router contract",
+      "name": "default LFM2-8B-A1B and Qwen3-4B model IDs are sent to the real router contract",
       "passed": true
     },
     {
@@ -157,7 +157,7 @@
       "passed": true
     },
     {
-      "name": "Granite 3.1 3B MoE model ID is selectable and sent to text router",
+      "name": "Qwen3.5-2B model ID is selectable and sent to text router",
       "passed": true
     },
     {
@@ -181,7 +181,7 @@
       "passed": true
     },
     {
-      "name": "Reasoning slider hides on Qwen3-4B & Granite, Voice Call skips thinking, greetings skip search, and KV prefix stays immutable",
+      "name": "Reasoning slider hides on non-thinking models, Voice Call skips thinking, greetings skip search, and KV prefix stays immutable",
       "passed": true
     },
     {
@@ -194,6 +194,10 @@
     },
     {
       "name": "Granite-4.0-H-Tiny and LFM2-8B-A1B MoE IDs are selectable, route to text router, and hide reasoning slider",
+      "passed": true
+    },
+    {
+      "name": "Pocket AI AndroidNative bridge routes Copy, Share, Screen capture, and Engine status cleanly",
       "passed": true
     }
   ]
