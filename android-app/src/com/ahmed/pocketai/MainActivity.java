@@ -794,6 +794,40 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String loadChatsJson() {
+            try {
+                File f = new File(PocketAiApp.rootDir(MainActivity.this), "chats.json");
+                if (!f.isFile()) return "";
+                ByteArrayOutputStream bos = new ByteArrayOutputStream((int) Math.min(f.length(), 4_000_000L));
+                try (FileInputStream fis = new FileInputStream(f)) {
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = fis.read(buf)) >= 0) bos.write(buf, 0, n);
+                }
+                return bos.toString("UTF-8");
+            } catch (Exception e) {
+                Log.w(TAG, "loadChatsJson failed: " + e.getMessage());
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public boolean saveChatsJson(String json) {
+            try {
+                File f = new File(PocketAiApp.rootDir(MainActivity.this), "chats.json");
+                File tmp = new File(PocketAiApp.rootDir(MainActivity.this), "chats.json.tmp");
+                try (OutputStreamWriter w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
+                    w.write(json == null ? "[]" : json);
+                }
+                if (f.exists()) f.delete();
+                return tmp.renameTo(f);
+            } catch (Exception e) {
+                Log.w(TAG, "saveChatsJson failed: " + e.getMessage());
+                return false;
+            }
+        }
+
+        @JavascriptInterface
         public String readRecentLogs() {
             StringBuilder sb = new StringBuilder();
             String[] names = {"service.log", "text_router.log", "vision_router.log", "asr.log"};

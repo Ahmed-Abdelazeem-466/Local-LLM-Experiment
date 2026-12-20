@@ -25,7 +25,7 @@ const VOICES={
 let visionSelected=false;let selectedTextModel='lfm8b',selectedVisionModel='qwen3vl4b',selectedVoice='piper:0',reasoningLevelIdx=0,thinkingEnabled=false,lookupMode='off';
 const SYSTEM_BASE="You are Ahmed's helpful local assistant. Answer clearly and concisely in plain English without emojis unless asked. Be accurate. If you do not know, say so. Do not claim you performed an action unless a tool actually performed it.";
 const SYSTEM_VOICE="You are Ahmed's fast spoken voice assistant. Reply in two or three natural spoken English sentences without markdown, bullet lists, or emojis. Be direct, finish your thought cleanly, and if live web search results are provided in the user message, use them directly and never claim you lack internet access.";
-let messages=[],voiceMessages=[],warmAbort=null,warmTimer=null,attachedDataUrl=null,selectedImage=null,visualArmed=false,liveStream=null,facingMode='environment';
+let messages=[],voiceMessages=[],chatSessions=[],activeChatId=null,warmAbort=null,warmTimer=null,attachedDataUrl=null,selectedImage=null,visualArmed=false,liveStream=null,facingMode='environment';
 let ttsEnabled=false,neuralTtsOnline=false,asrOnline=false,activeTurn=null,currentTurn=null,requestId=0;
 let inCallMode=false,callMuted=false,callState='idle',callSeconds=0,callTimerInterval=null;
 let audioCtx=null,ttsAnalyser=null,ttsPlaying=false,currentSource=null,playbackSettle=null,audioSession=0,audioAborts=new Set(),audioQueue=[],playingMsgBtn=null;
@@ -42,7 +42,155 @@ function setModelStatus(text,kind='ready'){const e=$('modelStatus');if(e){e.text
 function setCallState(state,label){callState=state;callView.classList.remove('state-listening','state-active-voice','state-thinking','state-speaking','state-muted');callView.classList.add('state-'+state);$('callSubState').textContent=label;}
 function notice(text){const e=document.createElement('div');e.className='msg bot';e.textContent=text;chatEl.appendChild(e);chatEl.scrollTop=chatEl.scrollHeight;return e;}
 function syncControls(){const busy=!!(activeTurn||ttsPlaying||asrAbort);const action=busy?'Stop':isRecording?'Finish':'Send';sendBtn.textContent=action;sendBtn.setAttribute('data-action',action);sendBtn.setAttribute('aria-label',action==='Send'?'Send message':action==='Stop'?'Stop response':'Finish recording');sendBtn.title=action;$('composeHint').hidden=!(isRecording||asrAbort||(!selectedImage&&(visualArmed||visionSelected)));$('composeHint').textContent=isRecording?'Listening · tap the check to finish':asrAbort?'Transcribing on device…':!selectedImage&&(visualArmed||visionSelected)?'Add a photo, camera frame, or screen capture.':'';$('micBtn').classList.toggle('recording',isRecording);$('micLabel').textContent=isRecording?'Finish':asrAbort?'Wait':'Speak';$('voiceOrbLabel').textContent=busy?'Stop':isRecording?'Finish':'Speak';$('voiceOrb').setAttribute('aria-label',busy?'Stop current reply':isRecording?'Finish local speech input':'Start local speech input');}
-function saveHistory(){try{localStorage.setItem('local-assistant-transcript-v1',JSON.stringify(messages.slice(-200)));}catch(e){console.warn('Transcript not saved',e.message);}}
+const CHATS_STORAGE_KEY='pocketai-chats-v1';
+const LEGACY_TRANSCRIPT_KEY='local-assistant-transcript-v1';
+function makeChatId(){return 'c_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
+function titleFromMessages(list){const first=(list||[]).find(m=>m.role==='user'&&typeof m.content==='string'&&m.content.trim());if(!first)return 'New chat';const t=first.content.replace(/\s+/g,' ').trim();return t.length>52?t.slice(0,51)+'…':t;}
+function sanitizeMessages(a){if(!Array.isArray(a))return [];return a.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-200);}
+function persistChatStore(){
+  try{
+    const payload=JSON.stringify({activeId:activeChatId,chats:chatSessions.slice(0,80)});
+    try{localStorage.setItem(CHATS_STORAGE_KEY,payload);}catch{}
+    try{localStorage.setItem(LEGACY_TRANSCRIPT_KEY,JSON.stringify(messages.slice(-200)));}catch{}
+    if(window.AndroidNative?.saveChatsJson)window.AndroidNative.saveChatsJson(payload);
+  }catch(e){console.warn('Chats not saved',e.message);}
+}
+function ensureActiveSession(){
+  if(activeChatId&&chatSessions.some(c=>c.id===activeChatId))return chatSessions.find(c=>c.id===activeChatId);
+  if(messages.length){
+    const now=Date.now(),s={id:makeChatId(),title:titleFromMessages(messages),createdAt:now,updatedAt:now,model:modelInfo().name,messages:messages.slice(-200)};
+    chatSessions.unshift(s);activeChatId=s.id;return s;
+  }
+  return null;
+}
+function saveHistory(){
+  const clean=messages.slice(-200);
+  if(clean.length){
+    const s=ensureActiveSession();
+    if(s){
+      s.messages=clean;
+      s.title=titleFromMessages(clean);
+      s.model=modelInfo().name;
+      s.updatedAt=Date.now();
+      chatSessions=[s,...chatSessions.filter(x=>x.id!==s.id)].slice(0,80);
+    }
+  }else if(activeChatId){
+    const idx=chatSessions.findIndex(x=>x.id===activeChatId);
+    if(idx>=0)chatSessions.splice(idx,1);
+    activeChatId=null;
+  }
+  persistChatStore();
+}
+function renderMessagesInDom(){
+  for(const e of [...chatEl.querySelectorAll('.msg')])e.remove();
+  messages.forEach((m,idx)=>{
+    if(m.role==='user'){chatEl.appendChild(createUserBubble(m.content,idx));}
+    else{const e=document.createElement('div');e.className='msg bot';e.dataset.msgIdx=String(idx);const body=document.createElement('div');body.textContent=m.content;e.appendChild(body);attachMessageActions(e,m);chatEl.appendChild(e);}
+  });
+  const welcome=chatEl.querySelector?.('.welcome-card');
+  if(welcome)welcome.style.display=messages.length?'none':'';
+  chatEl.scrollTop=chatEl.scrollHeight;
+}
+function loadRawChatStore(){
+  try{
+    if(window.AndroidNative?.loadChatsJson){
+      const nativeRaw=window.AndroidNative.loadChatsJson();
+      if(nativeRaw&&nativeRaw.trim().startsWith('{'))return nativeRaw;
+    }
+  }catch{}
+  try{return localStorage.getItem(CHATS_STORAGE_KEY)||'';}catch{return '';}
+}
+function restoreHistory(){
+  try{
+    const raw=loadRawChatStore();
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed&&Array.isArray(parsed.chats)){
+        chatSessions=parsed.chats
+          .filter(c=>c&&typeof c.id==='string'&&Array.isArray(c.messages))
+          .map(c=>({id:c.id,title:typeof c.title==='string'&&c.title.trim()?c.title:titleFromMessages(c.messages),createdAt:Number(c.createdAt)||Date.now(),updatedAt:Number(c.updatedAt)||Date.now(),model:typeof c.model==='string'?c.model:'LFM2-8B-A1B',messages:sanitizeMessages(c.messages)}))
+          .filter(c=>c.messages.length>0)
+          .sort((a,b)=>b.updatedAt-a.updatedAt)
+          .slice(0,80);
+        const target=chatSessions.find(c=>c.id===parsed.activeId)||chatSessions[0]||null;
+        if(target){activeChatId=target.id;messages=target.messages.slice();}
+        else{activeChatId=null;messages=[];}
+        renderMessagesInDom();
+        return;
+      }
+    }
+    const legacy=JSON.parse(localStorage.getItem(LEGACY_TRANSCRIPT_KEY)||'[]');
+    messages=sanitizeMessages(legacy);
+    if(messages.length){saveHistory();}
+    renderMessagesInDom();
+  }catch(e){console.warn('History unavailable',e.message);}
+}
+function startNewChat(){
+  cancelCurrent();
+  voiceMessages=[];
+  messages=[];
+  activeChatId=null;
+  renderMessagesInDom();
+  persistChatStore();
+}
+function openChatSession(id){
+  const target=chatSessions.find(c=>c.id===id);
+  if(!target)return;
+  cancelCurrent();
+  voiceMessages=[];
+  activeChatId=target.id;
+  messages=target.messages.slice();
+  persistChatStore();
+  renderMessagesInDom();
+}
+function deleteChatSession(id){
+  chatSessions=chatSessions.filter(c=>c.id!==id);
+  if(activeChatId===id){
+    activeChatId=null;
+    messages=[];
+    voiceMessages=[];
+    renderMessagesInDom();
+  }
+  persistChatStore();
+  renderHistoryList();
+}
+function formatShortDate(ts){
+  try{
+    const d=new Date(ts),now=new Date();
+    const sameDay=d.toDateString()===now.toDateString();
+    return sameDay?d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'});
+  }catch{return '';}
+}
+function renderHistoryList(){
+  const list=$('historyList'),note=$('historyStorageNote');
+  if(!list)return;
+  list.innerHTML='';
+  if(!chatSessions.length){
+    const empty=document.createElement('p');empty.className='sheet-note';empty.textContent='No saved chats yet. Your conversations save automatically on this device.';list.appendChild(empty);
+  }else{
+    for(const s of chatSessions){
+      const row=document.createElement('div');row.className='history-row'+(s.id===activeChatId?' active':'');
+      const openBtn=document.createElement('button');openBtn.type='button';openBtn.className='history-open';
+      const title=document.createElement('span');title.className='history-title';title.textContent=s.title||'New chat';
+      const meta=document.createElement('span');meta.className='history-meta';
+      const turns=s.messages.length;
+      meta.textContent=`${s.model||'Pocket AI'} · ${turns} msg${turns===1?'':'s'} · ${formatShortDate(s.updatedAt)}`;
+      openBtn.append(title,meta);
+      openBtn.onclick=()=>{openChatSession(s.id);closeSheet('historySheet');};
+      const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='history-del';delBtn.setAttribute('aria-label','Delete chat: '+(s.title||'chat'));
+      delBtn.innerHTML='<svg class="icon"><use href="#i-trash"/></svg>';
+      delBtn.onclick=(ev)=>{ev.stopPropagation?.();deleteChatSession(s.id);};
+      row.append(openBtn,delBtn);
+      list.appendChild(row);
+    }
+  }
+  if(note){
+    note.textContent=window.AndroidNative?.saveChatsJson
+      ?'Saved privately on device in Pocket AI storage (files/chats.json).'
+      :'Saved privately in browser localStorage (pocketai-chats-v1).';
+  }
+}
+function openHistorySheet(){renderHistoryList();showSheet('historySheet');}
 function closeUserMsgMenu(){const m=$('userMsgMenu');if(m)m.hidden=true;selectedUserMsg=null;}
 function openUserMsgMenu(el,idx,text){
   const m=$('userMsgMenu');if(!m)return;
@@ -95,10 +243,6 @@ function createUserBubble(text,idx,image=null){
   attachUserLongPress(user,idx,text);
   return user;
 }
-function restoreHistory(){try{const a=JSON.parse(localStorage.getItem('local-assistant-transcript-v1')||'[]');if(Array.isArray(a))messages=a.filter(x=>['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-200);messages.forEach((m,idx)=>{if(m.role==='user'){chatEl.appendChild(createUserBubble(m.content,idx));}else{const e=document.createElement('div');e.className='msg bot';e.dataset.msgIdx=String(idx);const body=document.createElement('div');body.textContent=m.content;e.appendChild(body);attachMessageActions(e,m);chatEl.appendChild(e);}});}catch(e){console.warn('History unavailable',e.message);}}
-function exportTranscript(){downloadJson({build:BUILD_ID,model:modelInfo().id,messages},'local-transcript.json');}
-function downloadJson(data,name){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-function exportTimings(){downloadJson({build:BUILD_ID,note:'First audio rendered is software playback onset, not a human-heard measurement. Mark-heard is a human tap and includes reaction time.',turns:metricsLog},'phone-stage-timings.json');}
 async function fetchTimeout(url,options={},ms=5000){const controller=new AbortController(),upstream=options.signal,onAbort=()=>controller.abort();if(upstream?.aborted)controller.abort();else upstream?.addEventListener('abort',onAbort,{once:true});const timer=setTimeout(()=>controller.abort(),ms);try{return await fetch(url,{...options,signal:controller.signal});}finally{clearTimeout(timer);upstream?.removeEventListener('abort',onAbort);}}
 function actionForStage(stage,detail){const actions={"Web search":'Check the search bridge and phone internet access, or turn Web search Off.',"Model router":'Check llama-router at 127.0.0.1:8080 and confirm the selected model is available.',"Vision model":'Check Qwen3-VL-4B at 127.0.0.1:8081 or retry the photo.',"Voice TTS":'Check local TTS at 127.0.0.1:8082.',"Local ASR":'Check local Whisper ASR at 127.0.0.1:8083 or type the message.'};return `Fetch error · ${stage}: ${detail||'request failed'}. ${actions[stage]||'Retry the request.'}`;}
 async function checkAllServices(){if(healthBusy)return;healthBusy=true;const check=async(url)=>{try{return(await fetchTimeout(url,{},2500)).ok;}catch{return false;}};try{const [router,vision,tts,asr]=await Promise.all([check('http://127.0.0.1:8080/health'),check('http://127.0.0.1:8081/health'),check('http://127.0.0.1:8082/health'),check('http://127.0.0.1:8083/health')]);neuralTtsOnline=tts;asrOnline=asr;if($('asrStatus'))$('asrStatus').textContent=asr?'Local Whisper ASR ready':'Local ASR unavailable; keyboard still works';if($('modelStatus')&&router&&$('modelStatus').dataset.state!=='loading')$('modelStatus').textContent=`Router ready · ${modelInfo().name} loads on the next request.`;return{router,vision,tts,asr};}finally{healthBusy=false;}}
@@ -255,6 +399,7 @@ async function sendMessage(overrideText=null,fromCall=false,opts={}){
   // Voice calls always use fast direct spoken mode (never 20-45s silent <think> pauses during a live voice call!)
   const useThink=!image&&!fromCall&&mInfo.supportsThinking&&rInfo.budget>0;
   const userIdx=messages.length;
+  const welcomeEl=chatEl.querySelector?.('.welcome-card');if(welcomeEl)welcomeEl.style.display='none';
   const id=++requestId,controller=new AbortController(),t={id,controller,cancelled:false,metrics:{id,model:usedModelName,reasoningLevel:useThink?rInfo.name:'Off',requestStart:performance.now(),...(opts.metrics||{}),firstAudioHeard:null}};currentTurn=t;activeTurn=t;try{window.AndroidNative?.setKeepScreenOn?.(true);}catch{}metricsLog.push(t.metrics);if(metricsLog.length>200)metricsLog.shift();syncControls();if(!fromCall){inputEl.value='';autoGrow(inputEl);}const user=createUserBubble(text,userIdx,image);chatEl.appendChild(user);const bot=document.createElement('div');bot.className='msg bot';bot.dataset.msgIdx=String(userIdx+1);const out=document.createElement('div');out.textContent=image?`Analyzing image with ${usedModelName} locally…`:useThink?`Thinking (${rInfo.name}) with ${usedModelName}…`:`Loading ${usedModelName} locally…`;const metric=document.createElement('div');metric.className='metrics';bot.appendChild(out);chatEl.appendChild(bot);t.metricsEl=metric;let callBot=null,callOut=null;if(fromCall&&inCallMode){setCallState('thinking',image?`Analyzing with ${usedModelName}`:`Thinking with ${usedModelName}`);$('callUserCaption').textContent=text;const ct=$('callTranscript'),cc=$('callCenter');if(ct&&cc){cc.classList.add('has-turns');const cu=document.createElement('div');cu.className='msg user';cu.textContent=text;callBot=document.createElement('div');callBot.className='msg bot';callOut=document.createElement('div');callOut.textContent='…';callBot.appendChild(callOut);ct.append(cu,callBot);if(cc.scrollTo)cc.scrollTo({top:cc.scrollHeight,behavior:'smooth'});else cc.scrollTop=cc.scrollHeight;}}if(!image)setModelStatus(`Running ${usedModelName}…`,'loading');
   let reply='',thinking='',timedOut=false,stage=image?'Vision model':'Model router',watchdog=null;
   const resetWatchdog=(ms=45000)=>{clearTimeout(watchdog);watchdog=setTimeout(()=>{timedOut=true;controller.abort();},ms);};
@@ -297,7 +442,7 @@ function showSheet(id){const d=$(id);if(d&&!d.open)d.showModal();}
 function closeSheet(id){const d=$(id);if(d?.open)d.close();}
 function chooseLocalModel(mode,prewarm=true){if(!MODELS[mode])return;const changed=selectedTextModel!==mode;cancelCurrent();visionSelected=false;selectedTextModel=mode;try{localStorage.setItem('pocketai-model-v1',mode);}catch{}const info=modelInfo();$('modelName').textContent=info.name;$('modelTrigger').setAttribute('aria-label','Choose local model: '+info.name);if($('callModelTrigger'))$('callModelTrigger').setAttribute('aria-label','Choose local model: '+info.name);if($('chooseQwen35'))$('chooseQwen35').setAttribute('aria-pressed',String(mode==='qwen35'));if($('chooseQwen4'))$('chooseQwen4').setAttribute('aria-pressed',String(mode==='qwen4'));if($('chooseGranite4Tiny'))$('chooseGranite4Tiny').setAttribute('aria-pressed',String(mode==='granite4tiny'));if($('chooseLfm8b'))$('chooseLfm8b').setAttribute('aria-pressed',String(mode==='lfm8b'));$('activeBrainBadge').textContent=info.name;updateReasoningUi();setModelStatus(`Ready. ${info.name} selected.`,'ready');if(prewarm&&changed){warmTimer=setTimeout(()=>{warmTimer=null;void warmSelectedModel(mode);},350);}}
 function useTextMode(){chooseLocalModel(selectedTextModel);syncImageSelection();}
-function clearChat(){cancelCurrent();messages=[];voiceMessages=[];saveHistory();for(const e of chatEl.querySelectorAll('.msg'))e.remove();}
+function clearChat(){cancelCurrent();messages=[];voiceMessages=[];if(activeChatId){chatSessions=chatSessions.filter(c=>c.id!==activeChatId);activeChatId=null;}persistChatStore();for(const e of chatEl.querySelectorAll('.msg'))e.remove();const w=chatEl.querySelector?.('.welcome-card');if(w)w.style.display='';}
 function updateBrainBadge(){$('activeBrainBadge').textContent=selectedImage&&visualArmed?`Vision · ${visionInfo().name}`:modelInfo().name;$('modelName').textContent=visionSelected?visionInfo().name:modelInfo().name;syncControls();}
 function clearAttachment(){attachedDataUrl=null;selectedImage=null;visualArmed=false;$('attachBar').classList.remove('show');syncImageSelection();}
 function syncImageSelection(){updateBrainBadge();$('chatModeBadge').textContent=visualArmed?'Image mode':'Text mode';$('attachBar').classList.toggle('show',!!selectedImage);if(selectedImage){$('attachThumb').src=selectedImage;}$('attachInfo').dataset.armed=String(!!visualArmed);const im=$('callImageThumb'),label=$('callImageStatus');if(im){im.style.display=selectedImage?'block':'none';im.src=selectedImage||'';}if(label)label.textContent=selectedImage?'Photo ready: it is sent with your next question, once.':'No selected photo. Camera preview alone does not send an image.';}
@@ -330,7 +475,7 @@ window.__onNativeMicWav=function(b64,fromCall,heard,agoMs){capture=null;isRecord
 async function startCapture(fromCall){if(capture)return;const epoch=++captureEpoch;try{await ensureAudioContext();const health=await fetchTimeout('http://127.0.0.1:8083/health',{},3000);if(!health.ok)throw Error('local ASR health check failed');if(window.AndroidNative?.startNativeMic){const ok=window.AndroidNative.startNativeMic(!!fromCall);if(!ok)throw Error('could not start native phone microphone');capture={native:true,fromCall:!!fromCall,start:performance.now()};isRecording=true;syncControls();if(fromCall)setCallState('listening','Listening locally; tap to finish');return;}let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true},video:false});}catch{stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});}if(epoch!==captureEpoch){stream.getTracks().forEach(t=>t.stop());return;}const source=audioCtx.createMediaStreamSource(stream),processor=audioCtx.createScriptProcessor(1024,1,1),gain=audioCtx.createGain();gain.gain.value=0;const c={stream,source,processor,gain,chunks:[],length:0,fromCall,start:performance.now(),lastSpeech:null,rate:audioCtx.sampleRate};capture=c;isRecording=true;source.connect(processor);processor.connect(gain);gain.connect(audioCtx.destination);processor.onaudioprocess=e=>{if(capture!==c)return;const a=new Float32Array(e.inputBuffer.getChannelData(0));c.chunks.push(a);c.length+=a.length;let power=0;for(const v of a)power+=v*v;const now=performance.now();if(Math.sqrt(power/a.length)>0.01){c.lastSpeech=now;if(fromCall)setCallState('active-voice','Hearing you locally');}if((c.lastSpeech&&now-c.lastSpeech>700)||now-c.start>20000)void finishCapture();};c.limit=setTimeout(()=>{if(capture===c)void finishCapture();},21000);syncControls();if(fromCall)setCallState('listening','Listening locally; tap to finish');}catch(e){stopCapture();const msg=actionForStage('Local ASR',e.message);notice(msg);if(fromCall)setCallState('listening','Local ASR unavailable; use keyboard');}}
 async function finishCapture(){if(capture?.native){stopCapture(false);return;}const c=stopCapture(false);if(!c)return;if(!c.lastSpeech){notice('Local ASR: no speech detected. Try speaking closer to the microphone.');if(inCallMode)setCallState('listening','Tap Speak to try again');return;}const samples=new Float32Array(c.length);let offset=0;for(const a of c.chunks){samples.set(a,offset);offset+=a.length;}const wav=C.wav(C.downsample(samples,c.rate));await transcribeAndSend(wav,c.fromCall,{speechEnd:c.lastSpeech,speechEndKind:'microphone RMS VAD estimate',captureStopped:performance.now()});}
 async function transcribeAndSend(wav,fromCall,metrics){const epoch=++captureEpoch,controller=new AbortController();asrAbort?.abort();asrAbort=controller;syncControls();if($('asrStatus'))$('asrStatus').textContent='Transcribing locally…';try{if(fromCall)setCallState('thinking','Transcribing on device');const form=new FormData();form.append('file',new Blob([wav],{type:'audio/wav'}),'speech.wav');form.append('response_format','json');form.append('language','en');form.append('temperature','0.0');const r=await fetchTimeout(ASR_URL,{method:'POST',body:form,signal:controller.signal},45000);if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json(),text=(data.text||'').trim();metrics.asrDone=performance.now();if(epoch!==captureEpoch)return;if(!text||/^\[.*\]$/.test(text))throw Error('no recognizable speech');if(!fromCall)inputEl.value=text;asrAbort=null;return await sendMessage(text,fromCall,{metrics});}catch(e){if(epoch===captureEpoch){metrics.error='Local ASR: '+e.message;metrics.failedAt=performance.now();metricsLog.push(metrics);if(metricsLog.length>200)metricsLog.shift();saveTimings();if(e.name!=='AbortError')notice(actionForStage('Local ASR',e.message));if(inCallMode)setCallState('listening','Tap Speak to retry');}}finally{if(asrAbort===controller)asrAbort=null;syncControls();void checkAllServices();}}
-window.assistantAudit={build:BUILD_ID,metrics:metricsLog,export:exportTimings,transcribeFixture:async(wav)=>transcribeAndSend(wav,false,{speechEnd:performance.now(),speechEndKind:'fixture upload; not microphone speech end'}),markHeard:markAudioHeard,getState:()=>({requestId,activeId:activeTurn?.id,ttsPlaying,isRecording,visualArmed,model:modelInfo().id,voice:selectedVoice,reasoningLevel:reasoningInfo().id,thinkingEnabled,lookupMode}),waitAudio:async()=>{while(ttsPlaying)await new Promise(r=>setTimeout(r,50));}};
+window.assistantAudit={build:BUILD_ID,metrics:metricsLog,transcribeFixture:async(wav)=>transcribeAndSend(wav,false,{speechEnd:performance.now(),speechEndKind:'fixture upload; not microphone speech end'}),markHeard:markAudioHeard,getState:()=>({requestId,activeId:activeTurn?.id,ttsPlaying,isRecording,visualArmed,model:modelInfo().id,voice:selectedVoice,reasoningLevel:reasoningInfo().id,thinkingEnabled,lookupMode}),waitAudio:async()=>{while(ttsPlaying)await new Promise(r=>setTimeout(r,50));}};
 document.addEventListener?.('pointerdown',e=>{const m=$('userMsgMenu');if(m&&!m.hidden&&!m.contains?.(e.target))closeUserMsgMenu();});
 document.addEventListener?.('keydown',e=>{if(e.key==='Escape')closeUserMsgMenu();});
 try{

@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
  * All files live inside context.getFilesDir() (direct fast UFS 3.1 partition, zero FUSE overhead).
  */
 public final class PocketAiApp {
-    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r3";
+    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r4";
     public static final int PORT_TEXT = 8080;
     public static final int PORT_VISION = 8081;
     public static final int PORT_TTS = 8082;
