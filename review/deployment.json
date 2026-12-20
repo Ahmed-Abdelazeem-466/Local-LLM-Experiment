@@ -1,6 +1,6 @@
 ﻿{
-    "BuildId":  "7b50e5fb6b62b16f",
-    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/7b50e5fb6b62b16f",
+    "BuildId":  "b48877bc49fc05d9",
+    "BackupOnPhone":  "/data/local/tmp/v70ai/.backups/b48877bc49fc05d9",
     "Files":  [
                   {
                       "Local":  "start_on_phone.sh",
@@ -55,12 +55,12 @@
                   {
                       "Local":  "text-models.ini",
                       "Target":  "text-models.ini",
-                      "Hash":  "8b2276f1d3859d8f466426fa82aa4e7d94f4044199cb7e27ea3374bf2752b244"
+                      "Hash":  "e340e9d00f3dc28af2a4262e57a094626ed6ad45efbb15b67d1805f64c42440f"
                   },
                   {
                       "Local":  "vision-models.ini",
                       "Target":  "vision-models.ini",
-                      "Hash":  "9d66f35b1625112618dab30fdc5f271d68e4647ed3e29f0b6dc0e446a42062e4"
+                      "Hash":  "d8ca82b24bb7b86c4ef21c96d533621ca3b7f836d9cf46b0e5b31ad420bca7a1"
                   },
                   {
                       "Local":  "webui/screen-tools.js",
@@ -83,5 +83,5 @@
                       "Hash":  "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f"
                   }
               ],
-    "DeployedAt":  "2026-12-18T17:18:19.6005529+02:00"
+    "DeployedAt":  "2026-12-20T02:07:54.1119445+02:00"
 }

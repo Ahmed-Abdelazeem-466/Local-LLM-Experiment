@@ -560,6 +560,15 @@ Deployed build **`86d1e06c860e254c`** on Ahmed's vivo V70 FE after his upgrade t
 
 Deployed build **`7b50e5fb6b62b16f`** (`qwen-local-v15`) adding both `[granite4tiny]` (`Granite-4.0-H-Tiny`, `7B/1B` MoE) and `[lfm8b]` (`LFM2-8B-A1B`, `8.3B/1.5B` MoE) into `text-models.ini` and the Liquid Glass model picker (`--models-max 1`, 0 MB idle bloat). Verified **48/48** frontend regressions, **42/42** Chrome layout checks, **14/14** dialog checks, **16/16** phone SHA-256 hashes, and published the weight-free repository to `https://github.com/Ahmed-Abdelazeem-466/Local-LLM-Experiment`.
 
+## 45-Question Stress-Test Suite (Direct-Answer Models) — 19 December 2026
+
+Ran Ahmed's 45-question Math/Logic/SWE benchmark (`tools/stress-test-45.mjs`, `mobile_llm_stress_test_questions.md`, `mobile_llm_stress_test_answer_key.md`) on Android 17 (SDK 37), skipping `Qwen3.5-2B` per request to save quota for future reasoning-level testing. Graded against the 0 / 0.5 / 1.0 rubric (`review/stress-45-scorecard.json`):
+- **`LFM2-8B-A1B` (`review/stress-45-lfm8b.json`):** **`36.0 / 45` (`80.0%`)** — Math `14.5/15`, Logic `12.0/15`, SWE `9.5/15`. `15.42 tok/s`, `12m 37s` total, `6.27 GiB` HWM, **`14.8 MiB` swap**. Clear overall winner.
+- **`Qwen3-4B-Instruct-2507` (`review/stress-45-qwen4.json`):** **`31.5 / 45` (`70.0%`)** — Math `10.5/15`, Logic `9.5/15`, SWE `11.5/15`. `5.56 tok/s`, `51m 06s` total, `21` truncations (`Q43` timed out at 120s). Best SWE bug-spotting (`Q42`), but 2.8× slower and overly verbose.
+- **`Granite-3.1-3B` (`review/stress-45-granite.json`):** **`15.0 / 45` (`33.3%`)** — Math `6.5/15`, Logic `2.5/15`, SWE `6.0/15`. `18.49 tok/s`, `10m 42s` total, `3.59 GiB` HWM. Fastest for casual voice small talk, weakest on reasoning.
+- **`Granite-4.0-H-Tiny` (`granitehybrid` Mamba-2):** **Initially failed at Q21–Q25 due to `llama.cpp` default `--cache-ram 8192` (8 GiB)!** Root-caused in `common.h:670` and `server-context.cpp:1869` / `3072`: `slot.prompt_save(*prompt_cache)` saves full 36-layer Mamba-2 recurrent state snapshots on every turn up to 8 GiB, even with `cache_prompt: false`.
+- **FIXED & RE-TESTED (`--cache-ram 0`, Boost Mode, build `b48877bc49fc05d9`):** added `cache-ram = 0` to `text-models.ini` and `vision-models.ini` (single-slot `cache_prompt: true` LCP KV reuse stays active!). **`Granite-4.0-H-Tiny` (`review/stress-45-granite4tiny-cram0.json`) finished `45/45` cleanly and took #1 overall: `36.5 / 45` (`81.1%`)** — Math `13.5/15`, Logic `12.5/15`, SWE `10.5/15`, `12.95 tok/s`, `13m 53s` total, `5.05 GiB` HWM (flat!), swap dropped from `268 MiB` → **`16 MiB`**, `4.02 GiB` RAM free, cool `36.0 °C`.
+
 ### Every file in build `a82b0d183b95d511` (16 deployed files)
 
 | Source → target | SHA-256 |

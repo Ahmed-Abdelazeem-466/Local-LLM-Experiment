@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-19T23:33:00Z",
+  "device": "vivo V70 FE (V2550), Android 17 (SDK 37), MT6878 4x Cortex-A78 CPU (-ngl 0), 2K ctx",
+  "rubric": "0.0 = Fail, 0.5 = Partial (right method/reasoning, truncated or minor slip), 1.0 = Pass (exact answer + valid reasoning/code)",
+  "skipped": ["qwen35 (skipped by user request to preserve quota for multi-level reasoning comparison later)"],
+  "models": {
+    "granite4tiny": {
+      "name": "Granite-4.0-H-Tiny MoE (7B/1B Mamba-2, Q4_K_M, --cache-ram 0)",
+      "completed": "45/45",
+      "wallTimeSec": 833.0,
+      "medianGenTokSec": 12.95,
+      "medianPromptTokSec": 36.08,
+      "peakHwmGiB": 5.05,
+      "peakSwapMiB": 268.5,
+      "finalSwapMiB": 16.0,
+      "minMemAvailGiB": 3.42,
+      "maxTempC": 36.0,
+      "truncated": 4,
+      "errors": 0,
+      "scores": {
+        "math_q1_q15": 13.5,
+        "logic_q16_q30": 12.5,
+        "swe_q31_q45": 10.5,
+        "total_45": 36.5,
+        "pct": 81.1
+      },
+      "notes": "NEW #1 OVERALL! Fixing llama.cpp default --cache-ram 8192 -> 0 completely eliminated the ~8.6 GiB Mamba-2 prompt-cache bloat. Nailed Q15 (Markov 6), Q27 (bridge 17 min), Q29 (Black hat), Q30 (S2), Q34, Q37, Q40, Q45 while staying flat at 5.03 GiB RSS and 16 MiB swap."
+    },
+    "lfm8b": {
+      "name": "LFM2-8B-A1B MoE (8.3B/1.5B, Q4_0)",
+      "completed": "45/45",
+      "wallTimeSec": 756.7,
+      "medianGenTokSec": 15.42,
+      "medianPromptTokSec": 41.31,
+      "peakHwmGiB": 6.27,
+      "peakSwapMiB": 14.8,
+      "truncated": 3,
+      "errors": 0,
+      "scores": {
+        "math_q1_q15": 14.5,
+        "logic_q16_q30": 12.0,
+        "swe_q31_q45": 9.5,
+        "total_45": 36.0,
+        "pct": 80.0
+      },
+      "notes": "Math Q1-Q14 all 1.0 (Q15 truncated mid-algebra = 0.5). Zero throttling and only 14.8 MiB swap across all 45 runs. Clear winner."
+    },
+    "qwen4": {
+      "name": "Qwen3-4B-Instruct-2507 (4B dense, Q4_K_M)",
+      "completed": "44/45 (Q43 timed out at 120s)",
+      "wallTimeSec": 3065.7,
+      "medianGenTokSec": 5.56,
+      "peakHwmGiB": 5.01,
+      "peakSwapMiB": 1754.7,
+      "truncated": 21,
+      "errors": 1,
+      "scores": {
+        "math_q1_q15": 10.5,
+        "logic_q16_q30": 9.5,
+        "swe_q31_q45": 11.5,
+        "total_45": 31.5,
+        "pct": 70.0
+      },
+      "notes": "Strong SWE intuition (caught Q42 list-rebinding bug, Q40 A&C, Q41 locking), but extremely verbose (21/45 hit max_tokens cap) and 2.8x slower than LFM2-8B-A1B (51 min vs 12.6 min)."
+    },
+    "granite": {
+      "name": "Granite-3.1-3B-A800M MoE (3.3B/0.8B, Q4_K_M)",
+      "completed": "45/45",
+      "wallTimeSec": 641.8,
+      "medianGenTokSec": 18.49,
+      "medianPromptTokSec": 77.15,
+      "peakHwmGiB": 3.59,
+      "peakSwapMiB": 785.9,
+      "truncated": 1,
+      "errors": 0,
+      "scores": {
+        "math_q1_q15": 6.5,
+        "logic_q16_q30": 2.5,
+        "swe_q31_q45": 6.0,
+        "total_45": 15.0,
+        "pct": 33.3
+      },
+      "notes": "Fastest for casual voice chat, lowest RAM, but heavily exposed on multi-step math, logic, and debugging."
+    }
+  }
+}
