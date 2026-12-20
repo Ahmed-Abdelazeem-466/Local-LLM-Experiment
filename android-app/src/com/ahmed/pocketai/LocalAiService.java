@@ -214,12 +214,11 @@ public class LocalAiService extends Service {
                 lastBootError = appendErr(lastBootError, "Search: " + t.getMessage());
             }
 
-            // 2. In-process Neural TTS (:8082) — instant bind, async Piper warmup
+            // 2. In-process Neural TTS (:8082) — Piper Lessac VITS, instant bind + async warmup
             try {
                 ttsServer = new LocalTtsServer();
                 File piperDir = new File(PocketAiApp.rootDir(this), PocketAiApp.TTS_PIPER_REL);
-                File kokoroDir = new File(PocketAiApp.rootDir(this), PocketAiApp.TTS_KOKORO_REL);
-                ttsServer.start(piperDir, kokoroDir, PocketAiApp.PORT_TTS, 2);
+                ttsServer.start(piperDir, PocketAiApp.PORT_TTS, 2);
                 ttsOk = isLoopbackHealthy(PocketAiApp.PORT_TTS);
                 log("TTS server (:8082) ok=" + ttsOk + " engine=" + ttsServer.getActiveEngine());
             } catch (Throwable t) {

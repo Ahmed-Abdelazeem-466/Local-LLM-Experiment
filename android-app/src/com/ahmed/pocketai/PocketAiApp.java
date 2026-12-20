@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
  * All files live inside context.getFilesDir() (direct fast UFS 3.1 partition, zero FUSE overhead).
  */
 public final class PocketAiApp {
-    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r2";
+    public static final String WEBUI_BUILD_TAG = "pocketai-v1.0.0-r3";
     public static final int PORT_TEXT = 8080;
     public static final int PORT_VISION = 8081;
     public static final int PORT_TTS = 8082;
@@ -57,7 +57,6 @@ public final class PocketAiApp {
     public static final String ASR_BASE_REL = "asr/ggml-base.en-q5_1.bin";
     public static final String ASR_TINY_REL = "asr/ggml-tiny.en.bin";
     public static final String TTS_PIPER_REL = "tts/piper";
-    public static final String TTS_KOKORO_REL = "tts/kokoro";
     public static final String TAVILY_KEY_REL = "tavily.key";
 
     private PocketAiApp() {}
@@ -115,14 +114,10 @@ public final class PocketAiApp {
         return new File(new File(rootDir(ctx), TTS_PIPER_REL), "model.onnx").isFile();
     }
 
-    public static boolean isKokoroInstalled(Context ctx) {
-        return new File(new File(rootDir(ctx), TTS_KOKORO_REL), "model.onnx").isFile();
-    }
-
     public static void ensureDirectories(Context ctx) {
         File r = rootDir(ctx);
         String[] dirs = {
-            "webui", "logs", "models/text", "models/vision", "asr", "tts/piper", "tts/kokoro"
+            "webui", "logs", "models/text", "models/vision", "asr", "tts/piper"
         };
         for (String d : dirs) {
             File f = new File(r, d);
@@ -307,7 +302,6 @@ public final class PocketAiApp {
             File asr = findAsrModel(ctx);
             out.put("asrModel", asr != null ? asr.getName() : "missing");
             out.put("piperInstalled", isPiperInstalled(ctx));
-            out.put("kokoroInstalled", isKokoroInstalled(ctx));
             File kf = tavilyKeyFile(ctx);
             out.put("tavilyConfigured", kf.isFile() && kf.length() >= 12);
             out.put("filesDir", root.getAbsolutePath());

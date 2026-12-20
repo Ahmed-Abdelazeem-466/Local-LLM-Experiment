@@ -1,6 +1,6 @@
 {
   "scope": "Node VM with mock DOM/HTTP/audio; not acoustic or phone integration proof",
-  "at": "2026-12-20T18:37:34.846Z",
+  "at": "2026-12-20T19:26:46.349Z",
   "passed": 49,
   "total": 49,
   "results": [
@@ -109,7 +109,7 @@
       "passed": true
     },
     {
-      "name": "mute state and Voice Call voice engine picker have truthful visible labels",
+      "name": "mute state and Voice Call model picker have truthful visible labels",
       "passed": true
     },
     {
@@ -129,7 +129,7 @@
       "passed": true
     },
     {
-      "name": "tools modal removes Audio, Tutor, Reasoning, Wikipedia/Ollama config and keeps 5 clean tools",
+      "name": "tools modal removes Audio, Tutor, Reasoning, Kokoro, Wikipedia/Ollama config and keeps 5 clean tools",
       "passed": true
     },
     {
@@ -169,7 +169,7 @@
       "passed": true
     },
     {
-      "name": "ordinals, model tags, and Kokoro FP32 voice query route cleanly",
+      "name": "ordinals, model tags, and Piper-only TTS endpoint route cleanly",
       "passed": true
     },
     {
@@ -197,7 +197,7 @@
       "passed": true
     },
     {
-      "name": "Pocket AI AndroidNative bridge routes Copy, Share, Screen capture, and Engine status cleanly",
+      "name": "Pocket AI AndroidNative bridge routes Copy, Share, Screen capture, Native Mic, and Engine status cleanly",
       "passed": true
     }
   ]

@@ -11,6 +11,9 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
+import android.media.AudioFormat;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
@@ -18,6 +21,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
+import android.util.Log;
+import android.view.Display;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -37,6 +42,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -44,6 +50,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,11 +63,20 @@ import java.util.List;
  * live ForegroundService controls.
  */
 public class MainActivity extends Activity {
+    private static final String TAG = "PocketAI-UI";
     private static final int REQ_RUNTIME_PERMS = 101;
     private static final int REQ_FILE_CHOOSER = 102;
     private static final int REQ_SCREEN_CAPTURE = 103;
     private static final int REQ_IMPORT_MODEL = 104;
     private static final String APP_ORIGIN = "http://127.0.0.1:8080";
+    private static final int MIC_SAMPLE_RATE = 16000;
+
+    private final Object micLock = new Object();
+    private volatile boolean micActive = false;
+    private volatile boolean micSendOnStop = false;
+    private volatile int micSessionId = 0;
+    private Thread micThread = null;
+    private AudioRecord activeAudioRecord = null;
 
     private WebView webView;
     private LinearLayout bootOverlay;
@@ -200,9 +217,46 @@ public class MainActivity extends Activity {
         });
 
         setContentView(root);
+        enableHighRefreshRate();
         requestInitialPermissions();
         startForegroundService(new Intent(this, LocalAiService.class).setAction(LocalAiService.ACTION_START));
         uiHandler.post(bootPoll);
+    }
+
+    /**
+     * Requests the display's native 120 Hz mode (matching current screen resolution)
+     * and opts WebView into high frame rate rendering on Android 14/15/17+.
+     */
+    private void enableHighRefreshRate() {
+        try {
+            Display display = getDisplay();
+            if (display != null) {
+                Display.Mode cur = display.getMode();
+                Display.Mode best = cur;
+                for (Display.Mode m : display.getSupportedModes()) {
+                    if (m.getPhysicalWidth() == cur.getPhysicalWidth()
+                            && m.getPhysicalHeight() == cur.getPhysicalHeight()
+                            && m.getRefreshRate() > best.getRefreshRate()) {
+                        best = m;
+                    }
+                }
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.preferredDisplayModeId = best.getModeId();
+                lp.preferredRefreshRate = best.getRefreshRate();
+                getWindow().setAttributes(lp);
+                Log.i(TAG, "Requested display mode " + best.getModeId() + " ("
+                        + best.getPhysicalWidth() + "x" + best.getPhysicalHeight()
+                        + " @ " + best.getRefreshRate() + " Hz)");
+            }
+            if (Build.VERSION.SDK_INT >= 34) {
+                getWindow().setFrameRateBoostOnTouchEnabled(true);
+            }
+            if (Build.VERSION.SDK_INT >= 35 && webView != null) {
+                webView.setRequestedFrameRate(120f);
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "High refresh rate request warning: " + t.getMessage());
+        }
     }
 
     private LinearLayout buildBootOverlay() {
@@ -337,6 +391,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        enableHighRefreshRate();
         if (!LocalAiService.serviceRunning) {
             pageLoaded = false;
             if (bootOverlay != null) {
@@ -461,8 +516,173 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        stopNativeMicInternal(false);
         uiHandler.removeCallbacks(bootPoll);
         super.onDestroy();
+    }
+
+    /**
+     * Native 16 kHz mono PCM AudioRecord capture with lightweight RMS VAD.
+     * Bypasses Chromium WebView getUserMedia audio-source conflicts on Android 17
+     * and feeds clean 16 kHz WAV straight to local Whisper base.en (:8083).
+     */
+    private boolean startNativeMicInternal(final boolean fromCall) {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            runOnUiThread(() -> {
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RUNTIME_PERMS);
+                evalJs("window.__onNativeMicError && window.__onNativeMicError('Microphone permission required. Allow it and tap Speak again.');");
+            });
+            return false;
+        }
+        stopNativeMicInternal(false);
+
+        final int minBuf = AudioRecord.getMinBufferSize(
+                MIC_SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        final int bufBytes = Math.max(minBuf * 2, 4096);
+        AudioRecord rec = null;
+        int[] sources = { MediaRecorder.AudioSource.VOICE_RECOGNITION, MediaRecorder.AudioSource.MIC };
+        for (int src : sources) {
+            try {
+                AudioRecord candidate = new AudioRecord(
+                        src, MIC_SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT, bufBytes);
+                if (candidate.getState() == AudioRecord.STATE_INITIALIZED) {
+                    rec = candidate;
+                    Log.i(TAG, "Native AudioRecord initialized with source=" + src + " buf=" + bufBytes);
+                    break;
+                }
+                candidate.release();
+            } catch (Throwable t) {
+                Log.w(TAG, "AudioRecord source=" + src + " failed: " + t.getMessage());
+            }
+        }
+        if (rec == null) {
+            evalJs("window.__onNativeMicError && window.__onNativeMicError('Could not open phone microphone.');");
+            return false;
+        }
+
+        final AudioRecord recorder = rec;
+        final int session;
+        synchronized (micLock) {
+            session = ++micSessionId;
+            activeAudioRecord = recorder;
+            micActive = true;
+            micSendOnStop = false;
+        }
+
+        Thread t = new Thread(() -> {
+            ByteArrayOutputStream pcm = new ByteArrayOutputStream(MIC_SAMPLE_RATE * 2 * 6);
+            short[] chunk = new short[512]; // 32 ms per chunk at 16 kHz
+            long startMs = System.currentTimeMillis();
+            long lastSpeechMs = 0L;
+            boolean heardSpeech = false;
+            boolean notifiedHearing = false;
+            try {
+                recorder.startRecording();
+                while (micActive && micSessionId == session) {
+                    int n = recorder.read(chunk, 0, chunk.length);
+                    if (n <= 0) {
+                        if (n == AudioRecord.ERROR_INVALID_OPERATION || n == AudioRecord.ERROR_BAD_VALUE) break;
+                        continue;
+                    }
+                    long sumSq = 0L;
+                    for (int i = 0; i < n; i++) {
+                        int s = chunk[i];
+                        pcm.write(s & 0xFF);
+                        pcm.write((s >> 8) & 0xFF);
+                        sumSq += (long) s * (long) s;
+                    }
+                    double rms = Math.sqrt((double) sumSq / n) / 32768.0;
+                    long now = System.currentTimeMillis();
+                    if (rms > 0.009) {
+                        heardSpeech = true;
+                        lastSpeechMs = now;
+                        if (!notifiedHearing) {
+                            notifiedHearing = true;
+                            evalJs("window.__onNativeMicState && window.__onNativeMicState(true);");
+                        }
+                    }
+                    if (heardSpeech && (now - lastSpeechMs) > 850L) {
+                        micSendOnStop = true;
+                        break;
+                    }
+                    if ((now - startMs) > 20_000L) {
+                        micSendOnStop = heardSpeech;
+                        break;
+                    }
+                }
+            } catch (Throwable err) {
+                Log.e(TAG, "Native mic read error", err);
+                evalJs("window.__onNativeMicError && window.__onNativeMicError('Microphone capture interrupted.');");
+                micSendOnStop = false;
+            } finally {
+                try { recorder.stop(); } catch (Throwable ignored) {}
+                try { recorder.release(); } catch (Throwable ignored) {}
+                synchronized (micLock) {
+                    if (activeAudioRecord == recorder) activeAudioRecord = null;
+                    if (micSessionId == session) micActive = false;
+                }
+            }
+
+            if (micSessionId != session) return;
+            boolean shouldSend = micSendOnStop;
+            byte[] rawPcm = pcm.toByteArray();
+            if (!shouldSend) return;
+
+            if (!heardSpeech && rawPcm.length < MIC_SAMPLE_RATE) {
+                evalJs("window.__onNativeMicWav && window.__onNativeMicWav('', " + fromCall + ", false, 0);");
+                return;
+            }
+            byte[] wav = wrapPcm16Wav(rawPcm, MIC_SAMPLE_RATE);
+            String b64 = Base64.encodeToString(wav, Base64.NO_WRAP);
+            long agoMs = lastSpeechMs > 0 ? Math.max(0L, System.currentTimeMillis() - lastSpeechMs) : 0L;
+            evalJs("window.__onNativeMicWav && window.__onNativeMicWav('" + b64 + "', " + fromCall + ", " + heardSpeech + ", " + agoMs + ");");
+        }, "pocket-native-mic");
+        t.setDaemon(true);
+        synchronized (micLock) { micThread = t; }
+        t.start();
+        return true;
+    }
+
+    private void stopNativeMicInternal(boolean send) {
+        AudioRecord rec;
+        synchronized (micLock) {
+            if (!micActive) return;
+            micSendOnStop = send;
+            micActive = false;
+            if (!send) micSessionId++;
+            rec = activeAudioRecord;
+        }
+        if (rec != null) {
+            try { rec.stop(); } catch (Throwable ignored) {}
+        }
+    }
+
+    private void evalJs(final String js) {
+        runOnUiThread(() -> {
+            if (webView != null && !isDestroyed()) {
+                webView.evaluateJavascript(js, null);
+            }
+        });
+    }
+
+    private static byte[] wrapPcm16Wav(byte[] pcmData, int sampleRate) {
+        ByteBuffer hdr = ByteBuffer.allocate(44 + pcmData.length).order(ByteOrder.LITTLE_ENDIAN);
+        hdr.put((byte) 'R').put((byte) 'I').put((byte) 'F').put((byte) 'F');
+        hdr.putInt(36 + pcmData.length);
+        hdr.put((byte) 'W').put((byte) 'A').put((byte) 'V').put((byte) 'E');
+        hdr.put((byte) 'f').put((byte) 'm').put((byte) 't').put((byte) ' ');
+        hdr.putInt(16);
+        hdr.putShort((short) 1);
+        hdr.putShort((short) 1);
+        hdr.putInt(sampleRate);
+        hdr.putInt(sampleRate * 2);
+        hdr.putShort((short) 2);
+        hdr.putShort((short) 16);
+        hdr.put((byte) 'd').put((byte) 'a').put((byte) 't').put((byte) 'a');
+        hdr.putInt(pcmData.length);
+        hdr.put(pcmData);
+        return hdr.array();
     }
 
     private final class NativeBridge {
@@ -553,6 +773,16 @@ public class MainActivity extends Activity {
                     Toast.makeText(MainActivity.this, "File picker unavailable", Toast.LENGTH_SHORT).show();
                 }
             });
+        }
+
+        @JavascriptInterface
+        public boolean startNativeMic(boolean fromCall) {
+            return startNativeMicInternal(fromCall);
+        }
+
+        @JavascriptInterface
+        public void stopNativeMic(boolean send) {
+            stopNativeMicInternal(send);
         }
 
         @JavascriptInterface

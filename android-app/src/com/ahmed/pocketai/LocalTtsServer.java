@@ -5,7 +5,6 @@ import android.util.Log;
 import com.k2fsa.sherpa.onnx.GeneratedAudio;
 import com.k2fsa.sherpa.onnx.OfflineTts;
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig;
-import com.k2fsa.sherpa.onnx.OfflineTtsKokoroModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig;
 
@@ -43,7 +42,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 /**
- * In-process loopback HTTP neural TTS server (127.0.0.1:8082) running Piper VITS + Kokoro FP32
+ * In-process loopback HTTP neural TTS server (127.0.0.1:8082) running Piper Lessac VITS
  * directly inside Pocket AI's ForegroundService via libsherpa-onnx-jni.so.
  */
 public final class LocalTtsServer {
@@ -59,7 +58,6 @@ public final class LocalTtsServer {
     private final Object engineLock = new Object();
     private OfflineTts tts;
     private String piperDir;
-    private String kokoroDir;
     private int configuredThreads = 2;
     private volatile String activeEngine = "unloaded";
     private volatile boolean running = false;
@@ -124,10 +122,9 @@ public final class LocalTtsServer {
         return lastError;
     }
 
-    public synchronized void start(File piper, File kokoro, int port, int threads) throws IOException {
+    public synchronized void start(File piper, int port, int threads) throws IOException {
         stop();
         this.piperDir = piper.getAbsolutePath();
-        this.kokoroDir = kokoro.getAbsolutePath();
         this.configuredThreads = Math.max(1, Math.min(4, threads));
         this.lastError = "";
 
@@ -340,72 +337,19 @@ public final class LocalTtsServer {
         return new OfflineTts(cfg);
     }
 
-    private OfflineTts createKokoroEngine(String kDir, String pDir, int threads, boolean british) {
-        File modelFile = new File(kDir, "model.onnx");
-        if (!modelFile.isFile()) {
-            throw new IllegalStateException("Kokoro FP32 voice not installed at " + modelFile.getPath());
-        }
-        String preferred = british ? "lexicon-gb-en.txt" : "lexicon-us-en.txt";
-        String lex;
-        if (new File(kDir, preferred).isFile()) lex = kDir + "/" + preferred;
-        else if (new File(kDir, "lexicon-us-en.txt").isFile()) lex = kDir + "/lexicon-us-en.txt";
-        else lex = pDir + "/lexicon.txt";
-
-        OfflineTtsKokoroModelConfig kokoro = OfflineTtsKokoroModelConfig.builder()
-                .setModel(kDir + "/model.onnx")
-                .setVoices(kDir + "/voices.bin")
-                .setTokens(kDir + "/tokens.txt")
-                .setLexicon(lex)
-                .setLengthScale(1.0f)
-                .build();
-        OfflineTtsModelConfig modelCfg = OfflineTtsModelConfig.builder()
-                .setKokoro(kokoro)
-                .setNumThreads(Math.max(threads, 4))
-                .setDebug(false)
-                .setProvider("cpu")
-                .build();
-        OfflineTtsConfig cfg = OfflineTtsConfig.builder()
-                .setModel(modelCfg)
-                .setMaxNumSentences(1)
-                .build();
-        activeVocab = loadLexiconVocab(lex);
-        return new OfflineTts(cfg);
-    }
-
-    private AudioData synthesize(String text, String voiceParam) {
-        String spec = (voiceParam == null || voiceParam.trim().isEmpty()) ? "piper:0" : voiceParam.trim().toLowerCase(Locale.US);
-        boolean wantKokoro = spec.startsWith("kokoro");
-        int sid = 0;
-        int colon = spec.indexOf(':');
-        if (colon > 0 && colon + 1 < spec.length()) {
-            try { sid = Math.max(0, Math.min(60, Integer.parseInt(spec.substring(colon + 1)))); }
-            catch (NumberFormatException ignored) {}
-        }
+    private AudioData synthesize(String text) {
         synchronized (engineLock) {
-            if (wantKokoro) {
-                boolean british = sid >= 7;
-                String target = british ? "kokoro-fp32-gb" : "kokoro-fp32";
-                if (!target.equals(activeEngine) || tts == null) {
-                    if (tts != null) { tts.release(); tts = null; }
-                    tts = createKokoroEngine(kokoroDir, piperDir, configuredThreads, british);
-                    activeEngine = target;
+            if (!"piper-vits".equals(activeEngine) || tts == null) {
+                if (!new File(piperDir, "model.onnx").isFile()) {
+                    throw new IllegalStateException("Piper model missing");
                 }
-                String clean = prepareTextForLexicon(text, activeVocab);
-                GeneratedAudio audio = tts.generate(clean, sid, 1.0f);
-                return new AudioData(audio.getSamples(), audio.getSampleRate());
-            } else {
-                if (!"piper-vits".equals(activeEngine) || tts == null) {
-                    if (!new File(piperDir, "model.onnx").isFile()) {
-                        throw new IllegalStateException("Piper model missing");
-                    }
-                    if (tts != null) { tts.release(); tts = null; }
-                    tts = createPiperEngine(piperDir, configuredThreads);
-                    activeEngine = "piper-vits";
-                }
-                String clean = prepareTextForLexicon(text, activeVocab);
-                GeneratedAudio audio = tts.generate(clean, 0, 1.04f);
-                return new AudioData(audio.getSamples(), audio.getSampleRate());
+                if (tts != null) { tts.release(); tts = null; }
+                tts = createPiperEngine(piperDir, configuredThreads);
+                activeEngine = "piper-vits";
             }
+            String clean = prepareTextForLexicon(text, activeVocab);
+            GeneratedAudio audio = tts.generate(clean, 0, 1.04f);
+            return new AudioData(audio.getSamples(), audio.getSampleRate());
         }
     }
 
@@ -438,11 +382,9 @@ public final class LocalTtsServer {
         if (path == null || path.isEmpty()) path = "/";
         if ("/health".equals(path)) {
             boolean piperReady = new File(piperDir, "model.onnx").isFile();
-            boolean kokoroReady = new File(kokoroDir, "model.onnx").isFile();
             String json = "{\"status\":\"" + (piperReady ? "ok" : "no-models")
                     + "\",\"engine\":\"" + activeEngine
-                    + "\",\"piperAvailable\":" + piperReady
-                    + ",\"kokoroAvailable\":" + kokoroReady + "}";
+                    + "\",\"piperAvailable\":" + piperReady + "}";
             sendBytes(socket, 200, "OK", "application/json", json.getBytes(StandardCharsets.UTF_8), origin, null);
             return;
         }
@@ -468,10 +410,9 @@ public final class LocalTtsServer {
         }
 
         final String reqText = text;
-        final String voiceParam = extractQueryParam(request.uri.getRawQuery(), "voice");
         Future<AudioData> future;
         try {
-            future = synthesisExecutor.submit(() -> synthesize(reqText, voiceParam));
+            future = synthesisExecutor.submit(() -> synthesize(reqText));
         } catch (RejectedExecutionException rejected) {
             sendText(socket, 429, "Too Many Requests", "synthesis queue full", origin, null);
             return;
