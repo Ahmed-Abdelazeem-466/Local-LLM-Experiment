@@ -18,11 +18,11 @@
       "truncated": 4,
       "errors": 0,
       "scores": {
-        "math_q1_q15": 13.5,
-        "logic_q16_q30": 12.5,
-        "swe_q31_q45": 10.5,
-        "total_45": 36.5,
-        "pct": 81.1
+        "perfect_1_0": 31,
+        "partial_0_5": 9,
+        "failed_0_0": 5,
+        "total_45": 35.5,
+        "pct": 78.9
       },
       "notes": "NEW #1 OVERALL! Fixing llama.cpp default --cache-ram 8192 -> 0 completely eliminated the ~8.6 GiB Mamba-2 prompt-cache bloat. Nailed Q15 (Markov 6), Q27 (bridge 17 min), Q29 (Black hat), Q30 (S2), Q34, Q37, Q40, Q45 while staying flat at 5.03 GiB RSS and 16 MiB swap."
     },
@@ -37,11 +37,11 @@
       "truncated": 3,
       "errors": 0,
       "scores": {
-        "math_q1_q15": 14.5,
-        "logic_q16_q30": 12.0,
-        "swe_q31_q45": 9.5,
-        "total_45": 36.0,
-        "pct": 80.0
+        "perfect_1_0": 31,
+        "partial_0_5": 9,
+        "failed_0_0": 5,
+        "total_45": 35.5,
+        "pct": 78.9
       },
       "notes": "Math Q1-Q14 all 1.0 (Q15 truncated mid-algebra = 0.5). Zero throttling and only 14.8 MiB swap across all 45 runs. Clear winner."
     },
@@ -55,11 +55,11 @@
       "truncated": 21,
       "errors": 1,
       "scores": {
-        "math_q1_q15": 10.5,
-        "logic_q16_q30": 9.5,
-        "swe_q31_q45": 11.5,
-        "total_45": 31.5,
-        "pct": 70.0
+        "perfect_1_0": 20,
+        "partial_0_5": 14,
+        "failed_0_0": 11,
+        "total_45": 27.0,
+        "pct": 60.0
       },
       "notes": "Strong SWE intuition (caught Q42 list-rebinding bug, Q40 A&C, Q41 locking), but extremely verbose (21/45 hit max_tokens cap) and 2.8x slower than LFM2-8B-A1B (51 min vs 12.6 min)."
     },
@@ -74,11 +74,11 @@
       "truncated": 1,
       "errors": 0,
       "scores": {
-        "math_q1_q15": 6.5,
-        "logic_q16_q30": 2.5,
-        "swe_q31_q45": 6.0,
-        "total_45": 15.0,
-        "pct": 33.3
+        "perfect_1_0": 11,
+        "partial_0_5": 5,
+        "failed_0_0": 29,
+        "total_45": 13.5,
+        "pct": 30.0
       },
       "notes": "Fastest for casual voice chat, lowest RAM, but heavily exposed on multi-step math, logic, and debugging."
     }
