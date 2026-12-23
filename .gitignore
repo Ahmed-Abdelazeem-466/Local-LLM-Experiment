@@ -24,6 +24,10 @@ __pycache__/
 # Keep personal media/logs and machine-specific captures out of Git
 .tavily.key
 *.key
+*.apk
+*.apk.idsig
+Screenshot_*.jpg
+Screenshot_*.png
 review/phone/
 review/phone-before/
 review/recordings/
